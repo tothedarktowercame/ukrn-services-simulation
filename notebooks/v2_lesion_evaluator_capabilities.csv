@@ -1,0 +1,11 @@
+config_id,seed,tick,capability_id,pop_centroid_D,pop_centroid_A
+eval-lesion,0,0,training-delivery,0.4546,0.4385
+eval-lesion,1,0,training-delivery,0.4546,0.4385
+eval-lesion,2,0,training-delivery,0.4546,0.4385
+eval-lesion,3,0,training-delivery,0.4546,0.4385
+eval-lesion,4,0,training-delivery,0.4546,0.4385
+eval-lesion,5,0,training-delivery,0.4546,0.4385
+eval-lesion,6,0,training-delivery,0.4546,0.4385
+eval-lesion,7,0,training-delivery,0.4546,0.4385
+eval-lesion,8,0,training-delivery,0.4546,0.4385
+eval-lesion,9,0,training-delivery,0.4546,0.4385

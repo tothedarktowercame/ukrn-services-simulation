@@ -1,0 +1,161 @@
+(ns notebooks.ukrn-v2-contracts
+  "Machine-checkable contracts for the v11 simulation's public API."
+  (:require [malli.core :as m]
+            [notebooks.ukrn-v2-substrate :as sub]))
+
+(def Band
+  [:enum :high :middle :thin])
+
+(def ModeCell
+  (into [:enum] sub/MODE-CELLS))
+
+(def Numeric
+  [:and number? [:fn {:error/message "finite numeric value required"}
+                 (fn [x]
+                   (let [d (double x)]
+                     (and (not (Double/isNaN d))
+                          (not (Double/isInfinite d)))))]])
+
+(def OptionalNumeric
+  [:maybe Numeric])
+
+(def BeliefState
+  "v3 AIF belief state for one institution over the observed (D, A) coordinates.
+   Added in Phase 1 of tech_note_v12_v3_runner_aif_completion.md."
+  [:map
+   [:mean-D Numeric]
+   [:mean-A Numeric]
+   [:var-D Numeric]
+   [:var-A Numeric]])
+
+(def NptFactorMap
+  [:map
+   [:differentiation Numeric]
+   [:communal-spec Numeric]
+   [:individual-spec Numeric]
+   [:internalisation Numeric]
+   [:initiation Numeric]
+   [:enrolment Numeric]
+   [:legitimation Numeric]
+   [:activation Numeric]
+   [:interactional-work Numeric]
+   [:relational-integ Numeric]
+   [:skill-set-work Numeric]
+   [:contextual-integ Numeric]
+   [:systematisation Numeric]
+   [:communal-appraisal Numeric]
+   [:individual-appraisal Numeric]
+   [:reconfiguration Numeric]])
+
+(def FacetState
+  [:map
+   [:reach Numeric]
+   [:uptake Numeric]])
+
+(def InstitutionState
+  [:map
+   [:differentiation Numeric]
+   [:communal-spec Numeric]
+   [:individual-spec Numeric]
+   [:internalisation Numeric]
+   [:initiation Numeric]
+   [:enrolment Numeric]
+   [:legitimation Numeric]
+   [:activation Numeric]
+   [:interactional-work Numeric]
+   [:relational-integ Numeric]
+   [:skill-set-work Numeric]
+   [:contextual-integ Numeric]
+   [:systematisation Numeric]
+   [:communal-appraisal Numeric]
+   [:individual-appraisal Numeric]
+   [:reconfiguration Numeric]
+   [:tag string?]
+   [:band Band]
+   [:reach Numeric]
+   [:starting-D Numeric]
+   [:starting-A Numeric]
+   [:current-D Numeric]
+   [:current-A Numeric]
+   [:mu BeliefState]
+   [:facets [:map-of [:tuple keyword? keyword?] FacetState]]
+   [:priorities [:map-of keyword? any?]]
+   [:inst-capabilities [:map-of keyword? int?]]
+   [:budget Numeric]
+   [:engagement-status [:enum :active :paused :truncated]]
+   [:integrated-value Numeric]
+   [:truncation-tick [:maybe int?]]
+   [:truncation-cause [:maybe keyword?]]
+   [:mode-history [:vector ModeCell]]
+   [:t1-cumulative Numeric]
+   [:t1-cumulative-at-tick0 Numeric]
+   [:t1-quarterly-baseline Numeric]
+   [:observed-mode [:maybe keyword?]]
+   [:description [:maybe string?]]
+   [:institution-name [:maybe string?]]
+   [:target-D OptionalNumeric]
+   [:target-A OptionalNumeric]])
+
+(def PopulationState
+  [:map
+   [:tick int?]
+   [:institution-states [:vector InstitutionState]]
+   [:ukrns-capabilities [:map-of keyword? int?]]
+   [:ukrns-capability-onboarding-history [:vector [:tuple int? keyword?]]]
+   [:competitor-table map?]])
+
+(def RunConfigResult
+  [:map
+   [:config-id string?]
+   [:config map?]
+   [:seeds-run [:vector int?]]
+   [:trajectories [:vector [:vector PopulationState]]]])
+
+(def RunConfigFinalsResult
+  [:map
+   [:config-id string?]
+   [:config map?]
+   [:seeds-run [:vector int?]]
+   [:final-pops [:vector PopulationState]]])
+
+(def MeanAndCi
+  [:map
+   [:mean Numeric]
+   [:ci [:tuple Numeric Numeric]]])
+
+(def AggregatePopulationResult
+  [:map
+   [:config-id string?]
+   [:n-seeds int?]
+   [:cells [:vector ModeCell]]
+   [:per-band [:map
+               [:high [:map
+                       [:multiplied MeanAndCi]
+                       [:absorbed MeanAndCi]
+                       [:latent MeanAndCi]
+                       [:mismatch MeanAndCi]]]
+               [:middle [:map
+                         [:multiplied MeanAndCi]
+                         [:absorbed MeanAndCi]
+                         [:latent MeanAndCi]
+                         [:mismatch MeanAndCi]]]
+               [:thin [:map
+                       [:multiplied MeanAndCi]
+                       [:absorbed MeanAndCi]
+                       [:latent MeanAndCi]
+                       [:mismatch MeanAndCi]]]
+               [:overall [:map
+                          [:multiplied MeanAndCi]
+                          [:absorbed MeanAndCi]
+                          [:latent MeanAndCi]
+                          [:mismatch MeanAndCi]]]]]
+   [:total-integrated-value MeanAndCi]])
+
+(defn validate!
+  "Throw with explain data if a value violates the named schema."
+  [schema-name schema value]
+  (when-not (m/validate schema value)
+    (throw (ex-info (str schema-name " contract failed")
+                    {:schema schema-name
+                     :explain (m/explain schema value)})))
+  value)

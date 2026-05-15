@@ -1,0 +1,37 @@
+# Clojure / deps.edn build caches
+.cpcache/
+.clj-kondo/.cache/
+.lsp/.cache/
+target/
+classes/
+pom.xml.asc
+*.jar
+
+# REPL artifacts
+.nrepl-port
+.calva/output-window/
+
+# Clay rendering output
+.clay/
+
+# Python (figure rendering pipeline)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Node modules (symlink for tooling — should not be committed)
+node_modules
+
+# Editor / OS detritus
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+*.iml
+
+# Local environment
+.env
+.env.local

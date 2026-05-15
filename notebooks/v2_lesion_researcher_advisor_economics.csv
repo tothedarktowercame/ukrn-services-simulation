@@ -1,0 +1,801 @@
+config_id,seed,institution,institution_name,t1_at_start,t1_at_end,t1_delta_over_horizon,gross_revenue_gbp,gross_cost_gbp,gross_margin_gbp
+ra-lesion,0,FG2B-P1,"Newcastle University",482.00,641.38,159.38,23907.11,7969.04,15938.07
+ra-lesion,0,FG1-P1,"King's College London",262.00,409.34,147.34,22100.49,7366.83,14733.66
+ra-lesion,0,FG3-C,"University of Bristol",249.00,358.55,109.55,16432.93,5477.64,10955.29
+ra-lesion,0,SYN1,"Cardiff University",247.00,373.70,126.70,19005.73,6335.24,12670.48
+ra-lesion,0,FG3-B,"University of Sheffield",222.00,319.76,97.76,14663.79,4887.93,9775.86
+ra-lesion,0,FG1-P2,"Oxford Brookes University",206.00,294.12,88.12,13217.51,4405.84,8811.68
+ra-lesion,0,FG2A-P1,"University of Surrey",120.00,152.27,32.27,4840.10,1613.37,3226.73
+ra-lesion,0,SYN2,"University of Manchester",108.00,224.85,116.85,17527.35,5842.45,11684.90
+ra-lesion,0,SYN3,"University of Wolverhampton",101.00,135.61,34.61,5191.03,1730.34,3460.69
+ra-lesion,0,SYN4,"University of Reading",85.00,126.33,41.33,6199.14,2066.38,4132.76
+ra-lesion,0,SYN5,"University of Liverpool",57.00,83.58,26.58,3987.08,1329.03,2658.05
+ra-lesion,0,SYN6,"University of Northumbria",55.00,69.56,14.56,2183.41,727.80,1455.61
+ra-lesion,0,FG2B-P2,"University of Glasgow",15.00,20.11,5.11,766.41,255.47,510.94
+ra-lesion,0,FG2A-P3,"University of East Anglia",3.00,6.10,3.10,465.23,155.08,310.15
+ra-lesion,0,FG2A-P2,"Royal Veterinary College",3.00,3.38,0.38,57.62,19.21,38.42
+ra-lesion,0,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,1,FG2B-P1,"Newcastle University",482.00,633.16,151.16,22673.26,7557.75,15115.50
+ra-lesion,1,FG1-P1,"King's College London",262.00,402.96,140.96,21144.47,7048.16,14096.31
+ra-lesion,1,FG3-C,"University of Bristol",249.00,353.89,104.89,15733.39,5244.46,10488.93
+ra-lesion,1,SYN1,"Cardiff University",247.00,366.53,119.53,17929.93,5976.64,11953.29
+ra-lesion,1,FG3-B,"University of Sheffield",222.00,314.72,92.72,13907.56,4635.85,9271.70
+ra-lesion,1,FG1-P2,"Oxford Brookes University",206.00,290.34,84.34,12650.87,4216.96,8433.91
+ra-lesion,1,FG2A-P1,"University of Surrey",120.00,151.00,31.00,4649.27,1549.76,3099.51
+ra-lesion,1,SYN2,"University of Manchester",108.00,218.44,110.44,16565.53,5521.84,11043.69
+ra-lesion,1,SYN3,"University of Wolverhampton",101.00,133.31,32.31,4846.79,1615.60,3231.20
+ra-lesion,1,SYN4,"University of Reading",85.00,124.24,39.24,5886.22,1962.07,3924.15
+ra-lesion,1,SYN5,"University of Liverpool",57.00,82.22,25.22,3783.64,1261.21,2522.43
+ra-lesion,1,SYN6,"University of Northumbria",55.00,68.64,13.64,2046.39,682.13,1364.26
+ra-lesion,1,FG2B-P2,"University of Glasgow",15.00,19.74,4.74,711.38,237.13,474.25
+ra-lesion,1,FG2A-P3,"University of East Anglia",3.00,5.89,2.89,434.11,144.70,289.41
+ra-lesion,1,FG2A-P2,"Royal Veterinary College",3.00,3.36,0.36,54.32,18.11,36.22
+ra-lesion,1,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,2,FG2B-P1,"Newcastle University",482.00,649.41,167.41,25111.22,8370.41,16740.81
+ra-lesion,2,FG1-P1,"King's College London",262.00,414.32,152.32,22847.34,7615.78,15231.56
+ra-lesion,2,FG3-C,"University of Bristol",249.00,364.10,115.10,17265.00,5755.00,11510.00
+ra-lesion,2,SYN1,"Cardiff University",247.00,376.72,129.72,19458.66,6486.22,12972.44
+ra-lesion,2,FG3-B,"University of Sheffield",222.00,323.57,101.57,15235.37,5078.46,10156.92
+ra-lesion,2,FG1-P2,"Oxford Brookes University",206.00,297.77,91.77,13765.90,4588.63,9177.27
+ra-lesion,2,FG2A-P1,"University of Surrey",120.00,153.24,33.24,4985.49,1661.83,3323.66
+ra-lesion,2,SYN2,"University of Manchester",108.00,229.28,121.28,18191.88,6063.96,12127.92
+ra-lesion,2,SYN3,"University of Wolverhampton",101.00,135.98,34.98,5247.26,1749.09,3498.17
+ra-lesion,2,SYN4,"University of Reading",85.00,127.70,42.70,6405.74,2135.25,4270.50
+ra-lesion,2,SYN5,"University of Liverpool",57.00,84.46,27.46,4118.80,1372.93,2745.87
+ra-lesion,2,SYN6,"University of Northumbria",55.00,69.97,14.97,2245.31,748.44,1496.87
+ra-lesion,2,FG2B-P2,"University of Glasgow",15.00,20.04,5.04,755.40,251.80,503.60
+ra-lesion,2,FG2A-P3,"University of East Anglia",3.00,6.17,3.17,476.16,158.72,317.44
+ra-lesion,2,FG2A-P2,"Royal Veterinary College",3.00,3.41,0.41,61.79,20.60,41.19
+ra-lesion,2,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,3,FG2B-P1,"Newcastle University",482.00,636.94,154.94,23241.49,7747.16,15494.33
+ra-lesion,3,FG1-P1,"King's College London",262.00,402.20,140.20,21030.01,7010.00,14020.01
+ra-lesion,3,FG3-C,"University of Bristol",249.00,353.31,104.31,15646.47,5215.49,10430.98
+ra-lesion,3,SYN1,"Cardiff University",247.00,367.08,120.08,18012.56,6004.19,12008.37
+ra-lesion,3,FG3-B,"University of Sheffield",222.00,314.40,92.40,13860.49,4620.16,9240.33
+ra-lesion,3,FG1-P2,"Oxford Brookes University",206.00,290.19,84.19,12629.16,4209.72,8419.44
+ra-lesion,3,FG2A-P1,"University of Surrey",120.00,150.49,30.49,4573.68,1524.56,3049.12
+ra-lesion,3,SYN2,"University of Manchester",108.00,219.32,111.32,16697.58,5565.86,11131.72
+ra-lesion,3,SYN3,"University of Wolverhampton",101.00,132.68,31.68,4752.27,1584.09,3168.18
+ra-lesion,3,SYN4,"University of Reading",85.00,123.51,38.51,5776.17,1925.39,3850.78
+ra-lesion,3,SYN5,"University of Liverpool",57.00,82.38,25.38,3807.11,1269.04,2538.07
+ra-lesion,3,SYN6,"University of Northumbria",55.00,68.42,13.42,2013.37,671.12,1342.25
+ra-lesion,3,FG2B-P2,"University of Glasgow",15.00,19.55,4.55,682.76,227.59,455.17
+ra-lesion,3,FG2A-P3,"University of East Anglia",3.00,5.80,2.80,419.79,139.93,279.86
+ra-lesion,3,FG2A-P2,"Royal Veterinary College",3.00,3.37,0.37,55.65,18.55,37.10
+ra-lesion,3,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,4,FG2B-P1,"Newcastle University",482.00,633.17,151.17,22674.80,7558.27,15116.54
+ra-lesion,4,FG1-P1,"King's College London",262.00,399.59,137.59,20638.00,6879.33,13758.67
+ra-lesion,4,FG3-C,"University of Bristol",249.00,349.20,100.20,15029.38,5009.79,10019.59
+ra-lesion,4,SYN1,"Cardiff University",247.00,364.32,117.32,17597.65,5865.88,11731.77
+ra-lesion,4,FG3-B,"University of Sheffield",222.00,314.22,92.22,13833.57,4611.19,9222.38
+ra-lesion,4,FG1-P2,"Oxford Brookes University",206.00,288.21,82.21,12331.63,4110.54,8221.09
+ra-lesion,4,FG2A-P1,"University of Surrey",120.00,149.69,29.69,4454.14,1484.71,2969.42
+ra-lesion,4,SYN2,"University of Manchester",108.00,217.61,109.61,16442.18,5480.73,10961.45
+ra-lesion,4,SYN3,"University of Wolverhampton",101.00,132.24,31.24,4686.42,1562.14,3124.28
+ra-lesion,4,SYN4,"University of Reading",85.00,123.37,38.37,5755.81,1918.60,3837.21
+ra-lesion,4,SYN5,"University of Liverpool",57.00,82.10,25.10,3765.22,1255.07,2510.15
+ra-lesion,4,SYN6,"University of Northumbria",55.00,68.14,13.14,1971.25,657.08,1314.17
+ra-lesion,4,FG2B-P2,"University of Glasgow",15.00,19.51,4.51,677.24,225.75,451.49
+ra-lesion,4,FG2A-P3,"University of East Anglia",3.00,5.69,2.69,403.13,134.38,268.75
+ra-lesion,4,FG2A-P2,"Royal Veterinary College",3.00,3.36,0.36,54.54,18.18,36.36
+ra-lesion,4,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,5,FG2B-P1,"Newcastle University",482.00,670.18,188.18,28227.46,9409.15,18818.31
+ra-lesion,5,FG1-P1,"King's College London",262.00,427.63,165.63,24844.28,8281.43,16562.85
+ra-lesion,5,FG3-C,"University of Bristol",249.00,371.50,122.50,18374.83,6124.94,12249.89
+ra-lesion,5,SYN1,"Cardiff University",247.00,391.39,144.39,21657.76,7219.25,14438.51
+ra-lesion,5,FG3-B,"University of Sheffield",222.00,336.04,114.04,17106.12,5702.04,11404.08
+ra-lesion,5,FG1-P2,"Oxford Brookes University",206.00,307.48,101.48,15222.04,5074.01,10148.03
+ra-lesion,5,FG2A-P1,"University of Surrey",120.00,156.46,36.46,5468.31,1822.77,3645.54
+ra-lesion,5,SYN2,"University of Manchester",108.00,241.48,133.48,20021.69,6673.90,13347.79
+ra-lesion,5,SYN3,"University of Wolverhampton",101.00,139.66,38.66,5798.57,1932.86,3865.71
+ra-lesion,5,SYN4,"University of Reading",85.00,131.88,46.88,7031.42,2343.81,4687.61
+ra-lesion,5,SYN5,"University of Liverpool",57.00,87.93,30.93,4639.89,1546.63,3093.26
+ra-lesion,5,SYN6,"University of Northumbria",55.00,71.26,16.26,2438.50,812.83,1625.67
+ra-lesion,5,FG2B-P2,"University of Glasgow",15.00,20.49,5.49,822.81,274.27,548.54
+ra-lesion,5,FG2A-P3,"University of East Anglia",3.00,6.39,3.39,509.10,169.70,339.40
+ra-lesion,5,FG2A-P2,"Royal Veterinary College",3.00,3.43,0.43,63.91,21.30,42.61
+ra-lesion,5,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,6,FG2B-P1,"Newcastle University",482.00,642.37,160.37,24055.81,8018.60,16037.21
+ra-lesion,6,FG1-P1,"King's College London",262.00,409.48,147.48,22122.33,7374.11,14748.22
+ra-lesion,6,FG3-C,"University of Bristol",249.00,357.40,108.40,16259.64,5419.88,10839.76
+ra-lesion,6,SYN1,"Cardiff University",247.00,373.46,126.46,18968.49,6322.83,12645.66
+ra-lesion,6,FG3-B,"University of Sheffield",222.00,322.10,100.10,15014.92,5004.97,10009.95
+ra-lesion,6,FG1-P2,"Oxford Brookes University",206.00,295.21,89.21,13380.85,4460.28,8920.57
+ra-lesion,6,FG2A-P1,"University of Surrey",120.00,152.53,32.53,4879.15,1626.38,3252.77
+ra-lesion,6,SYN2,"University of Manchester",108.00,225.64,117.64,17646.52,5882.17,11764.35
+ra-lesion,6,SYN3,"University of Wolverhampton",101.00,135.10,34.10,5114.83,1704.94,3409.89
+ra-lesion,6,SYN4,"University of Reading",85.00,125.65,40.65,6097.58,2032.53,4065.06
+ra-lesion,6,SYN5,"University of Liverpool",57.00,84.45,27.45,4118.17,1372.72,2745.44
+ra-lesion,6,SYN6,"University of Northumbria",55.00,68.98,13.98,2097.23,699.08,1398.15
+ra-lesion,6,FG2B-P2,"University of Glasgow",15.00,19.85,4.85,728.04,242.68,485.36
+ra-lesion,6,FG2A-P3,"University of East Anglia",3.00,5.90,2.90,435.25,145.08,290.17
+ra-lesion,6,FG2A-P2,"Royal Veterinary College",3.00,3.36,0.36,54.23,18.08,36.15
+ra-lesion,6,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,7,FG2B-P1,"Newcastle University",482.00,644.29,162.29,24343.21,8114.40,16228.81
+ra-lesion,7,FG1-P1,"King's College London",262.00,410.77,148.77,22314.81,7438.27,14876.54
+ra-lesion,7,FG3-C,"University of Bristol",249.00,358.71,109.71,16456.17,5485.39,10970.78
+ra-lesion,7,SYN1,"Cardiff University",247.00,373.46,126.46,18968.37,6322.79,12645.58
+ra-lesion,7,FG3-B,"University of Sheffield",222.00,320.42,98.42,14763.59,4921.20,9842.40
+ra-lesion,7,FG1-P2,"Oxford Brookes University",206.00,295.22,89.22,13383.61,4461.20,8922.41
+ra-lesion,7,FG2A-P1,"University of Surrey",120.00,152.72,32.72,4907.44,1635.81,3271.63
+ra-lesion,7,SYN2,"University of Manchester",108.00,224.66,116.66,17499.47,5833.16,11666.31
+ra-lesion,7,SYN3,"University of Wolverhampton",101.00,135.17,34.17,5126.01,1708.67,3417.34
+ra-lesion,7,SYN4,"University of Reading",85.00,125.76,40.76,6114.74,2038.25,4076.50
+ra-lesion,7,SYN5,"University of Liverpool",57.00,84.73,27.73,4159.77,1386.59,2773.18
+ra-lesion,7,SYN6,"University of Northumbria",55.00,69.36,14.36,2154.44,718.15,1436.29
+ra-lesion,7,FG2B-P2,"University of Glasgow",15.00,19.75,4.75,712.16,237.39,474.77
+ra-lesion,7,FG2A-P3,"University of East Anglia",3.00,5.83,2.83,424.22,141.41,282.82
+ra-lesion,7,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,52.72,17.57,35.15
+ra-lesion,7,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,8,FG2B-P1,"Newcastle University",482.00,659.41,177.41,26610.76,8870.25,17740.51
+ra-lesion,8,FG1-P1,"King's College London",262.00,425.17,163.17,24475.20,8158.40,16316.80
+ra-lesion,8,FG3-C,"University of Bristol",249.00,367.25,118.25,17736.79,5912.26,11824.53
+ra-lesion,8,SYN1,"Cardiff University",247.00,384.94,137.94,20690.91,6896.97,13793.94
+ra-lesion,8,FG3-B,"University of Sheffield",222.00,328.08,106.08,15912.51,5304.17,10608.34
+ra-lesion,8,FG1-P2,"Oxford Brookes University",206.00,303.71,97.71,14657.11,4885.70,9771.40
+ra-lesion,8,FG2A-P1,"University of Surrey",120.00,156.65,36.65,5497.04,1832.35,3664.69
+ra-lesion,8,SYN2,"University of Manchester",108.00,235.66,127.66,19148.40,6382.80,12765.60
+ra-lesion,8,SYN3,"University of Wolverhampton",101.00,138.57,37.57,5634.82,1878.27,3756.54
+ra-lesion,8,SYN4,"University of Reading",85.00,130.21,45.21,6780.99,2260.33,4520.66
+ra-lesion,8,SYN5,"University of Liverpool",57.00,87.19,30.19,4528.00,1509.33,3018.66
+ra-lesion,8,SYN6,"University of Northumbria",55.00,70.50,15.50,2325.03,775.01,1550.02
+ra-lesion,8,FG2B-P2,"University of Glasgow",15.00,20.08,5.08,762.47,254.16,508.32
+ra-lesion,8,FG2A-P3,"University of East Anglia",3.00,6.07,3.07,460.14,153.38,306.76
+ra-lesion,8,FG2A-P2,"Royal Veterinary College",3.00,3.36,0.36,53.82,17.94,35.88
+ra-lesion,8,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,9,FG2B-P1,"Newcastle University",482.00,636.24,154.24,23135.40,7711.80,15423.60
+ra-lesion,9,FG1-P1,"King's College London",262.00,404.35,142.35,21352.71,7117.57,14235.14
+ra-lesion,9,FG3-C,"University of Bristol",249.00,352.48,103.48,15522.32,5174.11,10348.21
+ra-lesion,9,SYN1,"Cardiff University",247.00,365.33,118.33,17749.79,5916.60,11833.19
+ra-lesion,9,FG3-B,"University of Sheffield",222.00,313.67,91.67,13750.08,4583.36,9166.72
+ra-lesion,9,FG1-P2,"Oxford Brookes University",206.00,289.79,83.79,12568.07,4189.36,8378.71
+ra-lesion,9,FG2A-P1,"University of Surrey",120.00,151.50,31.50,4724.62,1574.87,3149.75
+ra-lesion,9,SYN2,"University of Manchester",108.00,218.31,110.31,16546.40,5515.47,11030.94
+ra-lesion,9,SYN3,"University of Wolverhampton",101.00,132.97,31.97,4794.88,1598.29,3196.59
+ra-lesion,9,SYN4,"University of Reading",85.00,124.20,39.20,5880.59,1960.20,3920.39
+ra-lesion,9,SYN5,"University of Liverpool",57.00,83.06,26.06,3908.89,1302.96,2605.92
+ra-lesion,9,SYN6,"University of Northumbria",55.00,68.12,13.12,1967.60,655.87,1311.73
+ra-lesion,9,FG2B-P2,"University of Glasgow",15.00,19.31,4.31,647.11,215.70,431.41
+ra-lesion,9,FG2A-P3,"University of East Anglia",3.00,5.63,2.63,395.11,131.70,263.41
+ra-lesion,9,FG2A-P2,"Royal Veterinary College",3.00,3.31,0.31,45.97,15.32,30.65
+ra-lesion,9,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,10,FG2B-P1,"Newcastle University",482.00,637.24,155.24,23286.39,7762.13,15524.26
+ra-lesion,10,FG1-P1,"King's College London",262.00,405.40,143.40,21509.89,7169.96,14339.93
+ra-lesion,10,FG3-C,"University of Bristol",249.00,352.74,103.74,15560.45,5186.82,10373.63
+ra-lesion,10,SYN1,"Cardiff University",247.00,364.92,117.92,17688.30,5896.10,11792.20
+ra-lesion,10,FG3-B,"University of Sheffield",222.00,313.50,91.50,13725.72,4575.24,9150.48
+ra-lesion,10,FG1-P2,"Oxford Brookes University",206.00,290.53,84.53,12679.86,4226.62,8453.24
+ra-lesion,10,FG2A-P1,"University of Surrey",120.00,150.85,30.85,4627.03,1542.34,3084.69
+ra-lesion,10,SYN2,"University of Manchester",108.00,217.47,109.47,16420.15,5473.38,10946.77
+ra-lesion,10,SYN3,"University of Wolverhampton",101.00,133.14,32.14,4821.01,1607.00,3214.01
+ra-lesion,10,SYN4,"University of Reading",85.00,124.54,39.54,5931.51,1977.17,3954.34
+ra-lesion,10,SYN5,"University of Liverpool",57.00,83.35,26.35,3952.15,1317.38,2634.77
+ra-lesion,10,SYN6,"University of Northumbria",55.00,68.26,13.26,1988.96,662.99,1325.97
+ra-lesion,10,FG2B-P2,"University of Glasgow",15.00,19.37,4.37,656.11,218.70,437.41
+ra-lesion,10,FG2A-P3,"University of East Anglia",3.00,5.59,2.59,388.93,129.64,259.28
+ra-lesion,10,FG2A-P2,"Royal Veterinary College",3.00,3.33,0.33,49.29,16.43,32.86
+ra-lesion,10,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,11,FG2B-P1,"Newcastle University",482.00,653.54,171.54,25731.66,8577.22,17154.44
+ra-lesion,11,FG1-P1,"King's College London",262.00,421.36,159.36,23904.42,7968.14,15936.28
+ra-lesion,11,FG3-C,"University of Bristol",249.00,366.95,117.95,17692.01,5897.34,11794.67
+ra-lesion,11,SYN1,"Cardiff University",247.00,378.99,131.99,19798.72,6599.57,13199.15
+ra-lesion,11,FG3-B,"University of Sheffield",222.00,326.40,104.40,15659.40,5219.80,10439.60
+ra-lesion,11,FG1-P2,"Oxford Brookes University",206.00,301.07,95.07,14259.78,4753.26,9506.52
+ra-lesion,11,FG2A-P1,"University of Surrey",120.00,153.78,33.78,5066.88,1688.96,3377.92
+ra-lesion,11,SYN2,"University of Manchester",108.00,229.63,121.63,18244.15,6081.38,12162.77
+ra-lesion,11,SYN3,"University of Wolverhampton",101.00,136.88,35.88,5381.35,1793.78,3587.57
+ra-lesion,11,SYN4,"University of Reading",85.00,129.86,44.86,6729.17,2243.06,4486.11
+ra-lesion,11,SYN5,"University of Liverpool",57.00,86.48,29.48,4421.63,1473.88,2947.75
+ra-lesion,11,SYN6,"University of Northumbria",55.00,69.81,14.81,2220.80,740.27,1480.53
+ra-lesion,11,FG2B-P2,"University of Glasgow",15.00,19.84,4.84,726.37,242.12,484.25
+ra-lesion,11,FG2A-P3,"University of East Anglia",3.00,5.86,2.86,428.85,142.95,285.90
+ra-lesion,11,FG2A-P2,"Royal Veterinary College",3.00,3.40,0.40,59.99,20.00,39.99
+ra-lesion,11,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,12,FG2B-P1,"Newcastle University",482.00,644.81,162.81,24421.44,8140.48,16280.96
+ra-lesion,12,FG1-P1,"King's College London",262.00,416.07,154.07,23110.35,7703.45,15406.90
+ra-lesion,12,FG3-C,"University of Bristol",249.00,360.24,111.24,16686.38,5562.13,11124.26
+ra-lesion,12,SYN1,"Cardiff University",247.00,373.64,126.64,18996.32,6332.11,12664.21
+ra-lesion,12,FG3-B,"University of Sheffield",222.00,320.58,98.58,14786.83,4928.94,9857.89
+ra-lesion,12,FG1-P2,"Oxford Brookes University",206.00,298.46,92.46,13869.26,4623.09,9246.17
+ra-lesion,12,FG2A-P1,"University of Surrey",120.00,152.22,32.22,4833.67,1611.22,3222.45
+ra-lesion,12,SYN2,"University of Manchester",108.00,223.55,115.55,17332.23,5777.41,11554.82
+ra-lesion,12,SYN3,"University of Wolverhampton",101.00,135.46,34.46,5169.62,1723.21,3446.41
+ra-lesion,12,SYN4,"University of Reading",85.00,128.16,43.16,6473.97,2157.99,4315.98
+ra-lesion,12,SYN5,"University of Liverpool",57.00,85.42,28.42,4263.12,1421.04,2842.08
+ra-lesion,12,SYN6,"University of Northumbria",55.00,69.50,14.50,2175.13,725.04,1450.09
+ra-lesion,12,FG2B-P2,"University of Glasgow",15.00,19.59,4.59,688.34,229.45,458.90
+ra-lesion,12,FG2A-P3,"University of East Anglia",3.00,5.76,2.76,414.42,138.14,276.28
+ra-lesion,12,FG2A-P2,"Royal Veterinary College",3.00,3.38,0.38,57.38,19.13,38.25
+ra-lesion,12,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,13,FG2B-P1,"Newcastle University",482.00,633.05,151.05,22657.31,7552.44,15104.87
+ra-lesion,13,FG1-P1,"King's College London",262.00,405.89,143.89,21582.95,7194.32,14388.63
+ra-lesion,13,FG3-C,"University of Bristol",249.00,352.96,103.96,15593.50,5197.83,10395.67
+ra-lesion,13,SYN1,"Cardiff University",247.00,364.09,117.09,17563.73,5854.58,11709.15
+ra-lesion,13,FG3-B,"University of Sheffield",222.00,312.52,90.52,13578.63,4526.21,9052.42
+ra-lesion,13,FG1-P2,"Oxford Brookes University",206.00,292.32,86.32,12947.85,4315.95,8631.90
+ra-lesion,13,FG2A-P1,"University of Surrey",120.00,149.99,29.99,4499.07,1499.69,2999.38
+ra-lesion,13,SYN2,"University of Manchester",108.00,215.25,107.25,16087.92,5362.64,10725.28
+ra-lesion,13,SYN3,"University of Wolverhampton",101.00,132.90,31.90,4784.70,1594.90,3189.80
+ra-lesion,13,SYN4,"University of Reading",85.00,125.09,40.09,6013.06,2004.35,4008.71
+ra-lesion,13,SYN5,"University of Liverpool",57.00,83.62,26.62,3993.53,1331.18,2662.35
+ra-lesion,13,SYN6,"University of Northumbria",55.00,68.07,13.07,1960.98,653.66,1307.32
+ra-lesion,13,FG2B-P2,"University of Glasgow",15.00,19.32,4.32,647.98,215.99,431.99
+ra-lesion,13,FG2A-P3,"University of East Anglia",3.00,5.50,2.50,375.58,125.19,250.39
+ra-lesion,13,FG2A-P2,"Royal Veterinary College",3.00,3.36,0.36,54.05,18.02,36.03
+ra-lesion,13,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,14,FG2B-P1,"Newcastle University",482.00,631.91,149.91,22486.31,7495.44,14990.87
+ra-lesion,14,FG1-P1,"King's College London",262.00,408.21,146.21,21930.82,7310.27,14620.54
+ra-lesion,14,FG3-C,"University of Bristol",249.00,353.34,104.34,15651.49,5217.16,10434.33
+ra-lesion,14,SYN1,"Cardiff University",247.00,363.86,116.86,17529.64,5843.21,11686.43
+ra-lesion,14,FG3-B,"University of Sheffield",222.00,312.65,90.65,13598.24,4532.75,9065.49
+ra-lesion,14,FG1-P2,"Oxford Brookes University",206.00,293.63,87.63,13144.31,4381.44,8762.88
+ra-lesion,14,FG2A-P1,"University of Surrey",120.00,149.39,29.39,4408.88,1469.63,2939.26
+ra-lesion,14,SYN2,"University of Manchester",108.00,214.90,106.90,16034.40,5344.80,10689.60
+ra-lesion,14,SYN3,"University of Wolverhampton",101.00,132.30,31.30,4694.90,1564.97,3129.94
+ra-lesion,14,SYN4,"University of Reading",85.00,124.90,39.90,5985.45,1995.15,3990.30
+ra-lesion,14,SYN5,"University of Liverpool",57.00,83.74,26.74,4011.56,1337.19,2674.37
+ra-lesion,14,SYN6,"University of Northumbria",55.00,67.81,12.81,1920.95,640.32,1280.63
+ra-lesion,14,FG2B-P2,"University of Glasgow",15.00,19.45,4.45,667.95,222.65,445.30
+ra-lesion,14,FG2A-P3,"University of East Anglia",3.00,5.44,2.44,365.64,121.88,243.76
+ra-lesion,14,FG2A-P2,"Royal Veterinary College",3.00,3.39,0.39,58.59,19.53,39.06
+ra-lesion,14,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,15,FG2B-P1,"Newcastle University",482.00,628.84,146.84,22026.19,7342.06,14684.13
+ra-lesion,15,FG1-P1,"King's College London",262.00,404.28,142.28,21341.47,7113.82,14227.65
+ra-lesion,15,FG3-C,"University of Bristol",249.00,351.62,102.62,15393.25,5131.08,10262.17
+ra-lesion,15,SYN1,"Cardiff University",247.00,361.25,114.25,17137.28,5712.43,11424.85
+ra-lesion,15,FG3-B,"University of Sheffield",222.00,310.24,88.24,13235.95,4411.98,8823.96
+ra-lesion,15,FG1-P2,"Oxford Brookes University",206.00,292.04,86.04,12905.62,4301.87,8603.75
+ra-lesion,15,FG2A-P1,"University of Surrey",120.00,148.56,28.56,4284.59,1428.20,2856.39
+ra-lesion,15,SYN2,"University of Manchester",108.00,212.37,104.37,15656.11,5218.70,10437.41
+ra-lesion,15,SYN3,"University of Wolverhampton",101.00,132.00,31.00,4649.41,1549.80,3099.61
+ra-lesion,15,SYN4,"University of Reading",85.00,124.25,39.25,5887.18,1962.39,3924.79
+ra-lesion,15,SYN5,"University of Liverpool",57.00,83.23,26.23,3935.02,1311.67,2623.35
+ra-lesion,15,SYN6,"University of Northumbria",55.00,67.76,12.76,1913.73,637.91,1275.82
+ra-lesion,15,FG2B-P2,"University of Glasgow",15.00,19.39,4.39,658.18,219.39,438.79
+ra-lesion,15,FG2A-P3,"University of East Anglia",3.00,5.34,2.34,350.37,116.79,233.58
+ra-lesion,15,FG2A-P2,"Royal Veterinary College",3.00,3.41,0.41,61.36,20.45,40.91
+ra-lesion,15,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,16,FG2B-P1,"Newcastle University",482.00,630.71,148.71,22305.87,7435.29,14870.58
+ra-lesion,16,FG1-P1,"King's College London",262.00,405.97,143.97,21595.21,7198.40,14396.81
+ra-lesion,16,FG3-C,"University of Bristol",249.00,354.75,105.75,15863.01,5287.67,10575.34
+ra-lesion,16,SYN1,"Cardiff University",247.00,363.19,116.19,17428.15,5809.38,11618.77
+ra-lesion,16,FG3-B,"University of Sheffield",222.00,311.68,89.68,13452.09,4484.03,8968.06
+ra-lesion,16,FG1-P2,"Oxford Brookes University",206.00,293.45,87.45,13117.34,4372.45,8744.90
+ra-lesion,16,FG2A-P1,"University of Surrey",120.00,149.09,29.09,4364.17,1454.72,2909.45
+ra-lesion,16,SYN2,"University of Manchester",108.00,214.54,106.54,15980.90,5326.97,10653.93
+ra-lesion,16,SYN3,"University of Wolverhampton",101.00,132.97,31.97,4795.23,1598.41,3196.82
+ra-lesion,16,SYN4,"University of Reading",85.00,124.31,39.31,5896.10,1965.37,3930.73
+ra-lesion,16,SYN5,"University of Liverpool",57.00,83.53,26.53,3980.11,1326.70,2653.40
+ra-lesion,16,SYN6,"University of Northumbria",55.00,68.59,13.59,2037.78,679.26,1358.52
+ra-lesion,16,FG2B-P2,"University of Glasgow",15.00,19.52,4.52,678.18,226.06,452.12
+ra-lesion,16,FG2A-P3,"University of East Anglia",3.00,5.41,2.41,361.15,120.38,240.77
+ra-lesion,16,FG2A-P2,"Royal Veterinary College",3.00,3.42,0.42,63.55,21.18,42.36
+ra-lesion,16,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,17,FG2B-P1,"Newcastle University",482.00,631.32,149.32,22397.26,7465.75,14931.51
+ra-lesion,17,FG1-P1,"King's College London",262.00,409.98,147.98,22197.72,7399.24,14798.48
+ra-lesion,17,FG3-C,"University of Bristol",249.00,355.78,106.78,16016.28,5338.76,10677.52
+ra-lesion,17,SYN1,"Cardiff University",247.00,362.21,115.21,17282.07,5760.69,11521.38
+ra-lesion,17,FG3-B,"University of Sheffield",222.00,312.30,90.30,13544.43,4514.81,9029.62
+ra-lesion,17,FG1-P2,"Oxford Brookes University",206.00,294.38,88.38,13256.65,4418.88,8837.77
+ra-lesion,17,FG2A-P1,"University of Surrey",120.00,150.38,30.38,4557.59,1519.20,3038.40
+ra-lesion,17,SYN2,"University of Manchester",108.00,215.37,107.37,16105.04,5368.35,10736.69
+ra-lesion,17,SYN3,"University of Wolverhampton",101.00,132.68,31.68,4752.23,1584.08,3168.15
+ra-lesion,17,SYN4,"University of Reading",85.00,123.96,38.96,5843.54,1947.85,3895.70
+ra-lesion,17,SYN5,"University of Liverpool",57.00,84.03,27.03,4054.94,1351.65,2703.30
+ra-lesion,17,SYN6,"University of Northumbria",55.00,68.54,13.54,2030.37,676.79,1353.58
+ra-lesion,17,FG2B-P2,"University of Glasgow",15.00,19.46,4.46,668.46,222.82,445.64
+ra-lesion,17,FG2A-P3,"University of East Anglia",3.00,5.44,2.44,366.10,122.03,244.07
+ra-lesion,17,FG2A-P2,"Royal Veterinary College",3.00,3.40,0.40,60.17,20.06,40.11
+ra-lesion,17,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,18,FG2B-P1,"Newcastle University",482.00,631.26,149.26,22389.07,7463.02,14926.04
+ra-lesion,18,FG1-P1,"King's College London",262.00,411.51,149.51,22426.11,7475.37,14950.74
+ra-lesion,18,FG3-C,"University of Bristol",249.00,356.27,107.27,16090.79,5363.60,10727.20
+ra-lesion,18,SYN1,"Cardiff University",247.00,361.86,114.86,17229.41,5743.14,11486.27
+ra-lesion,18,FG3-B,"University of Sheffield",222.00,311.41,89.41,13411.73,4470.58,8941.16
+ra-lesion,18,FG1-P2,"Oxford Brookes University",206.00,294.30,88.30,13245.46,4415.15,8830.31
+ra-lesion,18,FG2A-P1,"University of Surrey",120.00,150.77,30.77,4614.97,1538.32,3076.64
+ra-lesion,18,SYN2,"University of Manchester",108.00,215.06,107.06,16059.65,5353.22,10706.43
+ra-lesion,18,SYN3,"University of Wolverhampton",101.00,132.91,31.91,4786.15,1595.38,3190.76
+ra-lesion,18,SYN4,"University of Reading",85.00,124.21,39.21,5880.83,1960.28,3920.55
+ra-lesion,18,SYN5,"University of Liverpool",57.00,84.34,27.34,4100.96,1366.99,2733.97
+ra-lesion,18,SYN6,"University of Northumbria",55.00,68.50,13.50,2024.82,674.94,1349.88
+ra-lesion,18,FG2B-P2,"University of Glasgow",15.00,19.44,4.44,666.14,222.05,444.09
+ra-lesion,18,FG2A-P3,"University of East Anglia",3.00,5.45,2.45,367.39,122.46,244.93
+ra-lesion,18,FG2A-P2,"Royal Veterinary College",3.00,3.40,0.40,59.65,19.88,39.77
+ra-lesion,18,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,19,FG2B-P1,"Newcastle University",482.00,664.33,182.33,27349.66,9116.55,18233.11
+ra-lesion,19,FG1-P1,"King's College London",262.00,446.87,184.87,27730.30,9243.43,18486.87
+ra-lesion,19,FG3-C,"University of Bristol",249.00,382.44,133.44,20015.38,6671.79,13343.59
+ra-lesion,19,SYN1,"Cardiff University",247.00,391.40,144.40,21660.42,7220.14,14440.28
+ra-lesion,19,FG3-B,"University of Sheffield",222.00,334.18,112.18,16826.81,5608.94,11217.87
+ra-lesion,19,FG1-P2,"Oxford Brookes University",206.00,313.61,107.61,16141.02,5380.34,10760.68
+ra-lesion,19,FG2A-P1,"University of Surrey",120.00,159.11,39.11,5866.25,1955.42,3910.83
+ra-lesion,19,SYN2,"University of Manchester",108.00,238.83,130.83,19625.17,6541.72,13083.45
+ra-lesion,19,SYN3,"University of Wolverhampton",101.00,140.28,39.28,5891.48,1963.83,3927.65
+ra-lesion,19,SYN4,"University of Reading",85.00,133.98,48.98,7346.82,2448.94,4897.88
+ra-lesion,19,SYN5,"University of Liverpool",57.00,90.87,33.87,5080.52,1693.51,3387.01
+ra-lesion,19,SYN6,"University of Northumbria",55.00,71.74,16.74,2511.42,837.14,1674.28
+ra-lesion,19,FG2B-P2,"University of Glasgow",15.00,20.58,5.58,836.90,278.97,557.93
+ra-lesion,19,FG2A-P3,"University of East Anglia",3.00,5.96,2.96,444.62,148.21,296.41
+ra-lesion,19,FG2A-P2,"Royal Veterinary College",3.00,3.47,0.47,70.94,23.65,47.29
+ra-lesion,19,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,20,FG2B-P1,"Newcastle University",482.00,627.80,145.80,21869.34,7289.78,14579.56
+ra-lesion,20,FG1-P1,"King's College London",262.00,408.85,146.85,22027.65,7342.55,14685.10
+ra-lesion,20,FG3-C,"University of Bristol",249.00,354.88,105.88,15881.85,5293.95,10587.90
+ra-lesion,20,SYN1,"Cardiff University",247.00,361.46,114.46,17168.62,5722.87,11445.75
+ra-lesion,20,FG3-B,"University of Sheffield",222.00,311.06,89.06,13359.67,4453.22,8906.45
+ra-lesion,20,FG1-P2,"Oxford Brookes University",206.00,290.63,84.63,12694.51,4231.50,8463.01
+ra-lesion,20,FG2A-P1,"University of Surrey",120.00,150.67,30.67,4600.94,1533.65,3067.29
+ra-lesion,20,SYN2,"University of Manchester",108.00,212.21,104.21,15630.85,5210.28,10420.56
+ra-lesion,20,SYN3,"University of Wolverhampton",101.00,131.89,30.89,4633.75,1544.58,3089.17
+ra-lesion,20,SYN4,"University of Reading",85.00,124.24,39.24,5885.91,1961.97,3923.94
+ra-lesion,20,SYN5,"University of Liverpool",57.00,83.55,26.55,3982.13,1327.38,2654.76
+ra-lesion,20,SYN6,"University of Northumbria",55.00,67.79,12.79,1918.07,639.36,1278.71
+ra-lesion,20,FG2B-P2,"University of Glasgow",15.00,19.32,4.32,648.51,216.17,432.34
+ra-lesion,20,FG2A-P3,"University of East Anglia",3.00,5.44,2.44,366.28,122.09,244.19
+ra-lesion,20,FG2A-P2,"Royal Veterinary College",3.00,3.37,0.37,56.01,18.67,37.34
+ra-lesion,20,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,21,FG2B-P1,"Newcastle University",482.00,630.34,148.34,22251.00,7417.00,14834.00
+ra-lesion,21,FG1-P1,"King's College London",262.00,411.27,149.27,22389.88,7463.29,14926.58
+ra-lesion,21,FG3-C,"University of Bristol",249.00,357.40,108.40,16260.55,5420.18,10840.37
+ra-lesion,21,SYN1,"Cardiff University",247.00,363.69,116.69,17503.00,5834.33,11668.67
+ra-lesion,21,FG3-B,"University of Sheffield",222.00,312.91,90.91,13636.69,4545.56,9091.13
+ra-lesion,21,FG1-P2,"Oxford Brookes University",206.00,291.55,85.55,12832.34,4277.45,8554.89
+ra-lesion,21,FG2A-P1,"University of Surrey",120.00,151.63,31.63,4744.01,1581.34,3162.67
+ra-lesion,21,SYN2,"University of Manchester",108.00,215.45,107.45,16117.05,5372.35,10744.70
+ra-lesion,21,SYN3,"University of Wolverhampton",101.00,132.00,31.00,4650.21,1550.07,3100.14
+ra-lesion,21,SYN4,"University of Reading",85.00,124.77,39.77,5965.16,1988.39,3976.77
+ra-lesion,21,SYN5,"University of Liverpool",57.00,83.89,26.89,4033.60,1344.53,2689.07
+ra-lesion,21,SYN6,"University of Northumbria",55.00,68.19,13.19,1978.71,659.57,1319.14
+ra-lesion,21,FG2B-P2,"University of Glasgow",15.00,19.53,4.53,680.09,226.70,453.40
+ra-lesion,21,FG2A-P3,"University of East Anglia",3.00,5.51,2.51,376.76,125.59,251.18
+ra-lesion,21,FG2A-P2,"Royal Veterinary College",3.00,3.39,0.39,58.22,19.41,38.81
+ra-lesion,21,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,22,FG2B-P1,"Newcastle University",482.00,654.05,172.05,25807.13,8602.38,17204.76
+ra-lesion,22,FG1-P1,"King's College London",262.00,433.25,171.25,25687.65,8562.55,17125.10
+ra-lesion,22,FG3-C,"University of Bristol",249.00,374.20,125.20,18779.59,6259.86,12519.73
+ra-lesion,22,SYN1,"Cardiff University",247.00,381.48,134.48,20171.31,6723.77,13447.54
+ra-lesion,22,FG3-B,"University of Sheffield",222.00,328.78,106.78,16017.25,5339.08,10678.16
+ra-lesion,22,FG1-P2,"Oxford Brookes University",206.00,303.36,97.36,14603.68,4867.89,9735.78
+ra-lesion,22,FG2A-P1,"University of Surrey",120.00,155.93,35.93,5388.80,1796.27,3592.53
+ra-lesion,22,SYN2,"University of Manchester",108.00,232.01,124.01,18602.09,6200.70,12401.39
+ra-lesion,22,SYN3,"University of Wolverhampton",101.00,137.13,36.13,5419.79,1806.60,3613.19
+ra-lesion,22,SYN4,"University of Reading",85.00,131.19,46.19,6928.62,2309.54,4619.08
+ra-lesion,22,SYN5,"University of Liverpool",57.00,87.79,30.79,4617.99,1539.33,3078.66
+ra-lesion,22,SYN6,"University of Northumbria",55.00,70.47,15.47,2320.77,773.59,1547.18
+ra-lesion,22,FG2B-P2,"University of Glasgow",15.00,20.21,5.21,782.07,260.69,521.38
+ra-lesion,22,FG2A-P3,"University of East Anglia",3.00,5.91,2.91,436.14,145.38,290.76
+ra-lesion,22,FG2A-P2,"Royal Veterinary College",3.00,3.45,0.45,67.12,22.37,44.75
+ra-lesion,22,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,23,FG2B-P1,"Newcastle University",482.00,630.05,148.05,22207.35,7402.45,14804.90
+ra-lesion,23,FG1-P1,"King's College London",262.00,410.63,148.63,22294.74,7431.58,14863.16
+ra-lesion,23,FG3-C,"University of Bristol",249.00,357.36,108.36,16254.30,5418.10,10836.20
+ra-lesion,23,SYN1,"Cardiff University",247.00,364.39,117.39,17608.99,5869.66,11739.33
+ra-lesion,23,FG3-B,"University of Sheffield",222.00,315.15,93.15,13972.60,4657.53,9315.06
+ra-lesion,23,FG1-P2,"Oxford Brookes University",206.00,290.41,84.41,12662.01,4220.67,8441.34
+ra-lesion,23,FG2A-P1,"University of Surrey",120.00,151.17,31.17,4675.91,1558.64,3117.27
+ra-lesion,23,SYN2,"University of Manchester",108.00,216.51,108.51,16276.89,5425.63,10851.26
+ra-lesion,23,SYN3,"University of Wolverhampton",101.00,131.97,30.97,4645.78,1548.59,3097.19
+ra-lesion,23,SYN4,"University of Reading",85.00,125.20,40.20,6029.87,2009.96,4019.91
+ra-lesion,23,SYN5,"University of Liverpool",57.00,83.95,26.95,4042.57,1347.52,2695.05
+ra-lesion,23,SYN6,"University of Northumbria",55.00,68.41,13.41,2011.08,670.36,1340.72
+ra-lesion,23,FG2B-P2,"University of Glasgow",15.00,19.50,4.50,675.61,225.20,450.40
+ra-lesion,23,FG2A-P3,"University of East Anglia",3.00,5.56,2.56,383.94,127.98,255.96
+ra-lesion,23,FG2A-P2,"Royal Veterinary College",3.00,3.38,0.38,57.60,19.20,38.40
+ra-lesion,23,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,24,FG2B-P1,"Newcastle University",482.00,632.53,150.53,22579.39,7526.46,15052.92
+ra-lesion,24,FG1-P1,"King's College London",262.00,411.94,149.94,22491.36,7497.12,14994.24
+ra-lesion,24,FG3-C,"University of Bristol",249.00,356.24,107.24,16085.54,5361.85,10723.69
+ra-lesion,24,SYN1,"Cardiff University",247.00,365.49,118.49,17774.22,5924.74,11849.48
+ra-lesion,24,FG3-B,"University of Sheffield",222.00,315.18,93.18,13976.58,4658.86,9317.72
+ra-lesion,24,FG1-P2,"Oxford Brookes University",206.00,290.20,84.20,12630.06,4210.02,8420.04
+ra-lesion,24,FG2A-P1,"University of Surrey",120.00,150.95,30.95,4642.91,1547.64,3095.27
+ra-lesion,24,SYN2,"University of Manchester",108.00,216.20,108.20,16230.44,5410.15,10820.29
+ra-lesion,24,SYN3,"University of Wolverhampton",101.00,132.22,31.22,4683.44,1561.15,3122.29
+ra-lesion,24,SYN4,"University of Reading",85.00,125.66,40.66,6098.48,2032.83,4065.65
+ra-lesion,24,SYN5,"University of Liverpool",57.00,84.29,27.29,4093.42,1364.47,2728.94
+ra-lesion,24,SYN6,"University of Northumbria",55.00,68.36,13.36,2004.00,668.00,1336.00
+ra-lesion,24,FG2B-P2,"University of Glasgow",15.00,19.56,4.56,684.18,228.06,456.12
+ra-lesion,24,FG2A-P3,"University of East Anglia",3.00,5.63,2.63,394.47,131.49,262.98
+ra-lesion,24,FG2A-P2,"Royal Veterinary College",3.00,3.40,0.40,60.18,20.06,40.12
+ra-lesion,24,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,25,FG2B-P1,"Newcastle University",482.00,654.79,172.79,25917.93,8639.31,17278.62
+ra-lesion,25,FG1-P1,"King's College London",262.00,435.70,173.70,26055.43,8685.14,17370.29
+ra-lesion,25,FG3-C,"University of Bristol",249.00,369.37,120.37,18055.92,6018.64,12037.28
+ra-lesion,25,SYN1,"Cardiff University",247.00,381.56,134.56,20184.18,6728.06,13456.12
+ra-lesion,25,FG3-B,"University of Sheffield",222.00,325.85,103.85,15577.58,5192.53,10385.05
+ra-lesion,25,FG1-P2,"Oxford Brookes University",206.00,302.38,96.38,14457.42,4819.14,9638.28
+ra-lesion,25,FG2A-P1,"University of Surrey",120.00,155.51,35.51,5327.10,1775.70,3551.40
+ra-lesion,25,SYN2,"University of Manchester",108.00,232.36,124.36,18654.29,6218.10,12436.19
+ra-lesion,25,SYN3,"University of Wolverhampton",101.00,136.97,35.97,5395.04,1798.35,3596.69
+ra-lesion,25,SYN4,"University of Reading",85.00,130.98,45.98,6897.50,2299.17,4598.33
+ra-lesion,25,SYN5,"University of Liverpool",57.00,88.14,31.14,4671.16,1557.05,3114.10
+ra-lesion,25,SYN6,"University of Northumbria",55.00,70.14,15.14,2270.62,756.87,1513.74
+ra-lesion,25,FG2B-P2,"University of Glasgow",15.00,20.37,5.37,804.89,268.30,536.59
+ra-lesion,25,FG2A-P3,"University of East Anglia",3.00,5.95,2.95,442.23,147.41,294.82
+ra-lesion,25,FG2A-P2,"Royal Veterinary College",3.00,3.46,0.46,68.32,22.77,45.54
+ra-lesion,25,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,26,FG2B-P1,"Newcastle University",482.00,701.04,219.04,32856.22,10952.07,21904.15
+ra-lesion,26,FG1-P1,"King's College London",262.00,480.37,218.37,32755.83,10918.61,21837.22
+ra-lesion,26,FG3-C,"University of Bristol",249.00,399.83,150.83,22624.00,7541.33,15082.67
+ra-lesion,26,SYN1,"Cardiff University",247.00,415.11,168.11,25216.01,8405.34,16810.67
+ra-lesion,26,FG3-B,"University of Sheffield",222.00,351.06,129.06,19359.08,6453.03,12906.05
+ra-lesion,26,FG1-P2,"Oxford Brookes University",206.00,326.15,120.15,18023.15,6007.72,12015.44
+ra-lesion,26,FG2A-P1,"University of Surrey",120.00,164.13,44.13,6619.65,2206.55,4413.10
+ra-lesion,26,SYN2,"University of Manchester",108.00,262.61,154.61,23192.15,7730.72,15461.43
+ra-lesion,26,SYN3,"University of Wolverhampton",101.00,146.81,45.81,6870.97,2290.32,4580.65
+ra-lesion,26,SYN4,"University of Reading",85.00,142.96,57.96,8694.75,2898.25,5796.50
+ra-lesion,26,SYN5,"University of Liverpool",57.00,95.94,38.94,5841.19,1947.06,3894.13
+ra-lesion,26,SYN6,"University of Northumbria",55.00,74.05,19.05,2857.87,952.62,1905.25
+ra-lesion,26,FG2B-P2,"University of Glasgow",15.00,21.68,6.68,1001.73,333.91,667.82
+ra-lesion,26,FG2A-P3,"University of East Anglia",3.00,6.73,3.73,559.42,186.47,372.95
+ra-lesion,26,FG2A-P2,"Royal Veterinary College",3.00,3.58,0.58,86.83,28.94,57.88
+ra-lesion,26,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,27,FG2B-P1,"Newcastle University",482.00,633.84,151.84,22775.55,7591.85,15183.70
+ra-lesion,27,FG1-P1,"King's College London",262.00,415.42,153.42,23013.25,7671.08,15342.17
+ra-lesion,27,FG3-C,"University of Bristol",249.00,354.43,105.43,15814.75,5271.58,10543.17
+ra-lesion,27,SYN1,"Cardiff University",247.00,366.62,119.62,17943.25,5981.08,11962.17
+ra-lesion,27,FG3-B,"University of Sheffield",222.00,311.86,89.86,13479.52,4493.17,8986.34
+ra-lesion,27,FG1-P2,"Oxford Brookes University",206.00,289.92,83.92,12587.94,4195.98,8391.96
+ra-lesion,27,FG2A-P1,"University of Surrey",120.00,150.85,30.85,4627.35,1542.45,3084.90
+ra-lesion,27,SYN2,"University of Manchester",108.00,216.80,108.80,16319.36,5439.79,10879.57
+ra-lesion,27,SYN3,"University of Wolverhampton",101.00,133.15,32.15,4821.91,1607.30,3214.61
+ra-lesion,27,SYN4,"University of Reading",85.00,125.29,40.29,6043.66,2014.55,4029.11
+ra-lesion,27,SYN5,"University of Liverpool",57.00,83.95,26.95,4042.06,1347.35,2694.71
+ra-lesion,27,SYN6,"University of Northumbria",55.00,68.36,13.36,2004.29,668.10,1336.19
+ra-lesion,27,FG2B-P2,"University of Glasgow",15.00,19.64,4.64,696.29,232.10,464.19
+ra-lesion,27,FG2A-P3,"University of East Anglia",3.00,5.59,2.59,388.02,129.34,258.68
+ra-lesion,27,FG2A-P2,"Royal Veterinary College",3.00,3.41,0.41,61.60,20.53,41.07
+ra-lesion,27,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,28,FG2B-P1,"Newcastle University",482.00,634.25,152.25,22837.11,7612.37,15224.74
+ra-lesion,28,FG1-P1,"King's College London",262.00,416.42,154.42,23162.59,7720.86,15441.73
+ra-lesion,28,FG3-C,"University of Bristol",249.00,352.44,103.44,15516.54,5172.18,10344.36
+ra-lesion,28,SYN1,"Cardiff University",247.00,366.50,119.50,17924.55,5974.85,11949.70
+ra-lesion,28,FG3-B,"University of Sheffield",222.00,310.75,88.75,13312.31,4437.44,8874.87
+ra-lesion,28,FG1-P2,"Oxford Brookes University",206.00,290.21,84.21,12631.12,4210.37,8420.75
+ra-lesion,28,FG2A-P1,"University of Surrey",120.00,150.85,30.85,4628.21,1542.74,3085.47
+ra-lesion,28,SYN2,"University of Manchester",108.00,216.66,108.66,16298.51,5432.84,10865.67
+ra-lesion,28,SYN3,"University of Wolverhampton",101.00,133.29,32.29,4843.48,1614.49,3228.99
+ra-lesion,28,SYN4,"University of Reading",85.00,124.77,39.77,5965.69,1988.56,3977.13
+ra-lesion,28,SYN5,"University of Liverpool",57.00,83.97,26.97,4045.83,1348.61,2697.22
+ra-lesion,28,SYN6,"University of Northumbria",55.00,68.39,13.39,2007.78,669.26,1338.52
+ra-lesion,28,FG2B-P2,"University of Glasgow",15.00,19.58,4.58,687.16,229.05,458.11
+ra-lesion,28,FG2A-P3,"University of East Anglia",3.00,5.54,2.54,381.52,127.17,254.35
+ra-lesion,28,FG2A-P2,"Royal Veterinary College",3.00,3.38,0.38,57.25,19.08,38.17
+ra-lesion,28,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,29,FG2B-P1,"Newcastle University",482.00,634.73,152.73,22909.37,7636.46,15272.91
+ra-lesion,29,FG1-P1,"King's College London",262.00,416.98,154.98,23247.63,7749.21,15498.42
+ra-lesion,29,FG3-C,"University of Bristol",249.00,351.04,102.04,15306.68,5102.23,10204.45
+ra-lesion,29,SYN1,"Cardiff University",247.00,367.23,120.23,18034.47,6011.49,12022.98
+ra-lesion,29,FG3-B,"University of Sheffield",222.00,311.82,89.82,13473.28,4491.09,8982.18
+ra-lesion,29,FG1-P2,"Oxford Brookes University",206.00,290.89,84.89,12732.92,4244.31,8488.61
+ra-lesion,29,FG2A-P1,"University of Surrey",120.00,151.39,31.39,4708.84,1569.61,3139.23
+ra-lesion,29,SYN2,"University of Manchester",108.00,216.75,108.75,16312.33,5437.44,10874.88
+ra-lesion,29,SYN3,"University of Wolverhampton",101.00,132.80,31.80,4770.11,1590.04,3180.07
+ra-lesion,29,SYN4,"University of Reading",85.00,124.50,39.50,5925.21,1975.07,3950.14
+ra-lesion,29,SYN5,"University of Liverpool",57.00,83.98,26.98,4047.50,1349.17,2698.33
+ra-lesion,29,SYN6,"University of Northumbria",55.00,68.58,13.58,2036.97,678.99,1357.98
+ra-lesion,29,FG2B-P2,"University of Glasgow",15.00,19.55,4.55,682.75,227.58,455.17
+ra-lesion,29,FG2A-P3,"University of East Anglia",3.00,5.55,2.55,381.78,127.26,254.52
+ra-lesion,29,FG2A-P2,"Royal Veterinary College",3.00,3.37,0.37,55.94,18.65,37.29
+ra-lesion,29,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,30,FG2B-P1,"Newcastle University",482.00,635.12,153.12,22967.59,7655.86,15311.73
+ra-lesion,30,FG1-P1,"King's College London",262.00,416.38,154.38,23156.53,7718.84,15437.69
+ra-lesion,30,FG3-C,"University of Bristol",249.00,351.53,102.53,15379.59,5126.53,10253.06
+ra-lesion,30,SYN1,"Cardiff University",247.00,367.31,120.31,18047.05,6015.68,12031.37
+ra-lesion,30,FG3-B,"University of Sheffield",222.00,312.27,90.27,13540.84,4513.61,9027.23
+ra-lesion,30,FG1-P2,"Oxford Brookes University",206.00,291.25,85.25,12787.14,4262.38,8524.76
+ra-lesion,30,FG2A-P1,"University of Surrey",120.00,151.51,31.51,4726.72,1575.57,3151.15
+ra-lesion,30,SYN2,"University of Manchester",108.00,217.46,109.46,16419.58,5473.19,10946.39
+ra-lesion,30,SYN3,"University of Wolverhampton",101.00,132.65,31.65,4747.84,1582.61,3165.23
+ra-lesion,30,SYN4,"University of Reading",85.00,124.29,39.29,5893.84,1964.61,3929.23
+ra-lesion,30,SYN5,"University of Liverpool",57.00,84.11,27.11,4067.14,1355.71,2711.43
+ra-lesion,30,SYN6,"University of Northumbria",55.00,68.44,13.44,2016.04,672.01,1344.02
+ra-lesion,30,FG2B-P2,"University of Glasgow",15.00,19.66,4.66,699.67,233.22,466.45
+ra-lesion,30,FG2A-P3,"University of East Anglia",3.00,5.61,2.61,391.10,130.37,260.73
+ra-lesion,30,FG2A-P2,"Royal Veterinary College",3.00,3.39,0.39,57.85,19.28,38.57
+ra-lesion,30,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,31,FG2B-P1,"Newcastle University",482.00,644.43,162.43,24365.08,8121.69,16243.39
+ra-lesion,31,FG1-P1,"King's College London",262.00,425.11,163.11,24466.49,8155.50,16310.99
+ra-lesion,31,FG3-C,"University of Bristol",249.00,358.50,109.50,16425.14,5475.05,10950.09
+ra-lesion,31,SYN1,"Cardiff University",247.00,374.94,127.94,19191.29,6397.10,12794.19
+ra-lesion,31,FG3-B,"University of Sheffield",222.00,317.61,95.61,14341.60,4780.53,9561.07
+ra-lesion,31,FG1-P2,"Oxford Brookes University",206.00,294.78,88.78,13317.59,4439.20,8878.39
+ra-lesion,31,FG2A-P1,"University of Surrey",120.00,153.12,33.12,4967.57,1655.86,3311.71
+ra-lesion,31,SYN2,"University of Manchester",108.00,223.19,115.19,17278.32,5759.44,11518.88
+ra-lesion,31,SYN3,"University of Wolverhampton",101.00,134.34,33.34,5001.32,1667.11,3334.21
+ra-lesion,31,SYN4,"University of Reading",85.00,126.26,41.26,6189.19,2063.06,4126.13
+ra-lesion,31,SYN5,"University of Liverpool",57.00,85.09,28.09,4214.13,1404.71,2809.42
+ra-lesion,31,SYN6,"University of Northumbria",55.00,69.01,14.01,2101.85,700.62,1401.23
+ra-lesion,31,FG2B-P2,"University of Glasgow",15.00,19.92,4.92,738.38,246.13,492.25
+ra-lesion,31,FG2A-P3,"University of East Anglia",3.00,5.79,2.79,417.76,139.25,278.51
+ra-lesion,31,FG2A-P2,"Royal Veterinary College",3.00,3.42,0.42,63.02,21.01,42.01
+ra-lesion,31,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,32,FG2B-P1,"Newcastle University",482.00,635.36,153.36,23004.01,7668.00,15336.01
+ra-lesion,32,FG1-P1,"King's College London",262.00,417.91,155.91,23386.35,7795.45,15590.90
+ra-lesion,32,FG3-C,"University of Bristol",249.00,351.10,102.10,15314.81,5104.94,10209.87
+ra-lesion,32,SYN1,"Cardiff University",247.00,368.55,121.55,18232.97,6077.66,12155.31
+ra-lesion,32,FG3-B,"University of Sheffield",222.00,311.71,89.71,13456.94,4485.65,8971.29
+ra-lesion,32,FG1-P2,"Oxford Brookes University",206.00,291.40,85.40,12809.59,4269.86,8539.73
+ra-lesion,32,FG2A-P1,"University of Surrey",120.00,151.20,31.20,4679.53,1559.84,3119.69
+ra-lesion,32,SYN2,"University of Manchester",108.00,217.55,109.55,16433.09,5477.70,10955.39
+ra-lesion,32,SYN3,"University of Wolverhampton",101.00,133.03,32.03,4804.73,1601.58,3203.15
+ra-lesion,32,SYN4,"University of Reading",85.00,124.33,39.33,5899.49,1966.50,3932.99
+ra-lesion,32,SYN5,"University of Liverpool",57.00,84.14,27.14,4070.70,1356.90,2713.80
+ra-lesion,32,SYN6,"University of Northumbria",55.00,68.30,13.30,1994.70,664.90,1329.80
+ra-lesion,32,FG2B-P2,"University of Glasgow",15.00,19.69,4.69,703.04,234.35,468.69
+ra-lesion,32,FG2A-P3,"University of East Anglia",3.00,5.63,2.63,393.98,131.33,262.65
+ra-lesion,32,FG2A-P2,"Royal Veterinary College",3.00,3.40,0.40,59.86,19.95,39.91
+ra-lesion,32,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,33,FG2B-P1,"Newcastle University",482.00,635.85,153.85,23077.39,7692.46,15384.93
+ra-lesion,33,FG1-P1,"King's College London",262.00,417.27,155.27,23290.89,7763.63,15527.26
+ra-lesion,33,FG3-C,"University of Bristol",249.00,349.98,100.98,15147.06,5049.02,10098.04
+ra-lesion,33,SYN1,"Cardiff University",247.00,367.83,120.83,18124.39,6041.46,12082.93
+ra-lesion,33,FG3-B,"University of Sheffield",222.00,311.96,89.96,13494.66,4498.22,8996.44
+ra-lesion,33,FG1-P2,"Oxford Brookes University",206.00,292.22,86.22,12932.28,4310.76,8621.52
+ra-lesion,33,FG2A-P1,"University of Surrey",120.00,150.59,30.59,4587.91,1529.30,3058.60
+ra-lesion,33,SYN2,"University of Manchester",108.00,217.11,109.11,16365.89,5455.30,10910.59
+ra-lesion,33,SYN3,"University of Wolverhampton",101.00,133.10,32.10,4814.73,1604.91,3209.82
+ra-lesion,33,SYN4,"University of Reading",85.00,124.18,39.18,5877.60,1959.20,3918.40
+ra-lesion,33,SYN5,"University of Liverpool",57.00,83.92,26.92,4037.45,1345.82,2691.63
+ra-lesion,33,SYN6,"University of Northumbria",55.00,68.22,13.22,1983.32,661.11,1322.22
+ra-lesion,33,FG2B-P2,"University of Glasgow",15.00,19.86,4.86,728.93,242.98,485.95
+ra-lesion,33,FG2A-P3,"University of East Anglia",3.00,5.65,2.65,397.44,132.48,264.96
+ra-lesion,33,FG2A-P2,"Royal Veterinary College",3.00,3.40,0.40,59.63,19.88,39.75
+ra-lesion,33,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,34,FG2B-P1,"Newcastle University",482.00,634.79,152.79,22918.72,7639.57,15279.14
+ra-lesion,34,FG1-P1,"King's College London",262.00,417.07,155.07,23259.98,7753.33,15506.65
+ra-lesion,34,FG3-C,"University of Bristol",249.00,349.21,100.21,15031.50,5010.50,10021.00
+ra-lesion,34,SYN1,"Cardiff University",247.00,367.08,120.08,18011.92,6003.97,12007.95
+ra-lesion,34,FG3-B,"University of Sheffield",222.00,311.51,89.51,13425.76,4475.25,8950.50
+ra-lesion,34,FG1-P2,"Oxford Brookes University",206.00,293.01,87.01,13051.25,4350.42,8700.83
+ra-lesion,34,FG2A-P1,"University of Surrey",120.00,150.58,30.58,4586.78,1528.93,3057.86
+ra-lesion,34,SYN2,"University of Manchester",108.00,217.87,109.87,16479.98,5493.33,10986.65
+ra-lesion,34,SYN3,"University of Wolverhampton",101.00,133.21,32.21,4831.09,1610.36,3220.73
+ra-lesion,34,SYN4,"University of Reading",85.00,124.05,39.05,5857.62,1952.54,3905.08
+ra-lesion,34,SYN5,"University of Liverpool",57.00,84.18,27.18,4077.37,1359.12,2718.24
+ra-lesion,34,SYN6,"University of Northumbria",55.00,67.95,12.95,1942.26,647.42,1294.84
+ra-lesion,34,FG2B-P2,"University of Glasgow",15.00,19.78,4.78,716.68,238.89,477.79
+ra-lesion,34,FG2A-P3,"University of East Anglia",3.00,5.57,2.57,384.77,128.26,256.51
+ra-lesion,34,FG2A-P2,"Royal Veterinary College",3.00,3.40,0.40,60.31,20.10,40.20
+ra-lesion,34,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,35,FG2B-P1,"Newcastle University",482.00,636.41,154.41,23161.93,7720.64,15441.29
+ra-lesion,35,FG1-P1,"King's College London",262.00,417.03,155.03,23254.57,7751.52,15503.04
+ra-lesion,35,FG3-C,"University of Bristol",249.00,349.26,100.26,15038.54,5012.85,10025.69
+ra-lesion,35,SYN1,"Cardiff University",247.00,366.81,119.81,17970.91,5990.30,11980.60
+ra-lesion,35,FG3-B,"University of Sheffield",222.00,309.92,87.92,13187.99,4396.00,8791.99
+ra-lesion,35,FG1-P2,"Oxford Brookes University",206.00,293.93,87.93,13189.63,4396.54,8793.09
+ra-lesion,35,FG2A-P1,"University of Surrey",120.00,149.89,29.89,4484.24,1494.75,2989.49
+ra-lesion,35,SYN2,"University of Manchester",108.00,218.12,110.12,16517.69,5505.90,11011.79
+ra-lesion,35,SYN3,"University of Wolverhampton",101.00,133.20,32.20,4830.15,1610.05,3220.10
+ra-lesion,35,SYN4,"University of Reading",85.00,124.32,39.32,5897.62,1965.87,3931.75
+ra-lesion,35,SYN5,"University of Liverpool",57.00,84.15,27.15,4072.11,1357.37,2714.74
+ra-lesion,35,SYN6,"University of Northumbria",55.00,68.15,13.15,1972.25,657.42,1314.84
+ra-lesion,35,FG2B-P2,"University of Glasgow",15.00,19.68,4.68,702.29,234.10,468.20
+ra-lesion,35,FG2A-P3,"University of East Anglia",3.00,5.60,2.60,389.70,129.90,259.80
+ra-lesion,35,FG2A-P2,"Royal Veterinary College",3.00,3.44,0.44,65.30,21.77,43.53
+ra-lesion,35,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,36,FG2B-P1,"Newcastle University",482.00,635.65,153.65,23047.92,7682.64,15365.28
+ra-lesion,36,FG1-P1,"King's College London",262.00,415.91,153.91,23086.11,7695.37,15390.74
+ra-lesion,36,FG3-C,"University of Bristol",249.00,349.39,100.39,15057.87,5019.29,10038.58
+ra-lesion,36,SYN1,"Cardiff University",247.00,366.46,119.46,17919.20,5973.07,11946.13
+ra-lesion,36,FG3-B,"University of Sheffield",222.00,309.34,87.34,13100.63,4366.88,8733.75
+ra-lesion,36,FG1-P2,"Oxford Brookes University",206.00,294.20,88.20,13229.52,4409.84,8819.68
+ra-lesion,36,FG2A-P1,"University of Surrey",120.00,150.26,30.26,4538.69,1512.90,3025.79
+ra-lesion,36,SYN2,"University of Manchester",108.00,217.06,109.06,16359.13,5453.04,10906.09
+ra-lesion,36,SYN3,"University of Wolverhampton",101.00,133.35,32.35,4851.91,1617.30,3234.61
+ra-lesion,36,SYN4,"University of Reading",85.00,124.48,39.48,5921.42,1973.81,3947.61
+ra-lesion,36,SYN5,"University of Liverpool",57.00,84.20,27.20,4080.18,1360.06,2720.12
+ra-lesion,36,SYN6,"University of Northumbria",55.00,68.19,13.19,1978.06,659.35,1318.71
+ra-lesion,36,FG2B-P2,"University of Glasgow",15.00,19.67,4.67,699.84,233.28,466.56
+ra-lesion,36,FG2A-P3,"University of East Anglia",3.00,5.58,2.58,386.69,128.90,257.79
+ra-lesion,36,FG2A-P2,"Royal Veterinary College",3.00,3.40,0.40,60.38,20.13,40.25
+ra-lesion,36,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,37,FG2B-P1,"Newcastle University",482.00,633.20,151.20,22679.40,7559.80,15119.60
+ra-lesion,37,FG1-P1,"King's College London",262.00,413.45,151.45,22716.85,7572.28,15144.57
+ra-lesion,37,FG3-C,"University of Bristol",249.00,350.11,101.11,15166.43,5055.48,10110.96
+ra-lesion,37,SYN1,"Cardiff University",247.00,365.62,118.62,17792.41,5930.80,11861.61
+ra-lesion,37,FG3-B,"University of Sheffield",222.00,308.61,86.61,12991.74,4330.58,8661.16
+ra-lesion,37,FG1-P2,"Oxford Brookes University",206.00,294.39,88.39,13257.85,4419.28,8838.57
+ra-lesion,37,FG2A-P1,"University of Surrey",120.00,150.84,30.84,4625.30,1541.77,3083.53
+ra-lesion,37,SYN2,"University of Manchester",108.00,216.05,108.05,16207.00,5402.33,10804.67
+ra-lesion,37,SYN3,"University of Wolverhampton",101.00,133.61,32.61,4891.77,1630.59,3261.18
+ra-lesion,37,SYN4,"University of Reading",85.00,124.50,39.50,5924.56,1974.85,3949.70
+ra-lesion,37,SYN5,"University of Liverpool",57.00,84.61,27.61,4141.30,1380.43,2760.87
+ra-lesion,37,SYN6,"University of Northumbria",55.00,68.25,13.25,1987.47,662.49,1324.98
+ra-lesion,37,FG2B-P2,"University of Glasgow",15.00,19.69,4.69,702.79,234.26,468.52
+ra-lesion,37,FG2A-P3,"University of East Anglia",3.00,5.58,2.58,386.78,128.93,257.85
+ra-lesion,37,FG2A-P2,"Royal Veterinary College",3.00,3.40,0.40,60.31,20.10,40.20
+ra-lesion,37,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,38,FG2B-P1,"Newcastle University",482.00,635.36,153.36,23003.61,7667.87,15335.74
+ra-lesion,38,FG1-P1,"King's College London",262.00,412.43,150.43,22565.03,7521.68,15043.35
+ra-lesion,38,FG3-C,"University of Bristol",249.00,350.33,101.33,15199.87,5066.62,10133.25
+ra-lesion,38,SYN1,"Cardiff University",247.00,365.46,118.46,17769.41,5923.14,11846.27
+ra-lesion,38,FG3-B,"University of Sheffield",222.00,309.03,87.03,13055.14,4351.71,8703.42
+ra-lesion,38,FG1-P2,"Oxford Brookes University",206.00,293.35,87.35,13101.78,4367.26,8734.52
+ra-lesion,38,FG2A-P1,"University of Surrey",120.00,151.40,31.40,4710.04,1570.01,3140.02
+ra-lesion,38,SYN2,"University of Manchester",108.00,215.82,107.82,16172.59,5390.86,10781.73
+ra-lesion,38,SYN3,"University of Wolverhampton",101.00,133.62,32.62,4892.82,1630.94,3261.88
+ra-lesion,38,SYN4,"University of Reading",85.00,124.32,39.32,5897.76,1965.92,3931.84
+ra-lesion,38,SYN5,"University of Liverpool",57.00,84.69,27.69,4152.98,1384.33,2768.66
+ra-lesion,38,SYN6,"University of Northumbria",55.00,68.15,13.15,1972.68,657.56,1315.12
+ra-lesion,38,FG2B-P2,"University of Glasgow",15.00,19.67,4.67,700.27,233.42,466.85
+ra-lesion,38,FG2A-P3,"University of East Anglia",3.00,5.57,2.57,385.09,128.36,256.73
+ra-lesion,38,FG2A-P2,"Royal Veterinary College",3.00,3.41,0.41,62.02,20.67,41.34
+ra-lesion,38,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,39,FG2B-P1,"Newcastle University",482.00,659.55,177.55,26632.24,8877.41,17754.83
+ra-lesion,39,FG1-P1,"King's College London",262.00,436.94,174.94,26241.01,8747.00,17494.01
+ra-lesion,39,FG3-C,"University of Bristol",249.00,366.77,117.77,17665.67,5888.56,11777.12
+ra-lesion,39,SYN1,"Cardiff University",247.00,383.94,136.94,20541.74,6847.25,13694.49
+ra-lesion,39,FG3-B,"University of Sheffield",222.00,323.70,101.70,15255.23,5085.08,10170.15
+ra-lesion,39,FG1-P2,"Oxford Brookes University",206.00,306.27,100.27,15041.01,5013.67,10027.34
+ra-lesion,39,FG2A-P1,"University of Surrey",120.00,155.93,35.93,5389.13,1796.38,3592.75
+ra-lesion,39,SYN2,"University of Manchester",108.00,231.05,123.05,18457.19,6152.40,12304.79
+ra-lesion,39,SYN3,"University of Wolverhampton",101.00,138.88,37.88,5681.52,1893.84,3787.68
+ra-lesion,39,SYN4,"University of Reading",85.00,130.64,45.64,6846.46,2282.15,4564.31
+ra-lesion,39,SYN5,"University of Liverpool",57.00,89.20,32.20,4829.36,1609.79,3219.58
+ra-lesion,39,SYN6,"University of Northumbria",55.00,70.18,15.18,2276.75,758.92,1517.83
+ra-lesion,39,FG2B-P2,"University of Glasgow",15.00,20.49,5.49,823.24,274.41,548.83
+ra-lesion,39,FG2A-P3,"University of East Anglia",3.00,5.93,2.93,438.85,146.28,292.56
+ra-lesion,39,FG2A-P2,"Royal Veterinary College",3.00,3.48,0.48,71.91,23.97,47.94
+ra-lesion,39,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,40,FG2B-P1,"Newcastle University",482.00,635.62,153.62,23042.90,7680.97,15361.93
+ra-lesion,40,FG1-P1,"King's College London",262.00,413.37,151.37,22705.83,7568.61,15137.22
+ra-lesion,40,FG3-C,"University of Bristol",249.00,350.90,101.90,15284.88,5094.96,10189.92
+ra-lesion,40,SYN1,"Cardiff University",247.00,366.03,119.03,17854.42,5951.47,11902.94
+ra-lesion,40,FG3-B,"University of Sheffield",222.00,310.24,88.24,13235.71,4411.90,8823.81
+ra-lesion,40,FG1-P2,"Oxford Brookes University",206.00,291.80,85.80,12869.75,4289.92,8579.83
+ra-lesion,40,FG2A-P1,"University of Surrey",120.00,150.91,30.91,4636.94,1545.65,3091.29
+ra-lesion,40,SYN2,"University of Manchester",108.00,216.97,108.97,16345.09,5448.36,10896.73
+ra-lesion,40,SYN3,"University of Wolverhampton",101.00,133.73,32.73,4909.39,1636.46,3272.93
+ra-lesion,40,SYN4,"University of Reading",85.00,124.46,39.46,5918.57,1972.86,3945.71
+ra-lesion,40,SYN5,"University of Liverpool",57.00,84.78,27.78,4167.33,1389.11,2778.22
+ra-lesion,40,SYN6,"University of Northumbria",55.00,68.12,13.12,1967.82,655.94,1311.88
+ra-lesion,40,FG2B-P2,"University of Glasgow",15.00,19.65,4.65,697.08,232.36,464.72
+ra-lesion,40,FG2A-P3,"University of East Anglia",3.00,5.55,2.55,382.33,127.44,254.89
+ra-lesion,40,FG2A-P2,"Royal Veterinary College",3.00,3.37,0.37,56.19,18.73,37.46
+ra-lesion,40,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,41,FG2B-P1,"Newcastle University",482.00,660.58,178.58,26786.70,8928.90,17857.80
+ra-lesion,41,FG1-P1,"King's College London",262.00,435.54,173.54,26030.25,8676.75,17353.50
+ra-lesion,41,FG3-C,"University of Bristol",249.00,365.41,116.41,17462.07,5820.69,11641.38
+ra-lesion,41,SYN1,"Cardiff University",247.00,382.26,135.26,20288.53,6762.84,13525.69
+ra-lesion,41,FG3-B,"University of Sheffield",222.00,324.47,102.47,15370.59,5123.53,10247.06
+ra-lesion,41,FG1-P2,"Oxford Brookes University",206.00,305.67,99.67,14950.35,4983.45,9966.90
+ra-lesion,41,FG2A-P1,"University of Surrey",120.00,155.31,35.31,5296.95,1765.65,3531.30
+ra-lesion,41,SYN2,"University of Manchester",108.00,233.79,125.79,18869.04,6289.68,12579.36
+ra-lesion,41,SYN3,"University of Wolverhampton",101.00,139.45,38.45,5766.84,1922.28,3844.56
+ra-lesion,41,SYN4,"University of Reading",85.00,130.33,45.33,6799.72,2266.57,4533.14
+ra-lesion,41,SYN5,"University of Liverpool",57.00,89.07,32.07,4810.93,1603.64,3207.29
+ra-lesion,41,SYN6,"University of Northumbria",55.00,70.19,15.19,2278.11,759.37,1518.74
+ra-lesion,41,FG2B-P2,"University of Glasgow",15.00,20.48,5.48,821.74,273.91,547.82
+ra-lesion,41,FG2A-P3,"University of East Anglia",3.00,6.03,3.03,454.47,151.49,302.98
+ra-lesion,41,FG2A-P2,"Royal Veterinary College",3.00,3.44,0.44,65.91,21.97,43.94
+ra-lesion,41,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,42,FG2B-P1,"Newcastle University",482.00,644.06,162.06,24309.58,8103.19,16206.38
+ra-lesion,42,FG1-P1,"King's College London",262.00,421.93,159.93,23989.75,7996.58,15993.16
+ra-lesion,42,FG3-C,"University of Bristol",249.00,356.87,107.87,16180.79,5393.60,10787.19
+ra-lesion,42,SYN1,"Cardiff University",247.00,369.93,122.93,18440.04,6146.68,12293.36
+ra-lesion,42,FG3-B,"University of Sheffield",222.00,315.41,93.41,14011.82,4670.61,9341.21
+ra-lesion,42,FG1-P2,"Oxford Brookes University",206.00,296.86,90.86,13628.37,4542.79,9085.58
+ra-lesion,42,FG2A-P1,"University of Surrey",120.00,151.25,31.25,4686.99,1562.33,3124.66
+ra-lesion,42,SYN2,"University of Manchester",108.00,222.50,114.50,17174.39,5724.80,11449.59
+ra-lesion,42,SYN3,"University of Wolverhampton",101.00,136.11,35.11,5266.62,1755.54,3511.08
+ra-lesion,42,SYN4,"University of Reading",85.00,126.27,41.27,6190.79,2063.60,4127.19
+ra-lesion,42,SYN5,"University of Liverpool",57.00,86.17,29.17,4376.03,1458.68,2917.35
+ra-lesion,42,SYN6,"University of Northumbria",55.00,68.85,13.85,2077.69,692.56,1385.12
+ra-lesion,42,FG2B-P2,"University of Glasgow",15.00,20.06,5.06,759.66,253.22,506.44
+ra-lesion,42,FG2A-P3,"University of East Anglia",3.00,5.77,2.77,415.76,138.59,277.17
+ra-lesion,42,FG2A-P2,"Royal Veterinary College",3.00,3.40,0.40,59.72,19.91,39.81
+ra-lesion,42,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,43,FG2B-P1,"Newcastle University",482.00,635.58,153.58,23037.24,7679.08,15358.16
+ra-lesion,43,FG1-P1,"King's College London",262.00,412.72,150.72,22608.72,7536.24,15072.48
+ra-lesion,43,FG3-C,"University of Bristol",249.00,350.53,101.53,15229.29,5076.43,10152.86
+ra-lesion,43,SYN1,"Cardiff University",247.00,364.37,117.37,17606.24,5868.75,11737.49
+ra-lesion,43,FG3-B,"University of Sheffield",222.00,311.06,89.06,13359.39,4453.13,8906.26
+ra-lesion,43,FG1-P2,"Oxford Brookes University",206.00,291.90,85.90,12885.61,4295.20,8590.41
+ra-lesion,43,FG2A-P1,"University of Surrey",120.00,149.72,29.72,4457.78,1485.93,2971.86
+ra-lesion,43,SYN2,"University of Manchester",108.00,217.80,109.80,16469.41,5489.80,10979.61
+ra-lesion,43,SYN3,"University of Wolverhampton",101.00,133.98,32.98,4946.89,1648.96,3297.93
+ra-lesion,43,SYN4,"University of Reading",85.00,124.61,39.61,5941.43,1980.48,3960.95
+ra-lesion,43,SYN5,"University of Liverpool",57.00,84.49,27.49,4123.52,1374.51,2749.01
+ra-lesion,43,SYN6,"University of Northumbria",55.00,68.32,13.32,1998.21,666.07,1332.14
+ra-lesion,43,FG2B-P2,"University of Glasgow",15.00,19.68,4.68,702.01,234.00,468.01
+ra-lesion,43,FG2A-P3,"University of East Anglia",3.00,5.62,2.62,392.26,130.75,261.51
+ra-lesion,43,FG2A-P2,"Royal Veterinary College",3.00,3.39,0.39,58.11,19.37,38.74
+ra-lesion,43,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,44,FG2B-P1,"Newcastle University",482.00,638.05,156.05,23407.62,7802.54,15605.08
+ra-lesion,44,FG1-P1,"King's College London",262.00,412.34,150.34,22551.24,7517.08,15034.16
+ra-lesion,44,FG3-C,"University of Bristol",249.00,351.66,102.66,15398.79,5132.93,10265.86
+ra-lesion,44,SYN1,"Cardiff University",247.00,364.37,117.37,17605.82,5868.61,11737.21
+ra-lesion,44,FG3-B,"University of Sheffield",222.00,311.15,89.15,13372.27,4457.42,8914.85
+ra-lesion,44,FG1-P2,"Oxford Brookes University",206.00,292.85,86.85,13027.39,4342.46,8684.92
+ra-lesion,44,FG2A-P1,"University of Surrey",120.00,148.94,28.94,4341.17,1447.06,2894.12
+ra-lesion,44,SYN2,"University of Manchester",108.00,217.90,109.90,16484.67,5494.89,10989.78
+ra-lesion,44,SYN3,"University of Wolverhampton",101.00,134.43,33.43,5014.72,1671.57,3343.15
+ra-lesion,44,SYN4,"University of Reading",85.00,124.75,39.75,5962.86,1987.62,3975.24
+ra-lesion,44,SYN5,"University of Liverpool",57.00,84.68,27.68,4152.30,1384.10,2768.20
+ra-lesion,44,SYN6,"University of Northumbria",55.00,68.20,13.20,1979.28,659.76,1319.52
+ra-lesion,44,FG2B-P2,"University of Glasgow",15.00,19.57,4.57,685.93,228.64,457.28
+ra-lesion,44,FG2A-P3,"University of East Anglia",3.00,5.65,2.65,396.76,132.25,264.51
+ra-lesion,44,FG2A-P2,"Royal Veterinary College",3.00,3.39,0.39,58.44,19.48,38.96
+ra-lesion,44,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,45,FG2B-P1,"Newcastle University",482.00,638.22,156.22,23432.95,7810.98,15621.97
+ra-lesion,45,FG1-P1,"King's College London",262.00,412.56,150.56,22584.49,7528.16,15056.33
+ra-lesion,45,FG3-C,"University of Bristol",249.00,351.90,102.90,15434.61,5144.87,10289.74
+ra-lesion,45,SYN1,"Cardiff University",247.00,363.78,116.78,17516.99,5839.00,11677.99
+ra-lesion,45,FG3-B,"University of Sheffield",222.00,308.63,86.63,12994.98,4331.66,8663.32
+ra-lesion,45,FG1-P2,"Oxford Brookes University",206.00,293.40,87.40,13109.58,4369.86,8739.72
+ra-lesion,45,FG2A-P1,"University of Surrey",120.00,149.18,29.18,4377.62,1459.21,2918.41
+ra-lesion,45,SYN2,"University of Manchester",108.00,219.56,111.56,16734.48,5578.16,11156.32
+ra-lesion,45,SYN3,"University of Wolverhampton",101.00,134.26,33.26,4989.63,1663.21,3326.42
+ra-lesion,45,SYN4,"University of Reading",85.00,124.46,39.46,5918.73,1972.91,3945.82
+ra-lesion,45,SYN5,"University of Liverpool",57.00,84.71,27.71,4157.13,1385.71,2771.42
+ra-lesion,45,SYN6,"University of Northumbria",55.00,68.02,13.02,1952.69,650.90,1301.79
+ra-lesion,45,FG2B-P2,"University of Glasgow",15.00,19.55,4.55,681.89,227.30,454.59
+ra-lesion,45,FG2A-P3,"University of East Anglia",3.00,5.69,2.69,403.45,134.48,268.97
+ra-lesion,45,FG2A-P2,"Royal Veterinary College",3.00,3.40,0.40,59.63,19.88,39.75
+ra-lesion,45,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,46,FG2B-P1,"Newcastle University",482.00,638.77,156.77,23515.34,7838.45,15676.89
+ra-lesion,46,FG1-P1,"King's College London",262.00,413.42,151.42,22713.38,7571.13,15142.25
+ra-lesion,46,FG3-C,"University of Bristol",249.00,351.99,102.99,15448.08,5149.36,10298.72
+ra-lesion,46,SYN1,"Cardiff University",247.00,364.47,117.47,17620.95,5873.65,11747.30
+ra-lesion,46,FG3-B,"University of Sheffield",222.00,309.79,87.79,13168.21,4389.40,8778.80
+ra-lesion,46,FG1-P2,"Oxford Brookes University",206.00,292.56,86.56,12983.70,4327.90,8655.80
+ra-lesion,46,FG2A-P1,"University of Surrey",120.00,148.75,28.75,4312.85,1437.62,2875.23
+ra-lesion,46,SYN2,"University of Manchester",108.00,219.48,111.48,16721.77,5573.92,11147.84
+ra-lesion,46,SYN3,"University of Wolverhampton",101.00,133.97,32.97,4945.16,1648.39,3296.77
+ra-lesion,46,SYN4,"University of Reading",85.00,124.27,39.27,5890.86,1963.62,3927.24
+ra-lesion,46,SYN5,"University of Liverpool",57.00,84.45,27.45,4118.07,1372.69,2745.38
+ra-lesion,46,SYN6,"University of Northumbria",55.00,67.87,12.87,1929.86,643.29,1286.57
+ra-lesion,46,FG2B-P2,"University of Glasgow",15.00,19.54,4.54,681.74,227.25,454.49
+ra-lesion,46,FG2A-P3,"University of East Anglia",3.00,5.60,2.60,390.55,130.18,260.37
+ra-lesion,46,FG2A-P2,"Royal Veterinary College",3.00,3.39,0.39,59.01,19.67,39.34
+ra-lesion,46,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,47,FG2B-P1,"Newcastle University",482.00,661.05,179.05,26856.77,8952.26,17904.51
+ra-lesion,47,FG1-P1,"King's College London",262.00,435.39,173.39,26008.46,8669.49,17338.97
+ra-lesion,47,FG3-C,"University of Bristol",249.00,366.86,117.86,17678.52,5892.84,11785.68
+ra-lesion,47,SYN1,"Cardiff University",247.00,382.23,135.23,20284.42,6761.47,13522.95
+ra-lesion,47,FG3-B,"University of Sheffield",222.00,323.48,101.48,15221.73,5073.91,10147.82
+ra-lesion,47,FG1-P2,"Oxford Brookes University",206.00,306.08,100.08,15011.26,5003.75,10007.51
+ra-lesion,47,FG2A-P1,"University of Surrey",120.00,152.89,32.89,4933.45,1644.48,3288.97
+ra-lesion,47,SYN2,"University of Manchester",108.00,236.05,128.05,19206.84,6402.28,12804.56
+ra-lesion,47,SYN3,"University of Wolverhampton",101.00,138.83,37.83,5674.06,1891.35,3782.71
+ra-lesion,47,SYN4,"University of Reading",85.00,131.07,46.07,6909.83,2303.28,4606.55
+ra-lesion,47,SYN5,"University of Liverpool",57.00,88.99,31.99,4798.31,1599.44,3198.87
+ra-lesion,47,SYN6,"University of Northumbria",55.00,69.88,14.88,2231.47,743.82,1487.64
+ra-lesion,47,FG2B-P2,"University of Glasgow",15.00,20.33,5.33,799.60,266.53,533.06
+ra-lesion,47,FG2A-P3,"University of East Anglia",3.00,6.04,3.04,455.79,151.93,303.86
+ra-lesion,47,FG2A-P2,"Royal Veterinary College",3.00,3.45,0.45,67.28,22.43,44.86
+ra-lesion,47,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,48,FG2B-P1,"Newcastle University",482.00,647.39,165.39,24809.16,8269.72,16539.44
+ra-lesion,48,FG1-P1,"King's College London",262.00,422.46,160.46,24069.71,8023.24,16046.47
+ra-lesion,48,FG3-C,"University of Bristol",249.00,358.15,109.15,16372.86,5457.62,10915.24
+ra-lesion,48,SYN1,"Cardiff University",247.00,372.20,125.20,18779.57,6259.86,12519.71
+ra-lesion,48,FG3-B,"University of Sheffield",222.00,317.33,95.33,14300.00,4766.67,9533.33
+ra-lesion,48,FG1-P2,"Oxford Brookes University",206.00,298.90,92.90,13935.30,4645.10,9290.20
+ra-lesion,48,FG2A-P1,"University of Surrey",120.00,150.48,30.48,4572.24,1524.08,3048.16
+ra-lesion,48,SYN2,"University of Manchester",108.00,227.52,119.52,17927.85,5975.95,11951.90
+ra-lesion,48,SYN3,"University of Wolverhampton",101.00,136.02,35.02,5253.10,1751.03,3502.07
+ra-lesion,48,SYN4,"University of Reading",85.00,127.79,42.79,6417.88,2139.29,4278.59
+ra-lesion,48,SYN5,"University of Liverpool",57.00,86.64,29.64,4445.72,1481.91,2963.82
+ra-lesion,48,SYN6,"University of Northumbria",55.00,68.71,13.71,2056.12,685.37,1370.75
+ra-lesion,48,FG2B-P2,"University of Glasgow",15.00,19.95,4.95,741.91,247.30,494.61
+ra-lesion,48,FG2A-P3,"University of East Anglia",3.00,5.76,2.76,414.29,138.10,276.19
+ra-lesion,48,FG2A-P2,"Royal Veterinary College",3.00,3.42,0.42,63.73,21.24,42.48
+ra-lesion,48,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+ra-lesion,49,FG2B-P1,"Newcastle University",482.00,634.86,152.86,22928.40,7642.80,15285.60
+ra-lesion,49,FG1-P1,"King's College London",262.00,411.86,149.86,22478.96,7492.99,14985.97
+ra-lesion,49,FG3-C,"University of Bristol",249.00,351.91,102.91,15436.52,5145.51,10291.01
+ra-lesion,49,SYN1,"Cardiff University",247.00,363.98,116.98,17546.40,5848.80,11697.60
+ra-lesion,49,FG3-B,"University of Sheffield",222.00,311.69,89.69,13453.09,4484.36,8968.73
+ra-lesion,49,FG1-P2,"Oxford Brookes University",206.00,293.57,87.57,13135.07,4378.36,8756.71
+ra-lesion,49,FG2A-P1,"University of Surrey",120.00,148.46,28.46,4269.74,1423.25,2846.49
+ra-lesion,49,SYN2,"University of Manchester",108.00,219.93,111.93,16788.93,5596.31,11192.62
+ra-lesion,49,SYN3,"University of Wolverhampton",101.00,133.74,32.74,4910.71,1636.90,3273.80
+ra-lesion,49,SYN4,"University of Reading",85.00,124.93,39.93,5989.42,1996.47,3992.95
+ra-lesion,49,SYN5,"University of Liverpool",57.00,84.34,27.34,4101.48,1367.16,2734.32
+ra-lesion,49,SYN6,"University of Northumbria",55.00,67.96,12.96,1943.86,647.95,1295.91
+ra-lesion,49,FG2B-P2,"University of Glasgow",15.00,19.51,4.51,677.18,225.73,451.45
+ra-lesion,49,FG2A-P3,"University of East Anglia",3.00,5.54,2.54,380.55,126.85,253.70
+ra-lesion,49,FG2A-P2,"Royal Veterinary College",3.00,3.41,0.41,60.83,20.28,40.55
+ra-lesion,49,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00

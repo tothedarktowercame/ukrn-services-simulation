@@ -1,0 +1,306 @@
+(ns notebooks.ukrn-v2-verification-test
+  (:require [clojure.java.io :as io]
+            [clojure.string :as str]
+            [clojure.test :refer [deftest is testing]]
+            [clojure.test.check :as tc]
+            [clojure.test.check.generators :as gen]
+            [clojure.test.check.properties :as prop]
+            [malli.core :as m]
+            [notebooks.ukrn-v2-contracts :as contracts]
+            [notebooks.ukrn-v2-dynamics :as dyn]
+            [notebooks.ukrn-v2-runner :as run]
+            [notebooks.ukrn-v2-substrate :as sub]
+            [scripts.run-v11-panels :as panels]))
+
+(def ^:private finite-double-gen
+  (gen/double* {:infinite? false
+                :NaN? false
+                :min 0.0
+                :max 10000.0}))
+
+(def ^:private unit-double-gen
+  (gen/double* {:infinite? false
+                :NaN? false
+                :min 0.05
+                :max 0.95}))
+
+(def ^:private positive-scale-gen
+  (gen/double* {:infinite? false
+                :NaN? false
+                :min 1.0e-6
+                :max 1000.0}))
+
+(defn- approx=
+  ([x y] (approx= x y 1.0e-9))
+  ([x y epsilon]
+   (<= (Math/abs (- (double x) (double y))) epsilon)))
+
+(defn- finite-number?
+  [x]
+  (let [d (double x)]
+    (and (not (Double/isNaN d))
+         (not (Double/isInfinite d)))))
+
+(defn- complete-npt
+  [value]
+  (zipmap sub/NPT-FACTOR-KEYS (repeat value)))
+
+(defn- a-patterns
+  []
+  (->> (get-in sub/assumptions-v3 [:pattern-model :patterns])
+       (filter #(#{:shared-maintenance :contribution-pathways :visible-impact} (:id %)))
+       (map #(select-keys % [:id :gate :support]))))
+
+(defn- pattern-strength
+  [npt {:keys [gate support]}]
+  (let [gate-vals (mapv #(get npt % 0.4) gate)
+        support-vals (mapv #(get npt % 0.4) support)
+        gate-score (if (empty? gate-vals)
+                     0.5
+                     (Math/pow (reduce * 1.0 gate-vals) (/ 1.0 (count gate-vals))))
+        support-score (if (empty? support-vals)
+                        0.0
+                        (/ (reduce + 0.0 support-vals) (count support-vals)))]
+    (-> (+ gate-score (* (- 1.0 gate-score) 0.3 support-score))
+        (max 0.0)
+        (min 1.0))))
+
+(defn- a-strengths
+  [npt]
+  (mapv #(pattern-strength npt %) (a-patterns)))
+
+(defn- small-config
+  []
+  (assoc run/DEFAULT-CONFIG
+         :config-id "test-smoke"
+         :horizon 3
+         :seeds [0 1 2]))
+
+(defn- scenario-config
+  [config-id]
+  (let [cfg (some #(when (= config-id (:config-id %)) %) (panels/panel-configs))]
+    (assoc cfg :seeds (vec (range 0 50)))))
+
+(defn- overall-cell-mean
+  [result cell]
+  (get-in (run/aggregate-population result) [:per-band :overall cell :mean]))
+
+(defn- recovery-summary
+  []
+  (let [profiles (take 10 sub/empirical-profiles-v3)
+        results (mapv (fn [{:keys [observed-mode npt t1-cumulative]}]
+                        {:observed observed-mode
+                         :computed (sub/mode-of (sub/t1-to-d (or t1-cumulative 0.0))
+                                                (sub/realised-a-from-npt npt))})
+                      profiles)
+        matches (count (filter #(= (:observed %) (:computed %)) results))]
+    {:matches matches
+     :results results}))
+
+(defn- mode-threshold-cases
+  []
+  (let [theta sub/MODE-THRESHOLD
+        eps 1.0e-6]
+    [[(+ theta eps) (+ theta eps) :multiplied]
+     [(+ theta eps) (- theta eps) :absorbed]
+     [(- theta eps) (+ theta eps) :latent]
+     [(- theta eps) (- theta eps) :mismatch]
+     [theta theta :multiplied]
+     [theta (- theta eps) :absorbed]
+     [(- theta eps) theta :latent]]))
+
+(deftest t1-to-d-properties
+  (is (:pass?
+       (tc/quick-check
+        100
+        (prop/for-all [scale positive-scale-gen
+                       t1s (gen/vector finite-double-gen 2 12)]
+          (let [sorted-t1s (sort t1s)
+                ds (map #(sub/t1-to-d % scale) sorted-t1s)]
+            (and (every? #(<= 0.0 % 1.0) ds)
+                 (apply <= ds)
+                 (approx= 0.0 (sub/t1-to-d 0.0 scale))
+                 (approx= 0.5 (sub/t1-to-d scale scale) 1.0e-12)
+                 (> (sub/t1-to-d 1.0e9 scale) 0.999999))))))))
+
+(deftest realised-a-from-npt-properties
+  (is (:pass?
+       (tc/quick-check
+        100
+        (prop/for-all [vals (gen/vector unit-double-gen (count sub/NPT-FACTOR-KEYS))]
+          (let [npt (zipmap sub/NPT-FACTOR-KEYS vals)
+                strengths (a-strengths npt)
+                mean-a (sub/realised-a-from-npt npt :mean)
+                min-a (sub/realised-a-from-npt npt :min)]
+            (and (<= 0.0 mean-a 1.0)
+                 (<= 0.0 min-a 1.0)
+                 (<= min-a mean-a)
+                 (approx= min-a (apply min strengths) 1.0e-9)
+                 (approx= mean-a (/ (reduce + 0.0 strengths) (count strengths)) 1.0e-9))))))))
+
+(deftest mode-of-agrees-with-threshold-quadrants
+  (is (:pass?
+       (tc/quick-check
+        100
+        (prop/for-all [delta unit-double-gen]
+          (let [theta sub/MODE-THRESHOLD
+                lo (max 0.0 (- theta delta))
+                hi (min 1.0 (+ theta delta))]
+            (and (= :multiplied (sub/mode-of hi hi theta))
+                 (= :absorbed (sub/mode-of hi lo theta))
+                 (= :latent (sub/mode-of lo hi theta))
+                 (= :mismatch (sub/mode-of lo lo theta))
+                 (= (sub/mode-of hi lo theta) (sub/t1-mode-of hi lo theta))
+                 (= (sub/mode-of lo hi theta) (sub/t1-mode-of lo hi theta)))))))))
+
+(deftest mode-of-boundary-cases
+  (doseq [[d a expected] (mode-threshold-cases)]
+    (is (= expected (sub/mode-of d a))
+        (str "Expected " expected " for D=" d " A=" a))))
+
+(deftest design-multiplier-and-delivery-multiplier-bounds
+  (testing "design multiplier is zero for an empty stack and saturates at one"
+    (is (approx=
+         0.0
+         (dyn/design-multiplier
+          (zipmap (map :id sub/ukrns-capabilities) (repeat 0)))))
+    (is (approx=
+         1.0
+         (dyn/design-multiplier
+          (zipmap (map :id sub/ukrns-capabilities) (repeat 5))))))
+  (testing "delivery multiplier stays finite and bounded on substrate extremes"
+    (is (<= 0.0 (sub/delivery-rate-multiplier (complete-npt 0.0)) 1.3))
+    (is (<= 0.0 (sub/delivery-rate-multiplier (complete-npt 1.0)) 1.3))))
+
+(deftest public-api-contracts
+  (let [population (sub/make-population-empirical {:seed 0})
+        run-result (run/run-config (small-config))
+        finals-result (run/run-config-finals (small-config))
+        aggregate (run/aggregate-population finals-result)]
+    (is (m/validate contracts/PopulationState population))
+    (is (m/validate contracts/RunConfigResult run-result))
+    (is (m/validate contracts/RunConfigFinalsResult finals-result))
+    (is (m/validate contracts/AggregatePopulationResult aggregate))
+    (is (= sub/MODE-CELLS (:cells aggregate)))))
+
+(deftest deterministic-seeds-and-smoke-results
+  (let [cfg (small-config)
+        run-a (run/run-config cfg)
+        run-b (run/run-config cfg)
+        finals-a (run/run-config-finals cfg)
+        finals-b (run/run-config-finals cfg)]
+    (is (= run-a run-b))
+    (is (= finals-a finals-b))
+    (doseq [pop (:final-pops finals-a)
+            inst (:institution-states pop)
+            value [(:starting-D inst)
+                   (:starting-A inst)
+                   (:current-D inst)
+                   (:current-A inst)
+                   (:t1-cumulative inst)
+                   (:t1-quarterly-baseline inst)]]
+      (is (finite-number? value)))))
+
+(deftest runner-csv-smoke-test
+  (let [cfg (small-config)
+        run-result (run/run-config cfg)
+        finals-result (run/run-config-finals cfg)
+        temp-dir (.toFile (java.nio.file.Files/createTempDirectory "ukrn-v2-test"
+                                                                   (make-array java.nio.file.attribute.FileAttribute 0)))
+        traj-path (.getAbsolutePath (io/file temp-dir "trajectories.csv"))
+        finals-path (.getAbsolutePath (io/file temp-dir "finals.csv"))]
+    (run/write-trajectories-csv! run-result traj-path)
+    (run/write-finals-csv! finals-result finals-path)
+    (let [traj-lines (str/split-lines (slurp traj-path))
+          finals-lines (str/split-lines (slurp finals-path))
+          traj-header (str/split (first traj-lines) #"," -1)
+          finals-header (str/split (first finals-lines) #"," -1)
+          traj-numeric-idx [5 6 9]
+          finals-numeric-idx [4 5 6 7 12]]
+      (is (= run/TRAJECTORY-CSV-HEADER traj-header))
+      (is (= run/FINALS-CSV-HEADER finals-header))
+      (doseq [line (rest traj-lines)
+              :let [row (str/split line #"," -1)]]
+        (doseq [idx traj-numeric-idx]
+          (is (finite-number? (Double/parseDouble (nth row idx)))))
+        (when-let [tick (not-empty (nth row 10))]
+          (is (integer? (Integer/parseInt tick)))))
+      (doseq [line (rest finals-lines)
+              :let [row (str/split line #"," -1)]]
+        (doseq [idx finals-numeric-idx]
+          (is (finite-number? (Double/parseDouble (nth row idx)))))
+        (when-let [tick (not-empty (nth row 13))]
+          (is (integer? (Integer/parseInt tick))))))))
+
+(deftest empirical-recovery-invariant
+  (let [{:keys [matches results]} (recovery-summary)]
+    (is (>= matches 9))
+    (is (= 10 (count results)))))
+
+(deftest scenario-invariants
+  (let [baseline (run/run-config-finals (scenario-config "baseline"))
+        eval-lesion (run/run-config-finals (scenario-config "eval-lesion"))
+        ra-lesion (run/run-config-finals (scenario-config "ra-lesion"))
+        rosy (run/run-config-finals (scenario-config "rosy"))
+        baseline-absorbed (overall-cell-mean baseline :absorbed)
+        eval-absorbed (overall-cell-mean eval-lesion :absorbed)
+        baseline-multiplied (overall-cell-mean baseline :multiplied)
+        rosy-multiplied (overall-cell-mean rosy :multiplied)
+        baseline-mismatch (overall-cell-mean baseline :mismatch)
+        ra-mismatch (overall-cell-mean ra-lesion :mismatch)
+        ;; Under v3 (HO-08b post-fix), RA-lesion's effect surfaces primarily
+        ;; in Multiplied → Absorbed (boundary institutions drop out of
+        ;; Multiplied; substrate-floor institutions stay in Mismatch
+        ;; regardless of lesion). Adding the Absorbed-count assertion
+        ;; below makes that contrast load-bearing rather than the
+        ;; substrate-floor-only Mismatch count, which is structurally
+        ;; insensitive to RA-lesion. The Mismatch >= assertion is kept as
+        ;; a non-regression guard.
+        baseline-absorbed' baseline-absorbed
+        ra-absorbed (overall-cell-mean ra-lesion :absorbed)]
+    (is (> eval-absorbed baseline-absorbed))
+    (is (> rosy-multiplied baseline-multiplied))
+    (is (>= ra-mismatch baseline-mismatch))
+    (is (>= ra-absorbed baseline-absorbed'))))
+
+(deftest higher-starting-t1-yields-higher-final-d-under-fixed-stack
+  (let [profile (first sub/empirical-profiles-v3)
+        cap-state (zipmap (map :id sub/ukrns-capabilities) (repeat 5))
+        base-ident {:tag "LOW"
+                    :band :middle
+                    :reach 0.03
+                    :observed-mode (:observed-mode profile)
+                    :description (:description profile)
+                    :institution-name (:institution-name profile)
+                    :t1-quarterly-baseline 20.0}
+        low-inst (sub/institution-state-from-npt
+                  (assoc base-ident :t1-cumulative 50.0)
+                  (:npt profile))
+        high-inst (sub/institution-state-from-npt
+                   (assoc base-ident :tag "HIGH" :t1-cumulative 100.0)
+                   (:npt profile))
+        low-step (dyn/step-institution low-inst cap-state
+                                       [:preregistration :stem]
+                                       0
+                                       (dyn/make-rng 7)
+                                       {}
+                                       0)
+        high-step (dyn/step-institution high-inst cap-state
+                                        [:preregistration :stem]
+                                        0
+                                        (dyn/make-rng 7)
+                                        {}
+                                        0)]
+    (is (> (:current-D high-step) (:current-D low-step)))))
+
+(deftest final-d-tracks-t1
+  (let [result (run/run-config-finals (scenario-config "baseline"))]
+    (doseq [pop (:final-pops result)
+            inst (:institution-states pop)
+            :let [start-d (:starting-D inst)
+                  final-d (:current-D inst)
+                  t1-start (:t1-cumulative-at-tick0 inst)
+                  t1-end (:t1-cumulative inst)]]
+      (is (>= final-d start-d))
+      (when (> final-d start-d)
+        (is (> t1-end t1-start))))))

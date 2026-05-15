@@ -1,0 +1,371 @@
+{:title "UKRN-S learning system: v3 empirical-prior scenario data"
+ :version "v3"
+ :supersedes "assumptions-v2.edn"
+ :description
+ "Decoupled (D, A) priors. D is no longer projected from D-side NPT factors;
+  it is derived from cumulative T1 throughput per institution (sigmoid
+  normalisation) drawn from the 24-institution Submit-Your-T1-Numbers sheet
+  (running totals through Q1 2026). A continues to be projected from A-side
+  + shared NPT factors using the existing pattern-strength formula.
+  D-side NPT factors are retained per institution: they no longer compute the
+  D coordinate, but they continue to feed the simulation's lever→delivery-rate
+  model so that levers move per-tick T1 throughput rather than directly moving
+  the D coordinate.
+
+  Three changes relative to v2 priors:
+   (1) A-side rescoring on four Absorbed profiles whose v2 reflexive-monitoring
+       scores were inflated against the qualitative narrative
+       ('no unified structure', 'fragmented coordination', 'discovered CoP late')
+       — communal-appraisal in particular was generously scored where the
+       institutional-architecture reading required it to be low.
+   (2) Three retags out of :absorbed where the qualitative narrative did not
+       support (high D, low A): FG2A-P2 → :mismatch, FG2B-P2 → :latent,
+       FG3-C → :multiplied. See :retag-from-v2 fields per institution.
+   (3) Each profile is now anchored to a specific TSV institution where the
+       narrative supports it; otherwise marked :assigned-by-narrative-bucket
+       so the assignment is auditable.
+
+  Under min A-projection (retrace OQ1 default), 9 of 10 empirical FG profiles
+  land in the geometric cell that matches their qualitative observed-mode tag.
+  The 1-of-10 residual gap (FG2B-P2: qualitative :latent, geometric :mismatch
+  under min) is documented per-profile and is the kind of profile where
+  axis-summary projection under-determines the contextual fragility judgement
+  — a v11+ extension question for AIF qualitative narrative output.
+
+  Mode distribution of the 10 empirical FG profiles (under min): 2 Multiplied,
+  4 Absorbed, 0 Latent, 4 Mismatch — FG2B-P2 lands in Mismatch under min;
+  its observed-mode :latent is retained per the institutional-architecture
+  narrative. Under :mean projection: 2 Multiplied, 4 Absorbed, 1 Latent,
+  3 Mismatch (FG2B-P2 lands in Latent at A=0.504).
+
+  The simulation's verification claim narrows to *trajectory under design from
+  a calibrated start*, not 'the geometric projection lines up with qualitative
+  judgement' (which v11's first cut had framed as an empirical finding but was
+  an artefact of the v2 rubric)."
+
+ ;; ---- Scoring key ----
+ ;; ++ = 0.9, + = 0.7, ± = 0.4, - = 0.2, -- = 0.05, ? = 0.4
+
+ ;; ---- T1 → D normalisation ----
+ ;; Hyperbolic: D = T1 / (T1 + scale). Deviates from retrace MD2's stated
+ ;; 1 - exp(-T1/scale) form — switched after the sigmoid saturated high-T1
+ ;; institutions (Newcastle 482 → D≈0.999) within a single tick of forward
+ ;; simulation, leaving no headroom for the design's D-axis levers to register
+ ;; visibly. Hyperbolic preserves MD2's other properties (no staff-size data
+ ;; needed; tag recovery; band mapping) but with heavier tails: same threshold
+ ;; T1≈100 ↔ D=0.5, but Newcastle 482 → D≈0.83 (17pt of headroom for 5-year
+ ;; trajectory).
+ :t1-normalisation
+ {:function :hyperbolic-cumulative
+  :scale 100
+  :threshold 0.5
+  :note "T1=0 → D=0; T1=15 → D=0.13; T1=100 → D=0.50; T1=222 → D=0.69; T1=482 → D=0.83."}
+
+ ;; ---- A-projection shape ----
+ ;; Per retrace OQ1: min(SM, CP, VI) recovers a binding-constraint reading
+ ;; ('the institution's weakest A-side pattern is what determines fragility')
+ ;; and gives 9/10 cell recovery on v3 priors (mean gives 10/10 by
+ ;; construction, but min has stronger theoretical grounding). Configurable.
+ :a-projection
+ {:shape :min
+  :alternatives #{:mean :min}
+  :note "FG2B-P2 lands at A=0.437 under min (geometric Mismatch) vs A=0.504 under mean (geometric Latent). The 1-of-10 recovery gap under min is informative — it identifies a profile where the qualitative narrative under-determines the geometric cell."}
+
+ ;; ---- NPT factor structure (unchanged from v2) ----
+ :npt-factors
+ {:coherence
+  [{:id :differentiation      :label "1.1 Differentiation"      :domain 1 :sub 1}
+   {:id :communal-spec        :label "1.2 Communal specification" :domain 1 :sub 2}
+   {:id :individual-spec      :label "1.3 Individual specification" :domain 1 :sub 3}
+   {:id :internalisation      :label "1.4 Internalisation"       :domain 1 :sub 4}]
+  :cognitive-participation
+  [{:id :initiation           :label "2.1 Initiation"            :domain 2 :sub 1}
+   {:id :enrolment            :label "2.2 Enrolment"             :domain 2 :sub 2}
+   {:id :legitimation         :label "2.3 Legitimation"          :domain 2 :sub 3}
+   {:id :activation           :label "2.4 Activation"            :domain 2 :sub 4}]
+  :collective-action
+  [{:id :interactional-work   :label "3.1 Interactional workability" :domain 3 :sub 1}
+   {:id :relational-integ     :label "3.2 Relational integration"    :domain 3 :sub 2}
+   {:id :skill-set-work       :label "3.3 Skill set workability"     :domain 3 :sub 3}
+   {:id :contextual-integ     :label "3.4 Contextual integration"    :domain 3 :sub 4}]
+  :reflexive-monitoring
+  [{:id :systematisation      :label "4.1 Systematisation"       :domain 4 :sub 1}
+   {:id :communal-appraisal   :label "4.2 Communal appraisal"    :domain 4 :sub 2}
+   {:id :individual-appraisal :label "4.3 Individual appraisal"  :domain 4 :sub 3}
+   {:id :reconfiguration      :label "4.4 Reconfiguration"       :domain 4 :sub 4}]}
+
+ ;; ---- NPT axis assignment (D-side / A-side / shared) ----
+ ;; D-side NPT factors no longer compute the D coordinate (T1 does). They
+ ;; continue to feed the simulation's lever→delivery-rate model. A-side and
+ ;; shared NPT factors continue to compute the A coordinate via SM/CP/VI.
+ :npt-axis-assignment
+ {:d-only #{:communal-spec :individual-spec :internalisation :differentiation
+            :skill-set-work}
+  :a-only #{:relational-integ :activation :enrolment
+            :systematisation :communal-appraisal
+            :individual-appraisal :reconfiguration}
+  :shared #{:contextual-integ :legitimation :interactional-work}}
+
+ ;; ---- Pattern definitions (unchanged from v2) ----
+ :pattern-model
+ {:patterns
+  [{:id :confident-adaptation
+    :label "Confident Adaptation"
+    :coordination-complexity :low
+    :gate   [:communal-spec]
+    :support [:individual-spec :internalisation :differentiation]}
+   {:id :protected-interaction
+    :label "Protected Interaction"
+    :coordination-complexity :medium
+    :gate   [:contextual-integ :skill-set-work]
+    :support [:interactional-work :legitimation]}
+   {:id :shared-maintenance
+    :label "Shared Maintenance"
+    :coordination-complexity :medium-high
+    :gate   [:relational-integ :contextual-integ]
+    :support [:enrolment :activation :interactional-work]}
+   {:id :contribution-pathways
+    :label "Contribution Pathways"
+    :coordination-complexity :high
+    :gate   [:activation :enrolment :relational-integ]
+    :support [:legitimation :communal-appraisal]}
+   {:id :visible-impact
+    :label "Visible Impact"
+    :coordination-complexity :very-high
+    :gate   [:systematisation :communal-appraisal]
+    :support [:individual-appraisal :reconfiguration :relational-integ]}]}
+
+ ;; ---- Institutional profiles (10 T3 transcript-derived, v3 priors) ----
+ ;;
+ ;; Each profile is anchored to a TSV institution. :t1-source flags whether
+ ;; the institution-name is transcript-aligned (:transcript-aligned) or a
+ ;; narrative-bucket guess (:assigned-by-narrative-bucket).
+ ;;
+ ;; :npt-rescore-from-v2 records which A-side factors were dropped against the
+ ;; v2 baseline; :retag-from-v2 records observed-mode changes. These exist to
+ ;; keep the v2 → v3 delta auditable.
+ ;;
+ ;; Computed (D, A) shown in :computed-da-at-tick0 for sanity-checking.
+
+ :institutions
+ [{:id :fg1-p1
+   :label "FG1-P1"
+   :description "Clinical academic/trainer. Colleagues, existing teaching structures, co-delivery."
+   :observed-mode :multiplied
+   :institution-name "King's College London"
+   :t1-source :assigned-by-narrative-bucket
+   :t1-cumulative 262
+   :t1-quarterly-baseline 44
+   :computed-da-at-tick0 [0.72 0.63]
+   :npt
+   {:differentiation 0.7   :communal-spec 0.7   :individual-spec 0.7   :internalisation 0.7
+    :initiation 0.7        :enrolment 0.7       :legitimation 0.7      :activation 0.9
+    :interactional-work 0.9 :relational-integ 0.7 :skill-set-work 0.7  :contextual-integ 0.9
+    :systematisation 0.4   :communal-appraisal 0.7 :individual-appraisal 0.7 :reconfiguration 0.7}}
+
+  {:id :fg1-p2
+   :label "FG1-P2"
+   :description "Academic with teaching background. Discovered CoP late, materials as enabler."
+   :observed-mode :absorbed
+   :institution-name "Oxford Brookes University"
+   :t1-source :assigned-by-narrative-bucket
+   :t1-cumulative 206
+   :t1-quarterly-baseline 29
+   :npt-rescore-from-v2 {:activation [0.7 0.4]
+                         :contextual-integ [0.7 0.4]}
+   :computed-da-at-tick0 [0.67 0.49]
+   :npt
+   {:differentiation 0.4   :communal-spec 0.7   :individual-spec 0.7   :internalisation 0.7
+    :initiation 0.7        :enrolment 0.4       :legitimation 0.7      :activation 0.4
+    :interactional-work 0.7 :relational-integ 0.4 :skill-set-work 0.7  :contextual-integ 0.4
+    :systematisation 0.4   :communal-appraisal 0.4 :individual-appraisal 0.7 :reconfiguration 0.4}}
+
+  {:id :fg2a-p1
+   :label "FG2A-P1"
+   :description "Physics lecturer. Box-tick to genuine engagement, discussion format, OR network (external)."
+   :observed-mode :absorbed
+   :institution-name "University of Surrey"
+   :t1-source :assigned-by-narrative-bucket
+   :t1-cumulative 120
+   :t1-quarterly-baseline 17
+   :npt-rescore-from-v2 {:relational-integ [0.7 0.4]
+                         :activation [0.7 0.4]
+                         :enrolment [0.7 0.4]
+                         :legitimation [0.7 0.4]
+                         :contextual-integ [0.7 0.4]
+                         :note "OR-network is external; institutional relations/legitimation/embedding scored against the institution, not the trainer's network."}
+   :computed-da-at-tick0 [0.55 0.37]
+   :npt
+   {:differentiation 0.4   :communal-spec 0.2   :individual-spec 0.4   :internalisation 0.4
+    :initiation 0.4        :enrolment 0.4       :legitimation 0.4      :activation 0.4
+    :interactional-work 0.7 :relational-integ 0.4 :skill-set-work 0.4  :contextual-integ 0.4
+    :systematisation 0.4   :communal-appraisal 0.2 :individual-appraisal 0.4 :reconfiguration 0.4}}
+
+  {:id :fg2a-p2
+   :label "FG2A-P2"
+   :description "Researcher at pro-OS centre. Local pocket of success but programme deeply fragmented at institution level."
+   :observed-mode :mismatch
+   :retag-from-v2 {:was :absorbed
+                   :reason "v2 :absorbed tag applied to trainer's local environment. At institutional level, the dominant signal is fragmentation: the institution does not deliver at network scale. (high D, low A) does not fit; (low D, low A) does."}
+   :institution-name "Royal Veterinary College"
+   :t1-source :assigned-by-narrative-bucket
+   :t1-cumulative 3
+   :t1-quarterly-baseline 0.5
+   :computed-da-at-tick0 [0.03 0.17]
+   :note "Numerically stable under both sigmoid and hyperbolic at scale=100."
+   :npt
+   {:differentiation 0.2   :communal-spec 0.05  :individual-spec 0.2   :internalisation 0.4
+    :initiation 0.2        :enrolment 0.4       :legitimation 0.4      :activation 0.2
+    :interactional-work 0.2 :relational-integ 0.2 :skill-set-work 0.2  :contextual-integ 0.05
+    :systematisation 0.4   :communal-appraisal 0.2 :individual-appraisal 0.2 :reconfiguration 0.2}}
+
+  {:id :fg2a-p3
+   :label "FG2A-P3"
+   :description "ORCA coordinator. Formal role but capacity-blocked; programme commitment without delivery."
+   :observed-mode :mismatch
+   :institution-name "University of East Anglia"
+   :t1-source :assigned-by-narrative-bucket
+   :t1-cumulative 3
+   :t1-quarterly-baseline 1.5
+   :computed-da-at-tick0 [0.03 0.35]
+   :npt
+   {:differentiation 0.4   :communal-spec 0.4   :individual-spec 0.2   :internalisation 0.4
+    :initiation 0.2        :enrolment 0.7       :legitimation 0.7      :activation 0.2
+    :interactional-work 0.2 :relational-integ 0.4 :skill-set-work 0.2  :contextual-integ 0.2
+    :systematisation 0.4   :communal-appraisal 0.2 :individual-appraisal 0.2 :reconfiguration 0.4}}
+
+  {:id :fg2b-p1
+   :label "FG2B-P1"
+   :description "RSE at massive university. Team debriefs, 30-min online, fragmented coordination across institution."
+   :observed-mode :absorbed
+   :institution-name "Newcastle University"
+   :t1-source :assigned-by-narrative-bucket
+   :t1-cumulative 482
+   :t1-quarterly-baseline 60
+   :npt-rescore-from-v2 {:communal-appraisal [0.7 0.2]
+                         :reconfiguration [0.7 0.4]
+                         :note "'Fragmented coordination' → no institution-wide communal appraisal of OR practice; no reconfiguration mechanism beyond local team. v2 had both at +; rescored against the institutional-architecture reading."}
+   :computed-da-at-tick0 [0.83 0.38]
+   :npt
+   {:differentiation 0.7   :communal-spec 0.4   :individual-spec 0.7   :internalisation 0.7
+    :initiation 0.7        :enrolment 0.7       :legitimation 0.4      :activation 0.7
+    :interactional-work 0.7 :relational-integ 0.2 :skill-set-work 0.7  :contextual-integ 0.4
+    :systematisation 0.4   :communal-appraisal 0.2 :individual-appraisal 0.7 :reconfiguration 0.4}}
+
+  {:id :fg2b-p2
+   :label "FG2B-P2"
+   :description "Research support. Didn't grasp full programme; bite-size adaptation; some institutional research-support architecture exists."
+   :observed-mode :latent
+   :retag-from-v2 {:was :absorbed
+                   :reason "'Didn't grasp programme' is a delivery-side failure → low D. Research-support function provides modest institutional architecture (A near threshold). (high D, low A) does not fit; (low D, A near threshold) does."}
+   :institution-name "University of Glasgow"
+   :t1-source :assigned-by-narrative-bucket
+   :t1-cumulative 15
+   :t1-quarterly-baseline 2.5
+   :computed-da-at-tick0 [0.13 0.44]
+   :recovery-gap "Under :min projection, A=0.437 → geometric Mismatch. The qualitative tag :latent (research-support function provides modest architecture, delivery weak) is not recovered by the projection. This is the 1-of-10 residual recovery gap under min."
+   :npt
+   {:differentiation 0.2   :communal-spec 0.2   :individual-spec 0.4   :internalisation 0.4
+    :initiation 0.4        :enrolment 0.7       :legitimation 0.4      :activation 0.4
+    :interactional-work 0.7 :relational-integ 0.4 :skill-set-work 0.4  :contextual-integ 0.4
+    :systematisation 0.2   :communal-appraisal 0.7 :individual-appraisal 0.2 :reconfiguration 0.4}}
+
+  {:id :fg3-a
+   :label "FG3-A"
+   :description "Scholarly comms librarian. Solo, institution unsure about OR, new to role."
+   :observed-mode :mismatch
+   :institution-name "University of Aberdeen"
+   :t1-source :assigned-by-narrative-bucket
+   :t1-cumulative 0
+   :t1-quarterly-baseline 0
+   :computed-da-at-tick0 [0.00 0.15]
+   :note "Numerically stable under both sigmoid and hyperbolic at scale=100."
+   :npt
+   {:differentiation 0.4   :communal-spec 0.4   :individual-spec 0.2   :internalisation 0.4
+    :initiation 0.4        :enrolment 0.2       :legitimation 0.05     :activation 0.4
+    :interactional-work 0.4 :relational-integ 0.05 :skill-set-work 0.4 :contextual-integ 0.05
+    :systematisation 0.2   :communal-appraisal 0.2 :individual-appraisal 0.7 :reconfiguration 0.4}}
+
+  {:id :fg3-b
+   :label "FG3-B"
+   :description "Library team, researcher-facing. Faculty relationships locally but no unified institutional structure for OR."
+   :observed-mode :absorbed
+   :institution-name "University of Sheffield"
+   :t1-source :assigned-by-narrative-bucket
+   :t1-cumulative 222
+   :t1-quarterly-baseline 37
+   :npt-rescore-from-v2 {:communal-appraisal [0.7 0.2]
+                         :reconfiguration [0.7 0.4]
+                         :note "'No unified structure' → no institution-wide communal appraisal; no reconfiguration mechanism. Faculty relations stay at moderate (relational-integ 0.4)."}
+   :computed-da-at-tick0 [0.69 0.47]
+   :npt
+   {:differentiation 0.4   :communal-spec 0.4   :individual-spec 0.7   :internalisation 0.7
+    :initiation 0.7        :enrolment 0.4       :legitimation 0.7      :activation 0.4
+    :interactional-work 0.7 :relational-integ 0.4 :skill-set-work 0.7  :contextual-integ 0.4
+    :systematisation 0.7   :communal-appraisal 0.2 :individual-appraisal 0.7 :reconfiguration 0.4}}
+
+  {:id :fg3-c
+   :label "FG3-C"
+   :description "Research Integrity Office. Programme insider, inter-team meetings, niche topic — institutionally absorbed within RIO scope."
+   :observed-mode :multiplied
+   :retag-from-v2 {:was :absorbed
+                   :reason "Narrative does not contain fragility cues. 'Programme insider' and 'inter-team meetings' are architecturally healthy *within the niche*. The companion paper's Absorbed = 'fragile, dependent on individual' does not fit. Better fit: Multiplied (with a narrowness footnote — practice is institutionally absorbed *within RIO*, not across the institution)."}
+   :institution-name "University of Bristol"
+   :t1-source :assigned-by-narrative-bucket
+   :t1-cumulative 249
+   :t1-quarterly-baseline 36
+   :computed-da-at-tick0 [0.71 0.60]
+   :npt
+   {:differentiation 0.7   :communal-spec 0.7   :individual-spec 0.7   :internalisation 0.7
+    :initiation 0.7        :enrolment 0.7       :legitimation 0.7      :activation 0.4
+    :interactional-work 0.4 :relational-integ 0.7 :skill-set-work 0.7  :contextual-integ 0.4
+    :systematisation 0.4   :communal-appraisal 0.7 :individual-appraisal 0.4 :reconfiguration 0.7}}]
+
+ ;; ---- Synthetic population (6 SYN nodes anchored to real institutions) ----
+ ;;
+ ;; Each SYN node draws its NPT factor vector by uniformly sampling one of the
+ ;; 10 FG profiles (using :seed) and adding gaussian noise (σ = :npt-noise-sigma)
+ ;; clipped to [0.05, 0.95]. T1 numbers come from the anchor institution
+ ;; (real TSV row) so the synthetic population is institution-shaped on the
+ ;; D-side even when its NPT structure is bootstrapped.
+ :synthetic-population
+ {:n 6
+  :seed 42
+  :npt-noise-sigma 0.06
+  :anchor-institutions
+  [{:tag :syn1 :institution-name "Cardiff University"        :t1-cumulative 247 :t1-quarterly-baseline 35}
+   {:tag :syn2 :institution-name "University of Manchester"  :t1-cumulative 108 :t1-quarterly-baseline 36}
+   {:tag :syn3 :institution-name "University of Wolverhampton" :t1-cumulative 101 :t1-quarterly-baseline 13}
+   {:tag :syn4 :institution-name "University of Reading"     :t1-cumulative 85  :t1-quarterly-baseline 12}
+   {:tag :syn5 :institution-name "University of Liverpool"   :t1-cumulative 57  :t1-quarterly-baseline 8}
+   {:tag :syn6 :institution-name "University of Northumbria" :t1-cumulative 55  :t1-quarterly-baseline 8}]}
+
+ ;; ---- UKRN-S levers (unchanged from v2) ----
+ ;; Levers continue to add deltas to NPT factors. The substrate-level change
+ ;; (separate file) is that D-side NPT changes now feed delivery-rate (which
+ ;; accumulates into T1, which projects to D), not the D coordinate directly.
+ :levers
+ [{:id :publish-scaffold
+   :label "Publish expectation scaffold"
+   :description "Clear fixed/flexible distinction, ready-to-deliver threshold"
+   :affects {:communal-spec 0.3 :individual-spec 0.2 :differentiation 0.15}}
+
+  {:id :delivery-spine
+   :label "Define delivery spine"
+   :description "Core + elective modules, protected interaction time"
+   :affects {:interactional-work 0.2 :skill-set-work 0.2 :contextual-integ 0.15}}
+
+  {:id :cop-infrastructure
+   :label "Build CoP infrastructure"
+   :description "Peer cohorts, contribution pathways, mentoring pairs"
+   :affects {:enrolment 0.2 :activation 0.25 :relational-integ 0.25}}
+
+  {:id :evaluation-integration
+   :label "Integrate evaluation"
+   :description "Embedded feedback loops, cross-institutional data sharing"
+   :affects {:systematisation 0.3 :communal-appraisal 0.25 :reconfiguration 0.2}}
+
+  {:id :orca-support
+   :label "Support ORCA role"
+   :description "Training, clear authority, manageable scope for coordinators"
+   :affects {:legitimation 0.15 :relational-integ 0.2 :contextual-integ 0.2 :skill-set-work 0.15}}]}
