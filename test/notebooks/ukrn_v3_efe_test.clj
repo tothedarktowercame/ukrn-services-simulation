@@ -1,5 +1,6 @@
 (ns notebooks.ukrn-v3-efe-test
   (:require [clojure.test :refer [deftest is testing]]
+            [notebooks.ukrn-v2-engagement :as eng]
             [notebooks.ukrn-v2-dynamics :as dyn]
             [notebooks.ukrn-v2-substrate :as sub]
             [notebooks.ukrn-v3-efe :as efe]))
@@ -88,3 +89,28 @@
     (is (number? (:pattern-efe breakdown)))
     (is (number? (:priority-alignment breakdown)))
     (is (number? (:G breakdown)))))
+
+(deftest il-bundle-delivery-readiness-modulates-g
+  (let [population (sub/make-population-empirical)
+        candidate (or (second (dyn/generate-candidates population :high {}))
+                      (first (dyn/generate-candidates population :high {})))
+        base-opts {:band :high :seed 42}
+        low-readiness (assoc-in eng/neutral-il-signal-bundle
+                                [:tm-bundle :delivery-readiness]
+                                0.2)
+        high-readiness (assoc-in eng/neutral-il-signal-bundle
+                                 [:tm-bundle :delivery-readiness]
+                                 0.8)
+        low (efe/score-candidate-belief-aware candidate population {} (assoc base-opts :il-bundle low-readiness))
+        high (efe/score-candidate-belief-aware candidate population {} (assoc base-opts :il-bundle high-readiness))]
+    (is (not= (:G low) (:G high)))
+    (is (> (:risk low) (:risk high)))))
+
+(deftest neutral-il-bundle-is-bit-equivalent-to-no-bundle
+  (let [population (sub/make-population-empirical)
+        candidate (or (second (dyn/generate-candidates population :high {}))
+                      (first (dyn/generate-candidates population :high {})))
+        opts {:band :high :seed 42}
+        baseline (efe/score-candidate-belief-aware candidate population {} opts)
+        neutral (efe/score-candidate-belief-aware candidate population {} (assoc opts :il-bundle eng/neutral-il-signal-bundle))]
+    (is (= baseline neutral))))

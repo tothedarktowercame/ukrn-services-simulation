@@ -8,8 +8,12 @@
             [malli.core :as m]
             [notebooks.ukrn-v2-contracts :as contracts]
             [notebooks.ukrn-v2-dynamics :as dyn]
+            [notebooks.ukrn-v2-engagement :as eng]
             [notebooks.ukrn-v2-runner :as run]
             [notebooks.ukrn-v2-substrate :as sub]
+            [notebooks.ukrn-v3-efe :as efe]
+            [notebooks.ukrn-v3-kernel :as kernel]
+            [notebooks.ukrn-v3-trace :as trace]
             [scripts.run-v11-panels :as panels]))
 
 (def ^:private finite-double-gen
@@ -217,6 +221,39 @@
       (is (= :active (get-in stepped [:il-signal :to-tm :engagement-status])))
       (is (true? (get-in stepped [:il-signal :to-convener :ukri-ref-docs-available?])))
       (is (true? (get-in stepped [:il-signal :to-convener :indicators-substrate-mature?]))))))
+
+(deftest engagement-step-routes-il-bundle-only-when-flagged
+  (let [population (sub/make-population-empirical {:seed 0})
+        candidate {:promote nil
+                   :emphasize (first (keys (sub/empty-facet-vector)))}
+        scored {:candidate candidate
+                :G 0.0}
+        captured (atom [])]
+    (with-redefs [efe/v3-select-band-action
+                  (fn [_pop band _ext-state _rng opts]
+                    (swap! captured conj [band opts])
+                    scored)
+                  kernel/resolve-band-conflicts
+                  (fn [_pop selections _thresholds]
+                    {:resolved-band-actions selections})
+                  kernel/step-kernel
+                  (fn [pop _ext-state _seed _thresholds _actions]
+                    pop)
+                  trace/build-step-trace
+                  (fn [_tick _band-selections _resolution]
+                    {:routed true})]
+      (eng/engagement-step population {} 42 eng/DEFAULT-THRESHOLDS)
+      (let [unrouted @captured]
+        (is (= 3 (count unrouted)))
+        (is (every? (fn [[_ opts]] (not (contains? opts :il-bundle))) unrouted)))
+      (reset! captured [])
+      (eng/engagement-step population {:route-il-signals? true} 42 eng/DEFAULT-THRESHOLDS)
+      (let [routed @captured
+            bundle (get-in (second (first routed)) [:il-bundle])]
+        (is (= 3 (count routed)))
+        (is (every? (fn [[_ opts]] (contains? opts :il-bundle)) routed))
+        (is (m/validate contracts/IlSignalBundle bundle))
+        (is (= bundle (eng/aggregate-il-signal-bundle population)))))))
 
 (deftest deterministic-seeds-and-smoke-results
   (let [cfg (small-config)

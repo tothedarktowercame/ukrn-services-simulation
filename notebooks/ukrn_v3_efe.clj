@@ -40,6 +40,18 @@
   "Weight on the priority-alignment term."
   1.0)
 
+(def DEFAULT-IL-RISK-MODULATION
+  "Maximum multiplicative effect of routed IL delivery readiness on risk."
+  0.1)
+
+(def DEFAULT-IL-AMBIGUITY-MODULATION
+  "Maximum multiplicative effect of routed IL observability on ambiguity."
+  0.1)
+
+(def DEFAULT-IL-ALIGNMENT-MODULATION
+  "Maximum multiplicative effect of routed IL sector alignment on priority alignment."
+  0.1)
+
 (def ^:private default-thresholds
   {:min-priority-alignment 0.04
    :pause-priority-alignment 0.02
@@ -99,6 +111,38 @@
   [opts]
   (double (or (:pattern-efe-weight opts) DEFAULT-PATTERN-EFE-WEIGHT)))
 
+(defn- clamp-unit
+  [x]
+  (-> (double (or x 0.5))
+      (max 0.0)
+      (min 1.0)))
+
+(defn- il-centered-factor
+  [signal amplitude direction]
+  (let [centered (* 2.0 (- (clamp-unit signal) 0.5))
+        amp (double amplitude)]
+    (case direction
+      :high-lowers (- 1.0 (* amp centered))
+      :high-raises (+ 1.0 (* amp centered)))))
+
+(defn- il-delivery-risk-factor
+  [opts]
+  (il-centered-factor (get-in opts [:il-bundle :tm-bundle :delivery-readiness])
+                      (or (:il-risk-modulation opts) DEFAULT-IL-RISK-MODULATION)
+                      :high-lowers))
+
+(defn- il-observability-factor
+  [opts]
+  (il-centered-factor (get-in opts [:il-bundle :evaluator-bundle :practice-observability])
+                      (or (:il-ambiguity-modulation opts) DEFAULT-IL-AMBIGUITY-MODULATION)
+                      :high-lowers))
+
+(defn- il-sector-alignment-factor
+  [opts]
+  (il-centered-factor (get-in opts [:il-bundle :convener-bundle :sector-alignment])
+                      (or (:il-alignment-modulation opts) DEFAULT-IL-ALIGNMENT-MODULATION)
+                      :high-raises))
+
 (defn- budget-thresholds
   [opts]
   (merge default-thresholds opts))
@@ -138,13 +182,16 @@
   [next-state-distribution band-institutions opts]
   (let [prior-D (double (or (:prior-D opts) dyn/AIF-PRIOR-D))
         prior-A (double (or (:prior-A opts) dyn/AIF-PRIOR-A))
+        delivery-risk-factor (il-delivery-risk-factor opts)
         dists (band-distributions next-state-distribution band-institutions)]
     (mean
      (map (fn [{:keys [mean-D mean-A var-D var-A]}]
-            (+ (Math/pow (- (double mean-D) prior-D) 2.0)
-               (Math/pow (- (double mean-A) prior-A) 2.0)
-               (double var-D)
-               (double var-A)))
+            (let [delivery-risk (+ (Math/pow (- (double mean-D) prior-D) 2.0)
+                                   (double var-D))
+                  architecture-risk (+ (Math/pow (- (double mean-A) prior-A) 2.0)
+                                       (double var-A))]
+              (+ (* delivery-risk-factor delivery-risk)
+                 architecture-risk)))
           dists))))
 
 (defn ambiguity-term-v3
@@ -154,10 +201,12 @@
    HO-05 drops the additive Gaussian constants because they do not affect
    candidate ranking; the returned comparable form is 0.5 * log(var-D * var-A)."
   [next-state-distribution band-institutions _opts]
-  (let [dists (band-distributions next-state-distribution band-institutions)]
+  (let [dists (band-distributions next-state-distribution band-institutions)
+        observability-factor (il-observability-factor _opts)]
     (mean
      (map (fn [{:keys [var-D var-A]}]
-            (* 0.5
+            (* observability-factor
+               0.5
                (Math/log (* (max variance-epsilon (double var-D))
                             (max variance-epsilon (double var-A))))))
           dists))))
@@ -369,13 +418,15 @@
                             :r3 (pattern-efe-r3 candidate' pop next-state-distribution opts')
                             (throw (ex-info "Unknown :pattern-efe-variant"
                                             {:variant (:pattern-efe-variant opts')})))
-          raw-priority-alignment (if (empty? band-insts)
-                                   0.0
-                                   (/ (reduce + 0.0
-                                              (map #(dyn/priority-alignment-score
-                                                     % (:ukrns-capabilities pop) (:promote candidate'))
-                                                   band-insts))
-                                      (double (count band-insts))))
+          base-priority-alignment (if (empty? band-insts)
+                                    0.0
+                                    (/ (reduce + 0.0
+                                               (map #(dyn/priority-alignment-score
+                                                      % (:ukrns-capabilities pop) (:promote candidate'))
+                                                    band-insts))
+                                       (double (count band-insts))))
+          raw-priority-alignment (* (il-sector-alignment-factor opts')
+                                    base-priority-alignment)
           risk (* lambda-pragmatic raw-risk)
           ambiguity (* lambda-epistemic raw-ambiguity)
           pattern-efe (* lambda-pattern raw-pattern-efe)

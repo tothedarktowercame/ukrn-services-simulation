@@ -52,6 +52,157 @@
 ;; Engagement-aware step
 ;; ============================================================
 
+(def IL-SIGNAL-BUNDLE-AGGREGATION-RULES
+  "Reach-weighted routing rules for the per-tick Institutional Leads bundle.
+
+   Numeric channels aggregate as weighted means over in-play institutions
+   (default: :active and :paused). The categorical engagement-status signal
+   becomes a reach-weighted distribution over the enum; boolean source fields
+   become proportions in [0,1]."
+  {:eligible-statuses #{:active :paused}
+   :weight {:field :reach
+            :fallback 1.0}
+   :tm-bundle {:source-path [:il-signal :to-tm]
+               :numeric-fields [:local-capacity
+                                :attendance-signal
+                                :delivery-readiness]
+               :distribution-fields {:engagement-status [:active :paused :truncated]}}
+   :evaluator-bundle {:source-path [:il-signal :to-evaluator]
+                      :numeric-fields [:local-evidence-readiness
+                                       :practice-observability
+                                       :evaluation-loop-depth]}
+   :convener-bundle {:source-path [:il-signal :to-convener]
+                     :numeric-fields [:ref-posture
+                                      :rdm-ref-context
+                                      :sector-alignment]
+                     :proportion-fields [:ukri-ref-docs-available?
+                                         :indicators-substrate-mature?]}})
+
+(def ^:private neutral-engagement-distribution
+  {:active (/ 1.0 3.0)
+   :paused (/ 1.0 3.0)
+   :truncated (/ 1.0 3.0)})
+
+(def neutral-il-signal-bundle
+  {:tm-bundle {:local-capacity 0.5
+               :attendance-signal 0.5
+               :delivery-readiness 0.5
+               :engagement-status neutral-engagement-distribution}
+   :evaluator-bundle {:local-evidence-readiness 0.5
+                      :practice-observability 0.5
+                      :evaluation-loop-depth 0.5}
+   :convener-bundle {:ref-posture 0.5
+                     :rdm-ref-context 0.5
+                     :sector-alignment 0.5
+                     :ukri-ref-docs-available? 0.5
+                     :indicators-substrate-mature? 0.5}})
+
+(defn- clamp-unit
+  [x]
+  (-> (double (or x 0.0))
+      (max 0.0)
+      (min 1.0)))
+
+(defn- reachable-weight
+  [inst {:keys [field fallback]}]
+  (let [value (get inst field fallback)]
+    (if (and (number? value) (pos? (double value)))
+      (double value)
+      (double fallback))))
+
+(defn- weighted-mean
+  [weighted-values neutral]
+  (let [total-weight (reduce + 0.0 (map first weighted-values))]
+    (if (pos? total-weight)
+      (/ (reduce + 0.0 (map (fn [[weight value]] (* weight value)) weighted-values))
+         total-weight)
+      neutral)))
+
+(defn- weighted-distribution
+  [weighted-values categories]
+  (let [total-weight (reduce + 0.0 (map first weighted-values))]
+    (if (pos? total-weight)
+      (into {}
+            (for [category categories]
+              [category (/ (reduce + 0.0
+                                   (for [[weight value] weighted-values
+                                         :when (= value category)]
+                                     weight))
+                           total-weight)]))
+      neutral-engagement-distribution)))
+
+(defn- eligible-il-signal-institutions
+  [pop]
+  (let [{:keys [eligible-statuses]} IL-SIGNAL-BUNDLE-AGGREGATION-RULES]
+    (->> (:institution-states pop)
+         (filter :il-signal)
+         (filter #(contains? eligible-statuses (:engagement-status %)))
+         vec)))
+
+(defn aggregate-il-signal-bundle
+  "Aggregate per-institution IL signals into a routed bundle for the scorer.
+
+   If no institutions are currently in play, returns a neutral bundle whose
+   downstream modulation factors are exactly 1.0."
+  [pop]
+  (let [institutions (eligible-il-signal-institutions pop)
+        {:keys [weight] :as rules} IL-SIGNAL-BUNDLE-AGGREGATION-RULES]
+    (if (empty? institutions)
+      neutral-il-signal-bundle
+      (letfn [(bundle-source [inst source-path]
+                (get-in inst source-path))
+              (numeric-entry [bundle-key field neutral]
+                (let [weighted-values
+                      (map (fn [inst]
+                             [(reachable-weight inst weight)
+                              (clamp-unit (get (bundle-source inst (get-in rules [bundle-key :source-path]))
+                                               field neutral))])
+                           institutions)]
+                  [field
+                   (-> (weighted-mean weighted-values neutral)
+                       clamp-unit)]))
+              (distribution-entry [bundle-key field categories]
+                (let [weighted-values
+                      (map (fn [inst]
+                             [(reachable-weight inst weight)
+                              (get (bundle-source inst (get-in rules [bundle-key :source-path]))
+                                   field :paused)])
+                           institutions)]
+                  [field
+                   (weighted-distribution weighted-values categories)]))
+              (boolean-entry [bundle-key field neutral]
+                (let [weighted-values
+                      (map (fn [inst]
+                             [(reachable-weight inst weight)
+                              (if (true? (get (bundle-source inst (get-in rules [bundle-key :source-path]))
+                                              field))
+                                1.0
+                                0.0)])
+                           institutions)]
+                  [field
+                   (-> (weighted-mean weighted-values neutral)
+                       clamp-unit)]))]
+        (let [bundle
+              {:tm-bundle
+               (into {}
+                     (concat
+                      (for [field (get-in rules [:tm-bundle :numeric-fields])]
+                        (numeric-entry :tm-bundle field 0.5))
+                      (for [[field categories] (get-in rules [:tm-bundle :distribution-fields])]
+                        (distribution-entry :tm-bundle field categories))))
+               :evaluator-bundle
+               (into {}
+                     (for [field (get-in rules [:evaluator-bundle :numeric-fields])]
+                       (numeric-entry :evaluator-bundle field 0.5)))
+               :convener-bundle
+               (into {}
+                     (concat
+                      (for [field (get-in rules [:convener-bundle :numeric-fields])]
+                        (numeric-entry :convener-bundle field 0.5))
+                      (for [field (get-in rules [:convener-bundle :proportion-fields])]
+                        (boolean-entry :convener-bundle field 0.5))))}]
+          bundle)))))
+
 (defn engagement-step
   "Thin live wrapper around notebooks.ukrn-v3-kernel/step-kernel.
    Owns default threshold threading; the shared kernel owns the deterministic
@@ -60,9 +211,14 @@
    (engagement-step pop ext-state seed DEFAULT-THRESHOLDS))
   ([pop ext-state seed thresholds]
    (let [rng (dyn/make-rng (+ seed (:tick pop)))
+         il-bundle (when (:route-il-signals? ext-state)
+                     (aggregate-il-signal-bundle pop))
+         scorer-opts (if il-bundle
+                       (assoc thresholds :il-bundle il-bundle)
+                       thresholds)
          band-selections (into {}
                                (for [band [:high :middle :thin]]
-                                 [band (efe/v3-select-band-action pop band ext-state rng thresholds)]))
+                                 [band (efe/v3-select-band-action pop band ext-state rng scorer-opts)]))
          resolution (kernel/resolve-band-conflicts pop band-selections thresholds)
          step-trace (trace/build-step-trace (:tick pop) band-selections resolution)]
      (assoc (kernel/step-kernel pop ext-state seed thresholds (:resolved-band-actions resolution))

@@ -79,6 +79,39 @@
    [:to-evaluator IlSignalToEvaluator]
    [:to-convener IlSignalToConvener]])
 
+(def IlSignalEngagementDistribution
+  [:map
+   [:active Numeric]
+   [:paused Numeric]
+   [:truncated Numeric]])
+
+(def IlSignalTmBundle
+  [:map
+   [:local-capacity Numeric]
+   [:attendance-signal Numeric]
+   [:delivery-readiness Numeric]
+   [:engagement-status IlSignalEngagementDistribution]])
+
+(def IlSignalEvaluatorBundle
+  [:map
+   [:local-evidence-readiness Numeric]
+   [:practice-observability Numeric]
+   [:evaluation-loop-depth Numeric]])
+
+(def IlSignalConvenerBundle
+  [:map
+   [:ref-posture Numeric]
+   [:rdm-ref-context Numeric]
+   [:sector-alignment Numeric]
+   [:ukri-ref-docs-available? Numeric]
+   [:indicators-substrate-mature? Numeric]])
+
+(def IlSignalBundle
+  [:map
+   [:tm-bundle IlSignalTmBundle]
+   [:evaluator-bundle IlSignalEvaluatorBundle]
+   [:convener-bundle IlSignalConvenerBundle]])
+
 (def InstitutionState
   [:map
    [:differentiation Numeric]
