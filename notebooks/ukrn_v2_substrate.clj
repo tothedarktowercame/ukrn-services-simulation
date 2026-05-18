@@ -332,6 +332,8 @@
 ;; Each is an entity that can come online (per institution per tick) and
 ;; persist; the simulation tracks state per institution per capability.
 
+(declare capability-by-id)
+
 (def institutional-capabilities
   [{:id :role-ownership-or
     :description "Named institutional role with explicit responsibility for open research."
@@ -368,6 +370,209 @@
   "Per-institution capability state: map of capability id → depth (0 = not online)."
   []
   (into {} (for [c institutional-capabilities] [(:id c) 0])))
+
+;; ============================================================
+;; Institutional Lead per-tick signal
+;; ============================================================
+;;
+;; Handoff 1.1 adds a structured Institutional Leads signal to each
+;; institution-state. The signal is emitted on three channels:
+;; - :to-tm        delivery scheduling context (capacity / attendance)
+;; - :to-evaluator local evaluation evidence
+;; - :to-convener  sector-facing posture (REF / RDM / coordination context)
+;;
+;; Projection rules are table-driven so later rounds can retune weights
+;; without changing the projector's code path. Every rule is a weighted mean
+;; over existing 0..1 channels:
+;; - NPT factors are already on [0,1]
+;; - institutional capability depths are normalised by their declared
+;;   depth gradient (:binary => 1.0, :scaled-1-3 => 3.0)
+;; - priority weights contribute when numeric (:unknown is treated as 0.0)
+;; - ext-state booleans become 0.0 / 1.0 contextual gates
+;; - engagement-status can contribute an explicit scalar if a rule wants it
+;;
+;; The intent is not to settle the perfect IL semantics in code here; it is to
+;; expose a stable, tunable shape that downstream handoffs (1.2+) can route
+;; and aggregate.
+
+(defn- capability-depth-max
+  "Maximum depth for a capability spec's declared depth gradient."
+  [{:keys [depth-gradient]}]
+  (case depth-gradient
+    :binary 1.0
+    :scaled-1-3 3.0
+    :scaled-1-5 5.0
+    1.0))
+
+(defn- capability-depth-fraction
+  "Normalise a capability depth to [0,1] using its declared depth gradient."
+  [cap-id depth]
+  (let [spec (capability-by-id cap-id)
+        max-depth (capability-depth-max spec)
+        d (double (or depth 0.0))]
+    (-> (/ d max-depth)
+        (max 0.0)
+        (min 1.0))))
+
+(def IL-SIGNAL-PROJECTION-RULES
+  "Table-driven projection rules for the Institutional Leads per-tick signal.
+
+  Each nested metric entry is a weighted mean over source families:
+  {:npt {...} :capabilities {...} :priorities {...} :ext-state {...}
+   :engagement-status {...}}"
+  {:to-tm
+   {:local-capacity
+    {:npt {:contextual-integ 0.35
+           :skill-set-work 0.25
+           :interactional-work 0.20
+           :legitimation 0.20}
+     :capabilities {:role-ownership-or 0.45
+                    :pro-services-coordination 0.35
+                    :leadership-support 0.20}}
+    :attendance-signal
+    {:npt {:initiation 0.25
+           :activation 0.25
+           :enrolment 0.20
+           :internalisation 0.15
+           :communal-spec 0.15}
+     :capabilities {:leadership-support 0.40
+                    :role-ownership-or 0.35
+                    :reward-recognition 0.25}
+     :engagement-status {:active 1.0
+                         :paused 0.4
+                         :truncated 0.0}}
+    :delivery-readiness
+    {:npt {:interactional-work 0.25
+           :skill-set-work 0.25
+           :contextual-integ 0.25
+           :legitimation 0.25}
+     :capabilities {:role-ownership-or 0.40
+                    :pro-services-coordination 0.40
+                    :leadership-support 0.20}}}
+
+   :to-evaluator
+   {:local-evidence-readiness
+    {:npt {:systematisation 0.35
+           :communal-appraisal 0.25
+           :individual-appraisal 0.20
+           :reconfiguration 0.20}
+     :capabilities {:in-flight-eval-loops-inst 0.60
+                    :reward-recognition 0.40}}
+    :practice-observability
+    {:npt {:systematisation 0.30
+           :communal-appraisal 0.30
+           :individual-appraisal 0.25
+           :interactional-work 0.15}
+     :capabilities {:in-flight-eval-loops-inst 0.40
+                    :pro-services-coordination 0.35
+                    :role-ownership-or 0.25}}
+    :evaluation-loop-depth
+    {:capabilities {:in-flight-eval-loops-inst 1.0}}}
+
+   :to-convener
+   {:ref-posture
+    {:priorities {:ref-readiness 0.50
+                  :research-quality 0.30
+                  :reputation 0.20}
+     :capabilities {:leadership-support 0.35
+                    :reward-recognition 0.35
+                    :role-ownership-or 0.30}
+     :ext-state {:ukri-ref-docs-available 0.40}}
+    :rdm-ref-context
+    {:npt {:systematisation 0.25
+           :contextual-integ 0.25
+           :relational-integ 0.20
+           :reconfiguration 0.15
+           :communal-appraisal 0.15}
+     :capabilities {:pro-services-coordination 0.45
+                    :in-flight-eval-loops-inst 0.30
+                    :reward-recognition 0.25}
+     :ext-state {:indicators-substrate-mature 0.20}}
+    :sector-alignment
+    {:priorities {:ref-readiness 0.40
+                  :reputation 0.30
+                  :compliance 0.30}
+     :capabilities {:leadership-support 0.35
+                    :pro-services-coordination 0.25
+                    :reward-recognition 0.20
+                    :role-ownership-or 0.20}
+     :ext-state {:ukri-ref-docs-available 0.25
+                 :indicators-substrate-mature 0.25}}}})
+
+(defn- weighted-rule-score
+  "Evaluate one IL-signal rule against an institution-state and ext-state."
+  [inst-state ext-state {:keys [npt capabilities priorities engagement-status]
+                         :as rule}]
+  (let [inst-caps (:inst-capabilities inst-state)
+        inst-priorities (:priorities inst-state)
+        active-status (:engagement-status inst-state)
+        ext-rules (:ext-state rule)
+        weighted-values
+        (concat
+         (for [[k w] npt]
+           [w (double (get inst-state k 0.0))])
+         (for [[k w] capabilities]
+           [w (capability-depth-fraction k (get inst-caps k 0))])
+         (for [[k w] priorities
+               :let [v (get inst-priorities k 0.0)]
+               :when (number? v)]
+           [w (double v)])
+         (for [[status value] engagement-status
+               :when (= status active-status)]
+           [1.0 (double value)])
+         (for [[k w] ext-rules]
+           [w (if (boolean (get ext-state k false)) 1.0 0.0)]))
+        total-weight (reduce + 0.0 (map first weighted-values))]
+    (if (pos? total-weight)
+      (-> (/ (reduce + 0.0 (map (fn [[w v]] (* w v)) weighted-values))
+             total-weight)
+          (max 0.0)
+          (min 1.0))
+      0.0)))
+
+(defn il-signal-from-state
+  "Project an institution-state into the structured Institutional Leads signal."
+  ([inst-state] (il-signal-from-state inst-state {}))
+  ([inst-state ext-state]
+   {:to-tm {:local-capacity
+            (weighted-rule-score inst-state ext-state
+                                 (get-in IL-SIGNAL-PROJECTION-RULES
+                                         [:to-tm :local-capacity]))
+            :attendance-signal
+            (weighted-rule-score inst-state ext-state
+                                 (get-in IL-SIGNAL-PROJECTION-RULES
+                                         [:to-tm :attendance-signal]))
+            :delivery-readiness
+            (weighted-rule-score inst-state ext-state
+                                 (get-in IL-SIGNAL-PROJECTION-RULES
+                                         [:to-tm :delivery-readiness]))
+            :engagement-status (:engagement-status inst-state)}
+    :to-evaluator {:local-evidence-readiness
+                   (weighted-rule-score inst-state ext-state
+                                        (get-in IL-SIGNAL-PROJECTION-RULES
+                                                [:to-evaluator :local-evidence-readiness]))
+                   :practice-observability
+                   (weighted-rule-score inst-state ext-state
+                                        (get-in IL-SIGNAL-PROJECTION-RULES
+                                                [:to-evaluator :practice-observability]))
+                   :evaluation-loop-depth
+                   (weighted-rule-score inst-state ext-state
+                                        (get-in IL-SIGNAL-PROJECTION-RULES
+                                                [:to-evaluator :evaluation-loop-depth]))}
+    :to-convener {:ref-posture
+                  (weighted-rule-score inst-state ext-state
+                                       (get-in IL-SIGNAL-PROJECTION-RULES
+                                               [:to-convener :ref-posture]))
+                  :rdm-ref-context
+                  (weighted-rule-score inst-state ext-state
+                                       (get-in IL-SIGNAL-PROJECTION-RULES
+                                               [:to-convener :rdm-ref-context]))
+                  :sector-alignment
+                  (weighted-rule-score inst-state ext-state
+                                       (get-in IL-SIGNAL-PROJECTION-RULES
+                                               [:to-convener :sector-alignment]))
+                  :ukri-ref-docs-available? (boolean (:ukri-ref-docs-available ext-state))
+                  :indicators-substrate-mature? (boolean (:indicators-substrate-mature ext-state))}}))
 
 ;; ============================================================
 ;; UKRN-S abilities schema (closes Sorry 2.1)
@@ -667,34 +872,35 @@
   (let [t1-0 (or t1-cumulative 0.0)
         baseline-rate (or t1-quarterly-baseline 0.0)
         starting-D (t1-to-d t1-0)
-        starting-A (realised-a-from-npt npt)]
-    (merge
-     npt
-     {:tag tag
-      :band band
-      :reach reach
-      :observed-mode observed-mode      ; companion-paper qualitative tag if known, else nil
-      :description description          ; brief textual description if known, else nil
-      :institution-name institution-name
-      :t1-cumulative (double t1-0)
-      :t1-cumulative-at-tick0 (double t1-0)  ; immutable; used to compute per-institution saturation ceiling
-      :t1-quarterly-baseline (double baseline-rate)
-      :starting-D starting-D
-      :starting-A starting-A
-      :current-D starting-D
-      :current-A starting-A
-      :mu (initial-belief-state starting-D starting-A)
-      :target-D nil
-      :target-A nil
-      :facets (empty-facet-vector)
-      :priorities (default-priority-vector)
-      :inst-capabilities (empty-inst-capability-state)
-      :budget DEFAULT-BUDGET
-      :engagement-status :active
-      :integrated-value 0
-      :truncation-tick nil
-      :truncation-cause nil
-      :mode-history [(t1-mode-of starting-D starting-A)]})))
+        starting-A (realised-a-from-npt npt)
+        state (merge
+               npt
+               {:tag tag
+                :band band
+                :reach reach
+                :observed-mode observed-mode      ; companion-paper qualitative tag if known, else nil
+                :description description          ; brief textual description if known, else nil
+                :institution-name institution-name
+                :t1-cumulative (double t1-0)
+                :t1-cumulative-at-tick0 (double t1-0)  ; immutable; used to compute per-institution saturation ceiling
+                :t1-quarterly-baseline (double baseline-rate)
+                :starting-D starting-D
+                :starting-A starting-A
+                :current-D starting-D
+                :current-A starting-A
+                :mu (initial-belief-state starting-D starting-A)
+                :target-D nil
+                :target-A nil
+                :facets (empty-facet-vector)
+                :priorities (default-priority-vector)
+                :inst-capabilities (empty-inst-capability-state)
+                :budget DEFAULT-BUDGET
+                :engagement-status :active
+                :integrated-value 0
+                :truncation-tick nil
+                :truncation-cause nil
+                :mode-history [(t1-mode-of starting-D starting-A)]})]
+    (assoc state :il-signal (il-signal-from-state state))))
 
 (defn make-institution-state
   "Constructs the full state vector for one institution at tick 0 via the
@@ -706,30 +912,31 @@
   (let [target-D (d-from-band-rank inst institutions)
         target-A DEFAULT-STARTING-A
         npt (npt-from-DA target-D target-A)
-        [realised-D realised-A] (realised-da-from-npt npt)]
-    (merge
-     npt
-     {:tag (:tag inst)
-      :band (:band inst)
-      :reach (:reach inst)
-      :observed-mode nil
-      :description nil
-      :starting-D realised-D
-      :starting-A realised-A
-      :current-D realised-D
-      :current-A realised-A
-      :mu (initial-belief-state realised-D realised-A)
-      :target-D target-D
-      :target-A target-A
-      :facets (empty-facet-vector)
-      :priorities (default-priority-vector)
-      :inst-capabilities (empty-inst-capability-state)
-      :budget DEFAULT-BUDGET
-      :engagement-status :active
-      :integrated-value 0
-      :truncation-tick nil
-      :truncation-cause nil
-      :mode-history [(mode-of realised-D realised-A)]})))
+        [realised-D realised-A] (realised-da-from-npt npt)
+        state (merge
+               npt
+               {:tag (:tag inst)
+                :band (:band inst)
+                :reach (:reach inst)
+                :observed-mode nil
+                :description nil
+                :starting-D realised-D
+                :starting-A realised-A
+                :current-D realised-D
+                :current-A realised-A
+                :mu (initial-belief-state realised-D realised-A)
+                :target-D target-D
+                :target-A target-A
+                :facets (empty-facet-vector)
+                :priorities (default-priority-vector)
+                :inst-capabilities (empty-inst-capability-state)
+                :budget DEFAULT-BUDGET
+                :engagement-status :active
+                :integrated-value 0
+                :truncation-tick nil
+                :truncation-cause nil
+                :mode-history [(mode-of realised-D realised-A)]})]
+    (assoc state :il-signal (il-signal-from-state state))))
 
 (defn make-population
   "Initial population state — legacy band-derived path. Vector of

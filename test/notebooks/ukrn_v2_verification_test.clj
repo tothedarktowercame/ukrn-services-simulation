@@ -183,6 +183,41 @@
     (is (m/validate contracts/AggregatePopulationResult aggregate))
     (is (= sub/MODE-CELLS (:cells aggregate)))))
 
+(deftest institution-states-carry-il-signal
+  (let [population (sub/make-population-empirical {:seed 0})
+        inst0 (first (:institution-states population))
+        profile (first sub/empirical-profiles-v3)
+        cap-state (zipmap (map :id sub/ukrns-capabilities) (repeat 5))
+        stepped (dyn/step-institution
+                 (sub/institution-state-from-npt
+                  {:tag "IL-SIGNAL"
+                   :band :middle
+                   :reach 0.03
+                   :observed-mode (:observed-mode profile)
+                   :description (:description profile)
+                   :institution-name (:institution-name profile)
+                   :t1-cumulative 75.0
+                   :t1-quarterly-baseline 20.0}
+                  (:npt profile))
+                 cap-state
+                 [:preregistration :stem]
+                 0
+                 (dyn/make-rng 7)
+                 {:ukri-ref-docs-available true
+                  :indicators-substrate-mature true}
+                 0)]
+    (testing "tick-0 state carries the IL signal"
+      (is (contains? inst0 :il-signal))
+      (is (m/validate contracts/IlSignal (:il-signal inst0))))
+    (testing "stepped state carries the IL signal with all three channels"
+      (is (contains? stepped :il-signal))
+      (is (m/validate contracts/IlSignal (:il-signal stepped)))
+      (is (= #{:to-tm :to-evaluator :to-convener}
+             (set (keys (:il-signal stepped)))))
+      (is (= :active (get-in stepped [:il-signal :to-tm :engagement-status])))
+      (is (true? (get-in stepped [:il-signal :to-convener :ukri-ref-docs-available?])))
+      (is (true? (get-in stepped [:il-signal :to-convener :indicators-substrate-mature?]))))))
+
 (deftest deterministic-seeds-and-smoke-results
   (let [cfg (small-config)
         run-a (run/run-config cfg)

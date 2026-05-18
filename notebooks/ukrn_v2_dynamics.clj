@@ -648,13 +648,15 @@
                     engagement-mult saturation stagnation-mult)
         t1' (+ t1-cum delta-t1)
         d' (sub/t1-to-d t1')
-        a' (sub/realised-a-from-npt npt')]
-    (-> inst-state
-        (merge npt')
-        (assoc :facets facets')
-        (assoc :t1-cumulative t1')
-        (assoc :current-D d')
-        (assoc :current-A a'))))
+        a' (sub/realised-a-from-npt npt')
+        stepped-state (-> inst-state
+                          (merge npt')
+                          (assoc :facets facets')
+                          (assoc :t1-cumulative t1')
+                          (assoc :current-D d')
+                          (assoc :current-A a'))]
+    (assoc stepped-state
+           :il-signal (sub/il-signal-from-state stepped-state ext-state))))
 
 (defn apply-band-actions
   "Apply already-selected band actions to the population using the supplied rng.

@@ -52,6 +52,33 @@
    [:reach Numeric]
    [:uptake Numeric]])
 
+(def IlSignalToTm
+  [:map
+   [:local-capacity Numeric]
+   [:attendance-signal Numeric]
+   [:delivery-readiness Numeric]
+   [:engagement-status [:enum :active :paused :truncated]]])
+
+(def IlSignalToEvaluator
+  [:map
+   [:local-evidence-readiness Numeric]
+   [:practice-observability Numeric]
+   [:evaluation-loop-depth Numeric]])
+
+(def IlSignalToConvener
+  [:map
+   [:ref-posture Numeric]
+   [:rdm-ref-context Numeric]
+   [:sector-alignment Numeric]
+   [:ukri-ref-docs-available? boolean?]
+   [:indicators-substrate-mature? boolean?]])
+
+(def IlSignal
+  [:map
+   [:to-tm IlSignalToTm]
+   [:to-evaluator IlSignalToEvaluator]
+   [:to-convener IlSignalToConvener]])
+
 (def InstitutionState
   [:map
    [:differentiation Numeric]
@@ -81,6 +108,7 @@
    [:facets [:map-of [:tuple keyword? keyword?] FacetState]]
    [:priorities [:map-of keyword? any?]]
    [:inst-capabilities [:map-of keyword? int?]]
+   [:il-signal IlSignal]
    [:budget Numeric]
    [:engagement-status [:enum :active :paused :truncated]]
    [:integrated-value Numeric]
