@@ -188,6 +188,48 @@
    :topic-faceted-specialism        #{:delivery-spine}
    :ref-cycle-alignment             #{:evaluation-integration}})
 
+(def DEFAULT-INST-EVAL-LOOPS-NETWORK-THRESHOLD
+  "Default number of institutions that must have local eval loops online
+   before the institutional-participation network effect starts to help
+   A-side lever effectiveness."
+  5)
+
+(def ^:private INST-EVAL-LOOPS-NETWORK-BOOST-STEP
+  "Per-adopter boost once the network threshold is met. Kept deliberately
+   narrow so the new term perturbs but does not dominate the existing
+   external-receptivity model."
+  0.03)
+
+(def ^:private INST-EVAL-LOOPS-NETWORK-MAX-BOOST
+  "Hard cap on the institutional eval-loop network boost."
+  0.15)
+
+(def ^:private DEFAULT-INST-EVAL-LOOPS-UKRNS-DEPTH-THRESHOLD
+  "Optional auto-adoption path: minimum UKRN-S in-flight eval-loop depth
+   before institutions can absorb the local analogue."
+  3)
+
+(def ^:private DEFAULT-INST-EVAL-LOOPS-ADOPTION-LAG-QUARTERS
+  "Optional auto-adoption path: minimum active quarters before local
+   eval loops can come online. Since the model does not yet track a
+   separate engagement-duration counter, the current tick is used as
+   the coarse proxy when this opt-in path is enabled."
+  3)
+
+(defn- inst-eval-loops-network-multiplier
+  "Thresholded multiplier for institution-level participation in evaluation.
+   At the threshold itself the effect is already positive; each additional
+   adopter adds another small step up to a hard cap."
+  [ext-state adopter-count]
+  (let [threshold (max 1 (int (or (:inst-eval-loops-network-threshold ext-state)
+                                  DEFAULT-INST-EVAL-LOOPS-NETWORK-THRESHOLD)))
+        extra-adopters (if (>= adopter-count threshold)
+                         (inc (- adopter-count threshold))
+                         0)
+        boost (min INST-EVAL-LOOPS-NETWORK-MAX-BOOST
+                   (* INST-EVAL-LOOPS-NETWORK-BOOST-STEP extra-adopters))]
+    (+ 1.0 boost)))
+
 (defn a-side-lever-effectiveness
   "Multiplier on cop-infrastructure and evaluation-integration lever weights,
    reflecting that institutional architectural change (reward structures,
@@ -203,12 +245,20 @@
    because real institutional reward-structure change still requires
    institutional action UKRN-S cannot compel. Funder-vouchers — direct
    funder subsidy paying for OR training, not realistic in current funding
-   landscape — is the only condition that pushes effectiveness to 100%."
-  [ext-state]
-  (+ 0.3
-     (* 0.2 (if (:ukri-ref-docs-available ext-state) 1.0 0.0))
-     (* 0.2 (if (:indicators-substrate-mature ext-state) 1.0 0.0))
-     (* 0.3 (if (:funder-vouchers-available ext-state) 1.0 0.0))))
+   landscape — is the only condition that pushes effectiveness to 100%.
+
+   Handoff 1.3 adds a bounded network effect from institution-level
+   participation in in-flight evaluation. When enough institutions have
+   :in-flight-eval-loops-inst online, effectiveness is multiplied by a
+   small factor in the [1.0, 1.15] band and still capped at 1.0 overall."
+  ([ext-state] (a-side-lever-effectiveness ext-state 0))
+  ([ext-state adopter-count]
+   (let [base (+ 0.3
+                 (* 0.2 (if (:ukri-ref-docs-available ext-state) 1.0 0.0))
+                 (* 0.2 (if (:indicators-substrate-mature ext-state) 1.0 0.0))
+                 (* 0.3 (if (:funder-vouchers-available ext-state) 1.0 0.0)))
+         network-mult (inst-eval-loops-network-multiplier ext-state adopter-count)]
+     (min 1.0 (* base network-mult)))))
 
 (defn active-levers
   "Returns map of lever-id → raw activation strength based on UKRN-S
@@ -561,6 +611,44 @@
   [inst-state]
   (select-keys inst-state NPT-KEYS))
 
+(defn- next-inst-eval-loops-inst-depth
+  "Returns the next depth for the institutional eval-loop capability.
+
+   Two write paths are supported:
+   - direct ext-state override for explicit scenario control / tests
+   - optional capability-driven adoption, gated by
+     :enable-inst-eval-loops-inst-adoption? so the default baseline path
+     remains unchanged"
+  [inst-state ukrns-cap-state tick ext-state]
+  (let [current-depth (get-in inst-state [:inst-capabilities :in-flight-eval-loops-inst] 0)
+        override-depth (get-in ext-state
+                               [:inst-eval-loops-inst-adoption-overrides
+                                (:institution-name inst-state)]
+                               0)
+        auto-adopt? (and (:enable-inst-eval-loops-inst-adoption? ext-state false)
+                         (= :active (:engagement-status inst-state))
+                         (>= (get ukrns-cap-state :in-flight-eval-loops-ukrns 0)
+                             (or (:inst-eval-loops-ukrns-depth-threshold ext-state)
+                                 DEFAULT-INST-EVAL-LOOPS-UKRNS-DEPTH-THRESHOLD))
+                         (>= tick
+                             (or (:inst-eval-loops-inst-adoption-lag-quarters ext-state)
+                                 DEFAULT-INST-EVAL-LOOPS-ADOPTION-LAG-QUARTERS)))]
+    (min 1 (max current-depth override-depth (if auto-adopt? 1 0)))))
+
+(defn- next-inst-capabilities
+  "Project the next institutional capability state for this tick.
+   Handoff 1.3 currently adds only the in-flight local eval-loop write path."
+  [inst-state ukrns-cap-state tick ext-state]
+  (assoc (:inst-capabilities inst-state)
+         :in-flight-eval-loops-inst
+         (next-inst-eval-loops-inst-depth inst-state ukrns-cap-state tick ext-state)))
+
+(defn- inst-eval-loops-inst-adopter-count
+  "Count institutions whose projected local eval-loop capability is online."
+  [inst-cap-states]
+  (count (filter #(pos? (get % :in-flight-eval-loops-inst 0))
+                 inst-cap-states)))
+
 (defn step-institution
   "Apply this tick's lever activations and facet emphasis to one institution.
    Updates NPT factors (with gaussian noise per V6; engagement-gated decay per V9;
@@ -574,89 +662,104 @@
    D-side NPT factors no longer compute the D coordinate; they feed
    delivery-rate-multiplier (D-side pattern strength → per-tick T1 throughput
    multiplier). A continues to be projected from A-side + shared NPT factors."
-  [inst-state ukrns-cap-state emphasized-facet tick rng ext-state last-promo-tick]
-  (let [npt (extract-npt inst-state)
-        ;; Raw lever weights (undamped). Used by design-mult (capability
-        ;; stack breadth — about UKRN-S, not the institutions).
-        levers (active-levers ukrns-cap-state tick)
-        ;; Damped lever weights for A-side NPT factor evolution. A-side
-        ;; lever effectiveness reflects external receptivity to
-        ;; architectural change (UKRI/REF, indicators-substrate, funder-
-        ;; vouchers) — UKRN-S' capability stack matters but external
-        ;; receptivity gates whether A-side levers actually move
-        ;; institutional NPT factors.
-        a-eff (a-side-lever-effectiveness ext-state)
-        damped-levers (-> levers
-                          (update :cop-infrastructure (fnil * 0.0) a-eff)
-                          (update :evaluation-integration (fnil * 0.0) a-eff))
-        engagement-status (:engagement-status inst-state :active)
-        ;; Stagnation multiplier: once UKRN-S has stopped onboarding new
-        ;; capabilities, growth on both axes slows by 25%. Applies to lever-
-        ;; driven NPT factor changes (alpha damped 0.04 → 0.03) and to
-        ;; per-tick T1 throughput (delta-t1 × 0.75). Models 'fully equipped
-        ;; UKRN-S still has to keep doing new things to remain valuable':
-        ;; even rosy can't run on autopilot indefinitely.
-        stagnation-mult (if (> tick (or last-promo-tick 0)) 0.75 1.0)
-        npt' (apply-levers-to-npt npt damped-levers
-                                  {:engagement-status engagement-status
-                                   :alpha-base (* 0.04 stagnation-mult)}
-                                  rng)
-        facets' (update-facets (:facets inst-state) ukrns-cap-state emphasized-facet)
-        engaged? (= engagement-status :active)
-        baseline-rate (or (:t1-quarterly-baseline inst-state) 0.0)
-        delivery-mult (sub/delivery-rate-multiplier npt')
-        ;; Capability-stack-breadth multiplier on per-tick T1 throughput.
-        ;; Couples both D-side levers (direct delivery substrate) and A-side
-        ;; meta-levers (curriculum-revision feedback, CoP infrastructure) to
-        ;; throughput.
-        ;;
-        ;; The historical T1 throughput captured in :t1-quarterly-baseline
-        ;; was a property of the ORP-era full design (cross-institutional
-        ;; analysis, evaluation loops, pattern induction, differentiation
-        ;; etc. all active). When the simulation projects forward under a
-        ;; collapsed UKRN-S — e.g. Eval-lesion's dependency-cascade collapse
-        ;; to training-delivery alone — the rate should not propagate at
-        ;; ORP-era levels. design-mult expresses 'how close is UKRN-S' lever
-        ;; stack to the full design that produced ORP-era rates'.
-        ;;
-        ;; Calibration:
-        ;;   baseline    (D-lever 1.0, A-lever 0.8) → design-mult ≈ 0.90
-        ;;   ra-lesion   (D-lever 0.4, A-lever 0.6) → design-mult ≈ 0.50
-        ;;   eval-lesion (D-lever 0.4, A-lever 0.0) → design-mult ≈ 0.20
-        ;;
-        ;; Eval-lesion's 0.20 represents 'training-delivery alone' floor —
-        ;; some delivery survives but at 20% of the full-design rate.
-        ;; Without the lever stack, ORP-era throughput tapers off rather
-        ;; than propagating indefinitely.
-        design-mult (design-multiplier ukrns-cap-state tick)
-        engagement-mult (if engaged? 1.0 0.0)
-        ;; Saturation: hunger-style decay as cumulative T1 approaches a
-        ;; per-institution ceiling proxy (4 × starting T1 + 200 — rough
-        ;; stand-in for OR-relevant staff size, since we don't have actual
-        ;; staff counts). Quadratic so saturation bites harder near the
-        ;; ceiling. Floor at 0.05 — there's always some new-staff turnover,
-        ;; new use cases. Aberdeen-like institutions (T1₀=0) have small
-        ;; ceiling (200) but baseline-rate≈0 so the saturation factor
-        ;; never matters; high-T1 institutions like Newcastle (T1₀=482,
-        ;; ceiling=2128) saturate visibly over the 5-year horizon.
-        t1-cum (or (:t1-cumulative inst-state) 0.0)
-        t1-start (or (:t1-cumulative-at-tick0 inst-state) t1-cum)
-        t1-ceiling (+ (* 4.0 t1-start) 200.0)
-        sat-ratio (/ t1-cum t1-ceiling)
-        saturation (max 0.05 (- 1.0 (* sat-ratio sat-ratio)))
-        delta-t1 (* baseline-rate delivery-mult design-mult
-                    engagement-mult saturation stagnation-mult)
-        t1' (+ t1-cum delta-t1)
-        d' (sub/t1-to-d t1')
-        a' (sub/realised-a-from-npt npt')
-        stepped-state (-> inst-state
-                          (merge npt')
-                          (assoc :facets facets')
-                          (assoc :t1-cumulative t1')
-                          (assoc :current-D d')
-                          (assoc :current-A a'))]
-    (assoc stepped-state
-           :il-signal (sub/il-signal-from-state stepped-state ext-state))))
+  ([inst-state ukrns-cap-state emphasized-facet tick rng ext-state last-promo-tick]
+   (let [inst-capabilities' (next-inst-capabilities inst-state ukrns-cap-state tick ext-state)
+         adopter-count (if (pos? (get inst-capabilities' :in-flight-eval-loops-inst 0)) 1 0)]
+     (step-institution inst-state
+                       ukrns-cap-state
+                       emphasized-facet
+                       tick
+                       rng
+                       ext-state
+                       last-promo-tick
+                       inst-capabilities'
+                       adopter-count)))
+  ([inst-state ukrns-cap-state emphasized-facet tick rng ext-state last-promo-tick
+    inst-capabilities' inst-eval-loops-adopter-count]
+   (let [npt (extract-npt inst-state)
+         ;; Raw lever weights (undamped). Used by design-mult (capability
+         ;; stack breadth — about UKRN-S, not the institutions).
+         levers (active-levers ukrns-cap-state tick)
+         ;; Damped lever weights for A-side NPT factor evolution. A-side
+         ;; lever effectiveness reflects external receptivity to
+         ;; architectural change (UKRI/REF, indicators-substrate, funder-
+         ;; vouchers) — UKRN-S' capability stack matters but external
+         ;; receptivity gates whether A-side levers actually move
+         ;; institutional NPT factors. Handoff 1.3 adds a bounded network
+         ;; lift once enough institutions have local eval loops online.
+         a-eff (a-side-lever-effectiveness ext-state inst-eval-loops-adopter-count)
+         damped-levers (-> levers
+                           (update :cop-infrastructure (fnil * 0.0) a-eff)
+                           (update :evaluation-integration (fnil * 0.0) a-eff))
+         engagement-status (:engagement-status inst-state :active)
+         ;; Stagnation multiplier: once UKRN-S has stopped onboarding new
+         ;; capabilities, growth on both axes slows by 25%. Applies to lever-
+         ;; driven NPT factor changes (alpha damped 0.04 → 0.03) and to
+         ;; per-tick T1 throughput (delta-t1 × 0.75). Models 'fully equipped
+         ;; UKRN-S still has to keep doing new things to remain valuable':
+         ;; even rosy can't run on autopilot indefinitely.
+         stagnation-mult (if (> tick (or last-promo-tick 0)) 0.75 1.0)
+         npt' (apply-levers-to-npt npt damped-levers
+                                   {:engagement-status engagement-status
+                                    :alpha-base (* 0.04 stagnation-mult)}
+                                   rng)
+         facets' (update-facets (:facets inst-state) ukrns-cap-state emphasized-facet)
+         engaged? (= engagement-status :active)
+         baseline-rate (or (:t1-quarterly-baseline inst-state) 0.0)
+         delivery-mult (sub/delivery-rate-multiplier npt')
+         ;; Capability-stack-breadth multiplier on per-tick T1 throughput.
+         ;; Couples both D-side levers (direct delivery substrate) and A-side
+         ;; meta-levers (curriculum-revision feedback, CoP infrastructure) to
+         ;; throughput.
+         ;;
+         ;; The historical T1 throughput captured in :t1-quarterly-baseline
+         ;; was a property of the ORP-era full design (cross-institutional
+         ;; analysis, evaluation loops, pattern induction, differentiation
+         ;; etc. all active). When the simulation projects forward under a
+         ;; collapsed UKRN-S — e.g. Eval-lesion's dependency-cascade collapse
+         ;; to training-delivery alone — the rate should not propagate at
+         ;; ORP-era levels. design-mult expresses 'how close is UKRN-S' lever
+         ;; stack to the full design that produced ORP-era rates'.
+         ;;
+         ;; Calibration:
+         ;;   baseline    (D-lever 1.0, A-lever 0.8) → design-mult ≈ 0.90
+         ;;   ra-lesion   (D-lever 0.4, A-lever 0.6) → design-mult ≈ 0.50
+         ;;   eval-lesion (D-lever 0.4, A-lever 0.0) → design-mult ≈ 0.20
+         ;;
+         ;; Eval-lesion's 0.20 represents 'training-delivery alone' floor —
+         ;; some delivery survives but at 20% of the full-design rate.
+         ;; Without the lever stack, ORP-era throughput tapers off rather
+         ;; than propagating indefinitely.
+         design-mult (design-multiplier ukrns-cap-state tick)
+         engagement-mult (if engaged? 1.0 0.0)
+         ;; Saturation: hunger-style decay as cumulative T1 approaches a
+         ;; per-institution ceiling proxy (4 × starting T1 + 200 — rough
+         ;; stand-in for OR-relevant staff size, since we don't have actual
+         ;; staff counts). Quadratic so saturation bites harder near the
+         ;; ceiling. Floor at 0.05 — there's always some new-staff turnover,
+         ;; new use cases. Aberdeen-like institutions (T1₀=0) have small
+         ;; ceiling (200) but baseline-rate≈0 so the saturation factor
+         ;; never matters; high-T1 institutions like Newcastle (T1₀=482,
+         ;; ceiling=2128) saturate visibly over the 5-year horizon.
+         t1-cum (or (:t1-cumulative inst-state) 0.0)
+         t1-start (or (:t1-cumulative-at-tick0 inst-state) t1-cum)
+         t1-ceiling (+ (* 4.0 t1-start) 200.0)
+         sat-ratio (/ t1-cum t1-ceiling)
+         saturation (max 0.05 (- 1.0 (* sat-ratio sat-ratio)))
+         delta-t1 (* baseline-rate delivery-mult design-mult
+                     engagement-mult saturation stagnation-mult)
+         t1' (+ t1-cum delta-t1)
+         d' (sub/t1-to-d t1')
+         a' (sub/realised-a-from-npt npt')
+         stepped-state (-> inst-state
+                           (merge npt')
+                           (assoc :facets facets')
+                           (assoc :inst-capabilities inst-capabilities')
+                           (assoc :t1-cumulative t1')
+                           (assoc :current-D d')
+                           (assoc :current-A a'))]
+     (assoc stepped-state
+            :il-signal (sub/il-signal-from-state stepped-state ext-state)))))
 
 (defn apply-band-actions
   "Apply already-selected band actions to the population using the supplied rng.
@@ -672,7 +775,12 @@
         last-promo-tick (let [history (:ukrns-capability-onboarding-history pop1)]
                           (if (empty? history) 0
                               (apply max (map first history))))
-        inst-states' (mapv (fn [inst]
+        projected-inst-capabilities
+        (mapv #(next-inst-capabilities % ukrns-state' (:tick pop1) ext-state)
+              (:institution-states pop1))
+        inst-eval-loops-adopter-count
+        (inst-eval-loops-inst-adopter-count projected-inst-capabilities)
+        inst-states' (mapv (fn [inst inst-capabilities']
                              (let [b (:band inst)
                                    action (get band-actions b)
                                    ;; Each step-institution call advances rng state
@@ -685,8 +793,11 @@
                                                  (:tick pop1)
                                                  rng
                                                  ext-state
-                                                 last-promo-tick)))
-                           (:institution-states pop1))]
+                                                 last-promo-tick
+                                                 inst-capabilities'
+                                                 inst-eval-loops-adopter-count)))
+                           (:institution-states pop1)
+                           projected-inst-capabilities)]
     (-> pop1
         (assoc :institution-states inst-states')
         (update :tick inc))))

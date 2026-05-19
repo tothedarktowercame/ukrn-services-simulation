@@ -133,6 +133,30 @@
   (let [cfg (some #(when (= config-id (:config-id %)) %) (panels/panel-configs))]
     (assoc cfg :seeds (vec (range 0 50)))))
 
+(defn- noop-band-actions
+  []
+  (zipmap [:high :middle :thin]
+          (repeat {:candidate {:promote nil
+                               :emphasize [:preregistration :stem]}
+                   :G 0.0})))
+
+(defn- with-full-ukrns-stack
+  [population]
+  (assoc population
+         :ukrns-capabilities
+         (zipmap (map :id sub/ukrns-capabilities) (repeat 5))))
+
+(defn- inst-eval-loops-adoption-overrides
+  [population n]
+  (into {}
+        (map (fn [inst] [(:institution-name inst) 1]))
+        (take n (:institution-states population))))
+
+(defn- mean-npt
+  [population k]
+  (/ (reduce + 0.0 (map #(double (get % k 0.0)) (:institution-states population)))
+     (double (count (:institution-states population)))))
+
 (defn- overall-cell-mean
   [result cell]
   (get-in (run/aggregate-population result) [:per-band :overall cell :mean]))
@@ -269,6 +293,45 @@
       (is (= :active (get-in stepped [:il-signal :to-tm :engagement-status])))
       (is (true? (get-in stepped [:il-signal :to-convener :ukri-ref-docs-available?])))
       (is (true? (get-in stepped [:il-signal :to-convener :indicators-substrate-mature?]))))))
+
+(deftest institution-eval-loops-write-paths-update-capability-state
+  (let [profile (first sub/empirical-profiles-v3)
+        base-inst (sub/institution-state-from-npt
+                   {:tag "INST-EVAL-LOOPS"
+                    :band :middle
+                    :reach 0.03
+                    :observed-mode (:observed-mode profile)
+                    :description (:description profile)
+                    :institution-name (:institution-name profile)
+                    :t1-cumulative 75.0
+                    :t1-quarterly-baseline 20.0}
+                   (:npt profile))
+        ext-driven (dyn/step-institution
+                    base-inst
+                    (sub/empty-ukrns-capability-state)
+                    [:preregistration :stem]
+                    0
+                    (dyn/make-rng 7)
+                    {:inst-eval-loops-inst-adoption-overrides
+                     {(:institution-name base-inst) 1}}
+                    0)
+        auto-driven (dyn/step-institution
+                     base-inst
+                     (assoc (sub/empty-ukrns-capability-state)
+                            :in-flight-eval-loops-ukrns 3)
+                     [:preregistration :stem]
+                     3
+                     (dyn/make-rng 7)
+                     {:enable-inst-eval-loops-inst-adoption? true}
+                     0)]
+    (testing "direct ext-state override sets the local eval-loop capability"
+      (is (= 1 (get-in ext-driven [:inst-capabilities :in-flight-eval-loops-inst])))
+      (is (approx= 1.0
+                   (get-in ext-driven [:il-signal :to-evaluator :evaluation-loop-depth]))))
+    (testing "opt-in capability-driven adoption also lifts the capability to depth 1"
+      (is (= 1 (get-in auto-driven [:inst-capabilities :in-flight-eval-loops-inst])))
+      (is (approx= 1.0
+                   (get-in auto-driven [:il-signal :to-evaluator :evaluation-loop-depth]))))))
 
 (deftest engagement-step-routes-il-bundle-only-when-flagged
   (let [population (sub/make-population-empirical {:seed 0})
@@ -417,6 +480,48 @@
                    (:t1-cumulative inst)
                    (:t1-quarterly-baseline inst)]]
       (is (finite-number? value)))))
+
+(deftest inst-eval-loops-network-effect-is-thresholded-and-configurable
+  (let [base-pop (with-full-ukrns-stack (sub/make-population-empirical {:seed 0}))
+        band-actions (noop-band-actions)
+        under-threshold 4
+        at-threshold dyn/DEFAULT-INST-EVAL-LOOPS-NETWORK-THRESHOLD
+        low-result (dyn/step-with-band-actions
+                    base-pop
+                    {:inst-eval-loops-inst-adoption-overrides
+                     (inst-eval-loops-adoption-overrides base-pop under-threshold)
+                     :inst-eval-loops-network-threshold 5}
+                    11
+                    band-actions)
+        high-result (dyn/step-with-band-actions
+                     base-pop
+                     {:inst-eval-loops-inst-adoption-overrides
+                      (inst-eval-loops-adoption-overrides base-pop at-threshold)
+                      :inst-eval-loops-network-threshold 5}
+                     11
+                     band-actions)
+        raised-threshold-result (dyn/step-with-band-actions
+                                 base-pop
+                                 {:inst-eval-loops-inst-adoption-overrides
+                                  (inst-eval-loops-adoption-overrides base-pop at-threshold)
+                                  :inst-eval-loops-network-threshold 6}
+                                 11
+                                 band-actions)
+        low-systematisation (mean-npt low-result :systematisation)
+        high-systematisation (mean-npt high-result :systematisation)
+        raised-threshold-systematisation (mean-npt raised-threshold-result :systematisation)]
+    (testing "crossing the default threshold raises the A-side effect"
+      (is (> (dyn/a-side-lever-effectiveness {:inst-eval-loops-network-threshold 5}
+                                             at-threshold)
+             (dyn/a-side-lever-effectiveness {:inst-eval-loops-network-threshold 5}
+                                             under-threshold)))
+      (is (> high-systematisation low-systematisation)))
+    (testing "changing the threshold suppresses the effect for the same adopter count"
+      (is (> (dyn/a-side-lever-effectiveness {:inst-eval-loops-network-threshold 5}
+                                             at-threshold)
+             (dyn/a-side-lever-effectiveness {:inst-eval-loops-network-threshold 6}
+                                             at-threshold)))
+      (is (> high-systematisation raised-threshold-systematisation)))))
 
 (deftest runner-csv-smoke-test
   (let [cfg (small-config)
