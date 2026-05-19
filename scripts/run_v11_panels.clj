@@ -1,5 +1,6 @@
-;; v11 panel runner — produces fresh CSVs for all five scenario panels under
-;; the four-cell partition (R4 resolution + interactional-work shared fix).
+;; v11 panel runner — produces fresh CSVs for the baseline / lesion / rosy
+;; panels and the v3 evaluation-configuration panels under the four-cell
+;; partition (R4 resolution + interactional-work shared fix).
 ;;
 ;; Outputs to notebooks/ (overwriting the v10a-era CSVs) so figure-generation
 ;; and the v11 prose can read consistent data.
@@ -108,16 +109,19 @@
 ;; Panel configurations
 ;; ============================================================
 
-(defn panel-configs []
-  [{:config-id "baseline"
-    :thresholds eng/DEFAULT-THRESHOLDS
-    :ext-state {}
-    :horizon sub/HORIZON-TICKS
-    :seeds SEEDS-FINALS
-    :population-fn (fn [_seed] (sub/make-population-empirical {:seed 0}))
-    :finals-csv (out "v2_headline_finals.csv")
-    :traj-csv   (out "v2_headline_trajectories.csv")
-    :traj-seeds SEEDS-TRAJ}
+(def BASELINE-PANEL
+  {:config-id "baseline"
+   :thresholds eng/DEFAULT-THRESHOLDS
+   :ext-state {}
+   :horizon sub/HORIZON-TICKS
+   :seeds SEEDS-FINALS
+   :population-fn (fn [_seed] (sub/make-population-empirical {:seed 0}))
+   :finals-csv (out "v2_headline_finals.csv")
+   :traj-csv   (out "v2_headline_trajectories.csv")
+   :traj-seeds SEEDS-TRAJ})
+
+(def LESION-AND-ROSY-PANELS
+  [BASELINE-PANEL
 
    {:config-id "eval-lesion"
     :thresholds eng/DEFAULT-THRESHOLDS
@@ -158,6 +162,90 @@
     :finals-csv (out "v2_rosy_finals.csv")
     :traj-csv   (out "v2_rosy_trajectories.csv")
     :traj-seeds SEEDS-TRAJ}])
+
+(def EVALUATION-PANELS
+  [{:config-id "figure-3-baseline"
+    :thresholds eng/DEFAULT-THRESHOLDS
+    :ext-state {:eval-cadence :per-quarter
+                :eval-locus :ukrn-s-central
+                :use-survey-priors? false}
+    :horizon sub/HORIZON-TICKS
+    :seeds SEEDS-FINALS
+    :population-fn (fn [_seed] (sub/make-population-empirical {:seed 0}))
+    :finals-csv (out "v3_fig3_baseline_finals.csv")
+    :traj-csv   (out "v3_fig3_baseline_trajectories.csv")
+    :traj-seeds SEEDS-TRAJ}
+
+   {:config-id "figure-3-survey-priors"
+    :thresholds eng/DEFAULT-THRESHOLDS
+    :ext-state {:eval-cadence :per-quarter
+                :eval-locus :ukrn-s-central
+                :use-survey-priors? true}
+    :horizon sub/HORIZON-TICKS
+    :seeds SEEDS-FINALS
+    :population-fn (fn [_seed] (sub/make-population-empirical {:seed 0}))
+    :finals-csv (out "v3_fig3_survey_priors_finals.csv")
+    :traj-csv   (out "v3_fig3_survey_priors_trajectories.csv")
+    :traj-seeds SEEDS-TRAJ}
+
+   {:config-id "figure-3-per-course"
+    :thresholds eng/DEFAULT-THRESHOLDS
+    :ext-state {:eval-cadence :per-course
+                :eval-locus :ukrn-s-central
+                :use-survey-priors? false}
+    :horizon sub/HORIZON-TICKS
+    :seeds SEEDS-FINALS
+    :population-fn (fn [_seed] (sub/make-population-empirical {:seed 0}))
+    :finals-csv (out "v3_fig3_per_course_finals.csv")
+    :traj-csv   (out "v3_fig3_per_course_trajectories.csv")
+    :traj-seeds SEEDS-TRAJ}
+
+   {:config-id "figure-3-institutional"
+    :thresholds eng/DEFAULT-THRESHOLDS
+    :ext-state {:eval-cadence :per-quarter
+                :eval-locus :institutional
+                :use-survey-priors? false}
+    :horizon sub/HORIZON-TICKS
+    :seeds SEEDS-FINALS
+    :population-fn (fn [_seed] (sub/make-population-empirical {:seed 0}))
+    :finals-csv (out "v3_fig3_institutional_finals.csv")
+    :traj-csv   (out "v3_fig3_institutional_trajectories.csv")
+    :traj-seeds SEEDS-TRAJ}
+
+   {:config-id "figure-3-composite"
+    :thresholds eng/DEFAULT-THRESHOLDS
+    :ext-state {:eval-cadence :per-quarter
+                :eval-locus [:ukrn-s-central :institutional]
+                :use-survey-priors? false}
+    :horizon sub/HORIZON-TICKS
+    :seeds SEEDS-FINALS
+    :population-fn (fn [_seed] (sub/make-population-empirical {:seed 0}))
+    :finals-csv (out "v3_fig3_composite_finals.csv")
+    :traj-csv   (out "v3_fig3_composite_trajectories.csv")
+    :traj-seeds SEEDS-TRAJ}
+
+   {:config-id "figure-3-aperiodic"
+    :thresholds eng/DEFAULT-THRESHOLDS
+    :ext-state {:eval-cadence :aperiodic
+                :eval-locus :ukrn-s-central
+                :use-survey-priors? false}
+    :horizon sub/HORIZON-TICKS
+    :seeds SEEDS-FINALS
+    :population-fn (fn [_seed] (sub/make-population-empirical {:seed 0}))
+    :finals-csv (out "v3_fig3_aperiodic_finals.csv")
+    :traj-csv   (out "v3_fig3_aperiodic_trajectories.csv")
+    :traj-seeds SEEDS-TRAJ}])
+
+(defn panel-configs
+  ([] (panel-configs :all))
+  ([panel-group]
+   (case panel-group
+     :legacy LESION-AND-ROSY-PANELS
+     :evaluation EVALUATION-PANELS
+     :all (vec (concat LESION-AND-ROSY-PANELS EVALUATION-PANELS))
+     (throw (ex-info "Unknown panel group"
+                     {:panel-group panel-group
+                      :valid-groups [:legacy :evaluation :all]})))))
 
 ;; ============================================================
 ;; Cell-count reporting
@@ -216,10 +304,21 @@
                      trace-csv))
     (println (format "  caps   → %s (capability onboarding events)" cap-csv))))
 
-(defn -main [& _]
+(defn parse-panel-group [arg]
+  (case arg
+    nil :all
+    "legacy" :legacy
+    "evaluation" :evaluation
+    "all" :all
+    (throw (ex-info "Usage: clj -M -m scripts.run-v11-panels [legacy|evaluation|all]"
+                    {:arg arg}))))
+
+(defn -main [& [panel-group-arg]]
+  (let [panel-group (parse-panel-group panel-group-arg)]
   (println "=== v11 panel runner ===")
   (println "Resolution: R4 four-cell partition; interactional-work shared.")
-  (doseq [cfg (panel-configs)]
+  (println "Panel group:" (name panel-group))
+  (doseq [cfg (panel-configs panel-group)]
     (run-panel cfg))
   (println)
-  (println "Done. CSVs in" NOTEBOOKS-DIR "/."))
+  (println "Done. CSVs in" NOTEBOOKS-DIR "/.")))

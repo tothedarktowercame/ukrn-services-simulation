@@ -12,6 +12,11 @@ Reads the v11 panel CSVs and produces:
       rosy. Same axes and shading; trajectories show how each
       scenario shifts the population through the (D, A) plane.
 
+  ukrn_v3_figure_3.png
+      Six-panel 2x3 grid covering evaluation cadence, locus, and
+      survey-prior configurations. Same trajectory / envelope language
+      as Figure 2.
+
 Output is written to the working-paper root so existing markdown
 references resolve.
 """
@@ -313,15 +318,53 @@ def render_lesion_comparison(out_path):
     plt.close(fig)
 
 
+def render_evaluation_configurations(out_path):
+    panels = [
+        ("v3_fig3_baseline_trajectories.csv",
+         "v3_fig3_baseline_capabilities.csv",
+         "Top-left: Baseline central evaluation"),
+        ("v3_fig3_survey_priors_trajectories.csv",
+         "v3_fig3_survey_priors_capabilities.csv",
+         "Top-middle: Survey priors on"),
+        ("v3_fig3_per_course_trajectories.csv",
+         "v3_fig3_per_course_capabilities.csv",
+         "Top-right: Per-course cadence"),
+        ("v3_fig3_institutional_trajectories.csv",
+         "v3_fig3_institutional_capabilities.csv",
+         "Bottom-left: Institutional locus"),
+        ("v3_fig3_composite_trajectories.csv",
+         "v3_fig3_composite_capabilities.csv",
+         "Bottom-middle: Central + institutional"),
+        ("v3_fig3_aperiodic_trajectories.csv",
+         "v3_fig3_aperiodic_capabilities.csv",
+         "Bottom-right: Aperiodic cadence"),
+    ]
+    baseline_caps = load_capabilities(NOTEBOOKS / "v3_fig3_baseline_capabilities.csv")
+    fig, axes = plt.subplots(2, 3, figsize=(21.0, 13.8))
+    for (traj_name, cap_name, title), ax in zip(panels, axes.flatten()):
+        trajs = load_trajectories(NOTEBOOKS / traj_name)
+        caps = load_capabilities(NOTEBOOKS / cap_name)
+        plot_trajectories(ax, trajs, title,
+                          caps_this=caps[0],
+                          caps_baseline=baseline_caps[0])
+    band_legend(axes[0, 0])
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=150)
+    plt.close(fig)
+
+
 # ---------------------------------------------------------------- Entry point
 
 def main():
     out_landscape = WP_ROOT / "ukrn_v2_empirical_landscape.png"
     out_lesion = WP_ROOT / "ukrn_v2_lesion_comparison.png"
+    out_eval = WP_ROOT / "ukrn_v3_figure_3.png"
     render_empirical_landscape(out_landscape)
     print(f"  wrote {out_landscape}")
     render_lesion_comparison(out_lesion)
     print(f"  wrote {out_lesion}")
+    render_evaluation_configurations(out_eval)
+    print(f"  wrote {out_eval}")
 
 
 if __name__ == "__main__":

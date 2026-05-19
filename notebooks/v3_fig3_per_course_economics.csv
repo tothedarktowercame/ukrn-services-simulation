@@ -1,0 +1,801 @@
+config_id,seed,institution,institution_name,t1_at_start,t1_at_end,t1_delta_over_horizon,gross_revenue_gbp,gross_cost_gbp,gross_margin_gbp
+figure-3-per-course,0,FG2B-P1,"Newcastle University",482.00,612.33,130.33,19549.71,6516.57,13033.14
+figure-3-per-course,0,FG1-P1,"King's College London",262.00,383.24,121.24,18185.33,6061.78,12123.56
+figure-3-per-course,0,FG3-C,"University of Bristol",249.00,338.90,89.90,13485.23,4495.08,8990.16
+figure-3-per-course,0,SYN1,"Cardiff University",247.00,350.85,103.85,15577.25,5192.42,10384.84
+figure-3-per-course,0,FG3-B,"University of Sheffield",222.00,302.07,80.07,12009.92,4003.31,8006.61
+figure-3-per-course,0,FG1-P2,"Oxford Brookes University",206.00,278.30,72.30,10844.46,3614.82,7229.64
+figure-3-per-course,0,FG2A-P1,"University of Surrey",120.00,146.48,26.48,3972.57,1324.19,2648.38
+figure-3-per-course,0,SYN2,"University of Manchester",108.00,204.20,96.20,14429.76,4809.92,9619.84
+figure-3-per-course,0,SYN3,"University of Wolverhampton",101.00,129.33,28.33,4249.78,1416.59,2833.18
+figure-3-per-course,0,SYN4,"University of Reading",85.00,118.83,33.83,5074.40,1691.47,3382.94
+figure-3-per-course,0,SYN5,"University of Liverpool",57.00,78.77,21.77,3265.77,1088.59,2177.18
+figure-3-per-course,0,SYN6,"University of Northumbria",55.00,66.95,11.95,1792.74,597.58,1195.16
+figure-3-per-course,0,FG2B-P2,"University of Glasgow",15.00,19.19,4.19,627.94,209.31,418.63
+figure-3-per-course,0,FG2A-P3,"University of East Anglia",3.00,5.54,2.54,380.99,127.00,253.99
+figure-3-per-course,0,FG2A-P2,"Royal Veterinary College",3.00,3.32,0.32,48.53,16.18,32.35
+figure-3-per-course,0,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,1,FG2B-P1,"Newcastle University",482.00,613.03,131.03,19654.03,6551.34,13102.69
+figure-3-per-course,1,FG1-P1,"King's College London",262.00,384.06,122.06,18309.27,6103.09,12206.18
+figure-3-per-course,1,FG3-C,"University of Bristol",249.00,339.84,90.84,13625.91,4541.97,9083.94
+figure-3-per-course,1,SYN1,"Cardiff University",247.00,350.46,103.46,15519.69,5173.23,10346.46
+figure-3-per-course,1,FG3-B,"University of Sheffield",222.00,302.37,80.37,12055.08,4018.36,8036.72
+figure-3-per-course,1,FG1-P2,"Oxford Brookes University",206.00,279.01,73.01,10951.24,3650.41,7300.83
+figure-3-per-course,1,FG2A-P1,"University of Surrey",120.00,146.90,26.90,4034.92,1344.97,2689.95
+figure-3-per-course,1,SYN2,"University of Manchester",108.00,203.95,95.95,14392.08,4797.36,9594.72
+figure-3-per-course,1,SYN3,"University of Wolverhampton",101.00,128.97,27.97,4195.05,1398.35,2796.70
+figure-3-per-course,1,SYN4,"University of Reading",85.00,118.92,33.92,5088.54,1696.18,3392.36
+figure-3-per-course,1,SYN5,"University of Liverpool",57.00,78.78,21.78,3266.69,1088.90,2177.79
+figure-3-per-course,1,SYN6,"University of Northumbria",55.00,66.85,11.85,1776.87,592.29,1184.58
+figure-3-per-course,1,FG2B-P2,"University of Glasgow",15.00,19.11,4.11,616.87,205.62,411.25
+figure-3-per-course,1,FG2A-P3,"University of East Anglia",3.00,5.51,2.51,376.67,125.56,251.11
+figure-3-per-course,1,FG2A-P2,"Royal Veterinary College",3.00,3.32,0.32,48.20,16.07,32.13
+figure-3-per-course,1,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,2,FG2B-P1,"Newcastle University",482.00,614.56,132.56,19883.42,6627.81,13255.62
+figure-3-per-course,2,FG1-P1,"King's College London",262.00,383.58,121.58,18237.21,6079.07,12158.14
+figure-3-per-course,2,FG3-C,"University of Bristol",249.00,340.60,91.60,13739.65,4579.88,9159.77
+figure-3-per-course,2,SYN1,"Cardiff University",247.00,350.08,103.08,15461.32,5153.77,10307.55
+figure-3-per-course,2,FG3-B,"University of Sheffield",222.00,302.57,80.57,12086.21,4028.74,8057.47
+figure-3-per-course,2,FG1-P2,"Oxford Brookes University",206.00,278.97,72.97,10945.86,3648.62,7297.24
+figure-3-per-course,2,FG2A-P1,"University of Surrey",120.00,146.41,26.41,3961.76,1320.59,2641.17
+figure-3-per-course,2,SYN2,"University of Manchester",108.00,204.87,96.87,14530.95,4843.65,9687.30
+figure-3-per-course,2,SYN3,"University of Wolverhampton",101.00,128.72,27.72,4158.24,1386.08,2772.16
+figure-3-per-course,2,SYN4,"University of Reading",85.00,118.87,33.87,5080.45,1693.48,3386.97
+figure-3-per-course,2,SYN5,"University of Liverpool",57.00,78.80,21.80,3269.68,1089.89,2179.79
+figure-3-per-course,2,SYN6,"University of Northumbria",55.00,66.89,11.89,1783.54,594.51,1189.03
+figure-3-per-course,2,FG2B-P2,"University of Glasgow",15.00,19.00,4.00,599.84,199.95,399.89
+figure-3-per-course,2,FG2A-P3,"University of East Anglia",3.00,5.52,2.52,377.55,125.85,251.70
+figure-3-per-course,2,FG2A-P2,"Royal Veterinary College",3.00,3.33,0.33,50.20,16.73,33.46
+figure-3-per-course,2,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,3,FG2B-P1,"Newcastle University",482.00,616.23,134.23,20134.41,6711.47,13422.94
+figure-3-per-course,3,FG1-P1,"King's College London",262.00,383.43,121.43,18213.87,6071.29,12142.58
+figure-3-per-course,3,FG3-C,"University of Bristol",249.00,339.32,90.32,13548.24,4516.08,9032.16
+figure-3-per-course,3,SYN1,"Cardiff University",247.00,350.96,103.96,15593.50,5197.83,10395.67
+figure-3-per-course,3,FG3-B,"University of Sheffield",222.00,302.11,80.11,12015.83,4005.28,8010.56
+figure-3-per-course,3,FG1-P2,"Oxford Brookes University",206.00,278.85,72.85,10927.58,3642.53,7285.05
+figure-3-per-course,3,FG2A-P1,"University of Surrey",120.00,146.48,26.48,3971.48,1323.83,2647.65
+figure-3-per-course,3,SYN2,"University of Manchester",108.00,204.73,96.73,14510.22,4836.74,9673.48
+figure-3-per-course,3,SYN3,"University of Wolverhampton",101.00,128.41,27.41,4111.51,1370.50,2741.01
+figure-3-per-course,3,SYN4,"University of Reading",85.00,118.28,33.28,4992.43,1664.14,3328.29
+figure-3-per-course,3,SYN5,"University of Liverpool",57.00,78.92,21.92,3287.55,1095.85,2191.70
+figure-3-per-course,3,SYN6,"University of Northumbria",55.00,66.65,11.65,1748.10,582.70,1165.40
+figure-3-per-course,3,FG2B-P2,"University of Glasgow",15.00,18.95,3.95,592.64,197.55,395.09
+figure-3-per-course,3,FG2A-P3,"University of East Anglia",3.00,5.43,2.43,364.36,121.45,242.91
+figure-3-per-course,3,FG2A-P2,"Royal Veterinary College",3.00,3.33,0.33,49.49,16.50,32.99
+figure-3-per-course,3,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,4,FG2B-P1,"Newcastle University",482.00,615.36,133.36,20004.73,6668.24,13336.49
+figure-3-per-course,4,FG1-P1,"King's College London",262.00,383.10,121.10,18164.70,6054.90,12109.80
+figure-3-per-course,4,FG3-C,"University of Bristol",249.00,337.22,88.22,13233.33,4411.11,8822.22
+figure-3-per-course,4,SYN1,"Cardiff University",247.00,350.30,103.30,15494.69,5164.90,10329.80
+figure-3-per-course,4,FG3-B,"University of Sheffield",222.00,303.36,81.36,12204.58,4068.19,8136.38
+figure-3-per-course,4,FG1-P2,"Oxford Brookes University",206.00,278.38,72.38,10857.30,3619.10,7238.20
+figure-3-per-course,4,FG2A-P1,"University of Surrey",120.00,146.23,26.23,3935.04,1311.68,2623.36
+figure-3-per-course,4,SYN2,"University of Manchester",108.00,204.84,96.84,14526.74,4842.25,9684.49
+figure-3-per-course,4,SYN3,"University of Wolverhampton",101.00,128.52,27.52,4127.35,1375.78,2751.57
+figure-3-per-course,4,SYN4,"University of Reading",85.00,118.73,33.73,5059.19,1686.40,3372.79
+figure-3-per-course,4,SYN5,"University of Liverpool",57.00,79.05,22.05,3307.04,1102.35,2204.69
+figure-3-per-course,4,SYN6,"University of Northumbria",55.00,66.62,11.62,1742.32,580.77,1161.54
+figure-3-per-course,4,FG2B-P2,"University of Glasgow",15.00,18.99,3.99,598.00,199.33,398.66
+figure-3-per-course,4,FG2A-P3,"University of East Anglia",3.00,5.37,2.37,356.24,118.75,237.49
+figure-3-per-course,4,FG2A-P2,"Royal Veterinary College",3.00,3.33,0.33,49.36,16.45,32.91
+figure-3-per-course,4,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,5,FG2B-P1,"Newcastle University",482.00,616.69,134.69,20203.87,6734.62,13469.25
+figure-3-per-course,5,FG1-P1,"King's College London",262.00,381.56,119.56,17934.60,5978.20,11956.40
+figure-3-per-course,5,FG3-C,"University of Bristol",249.00,337.07,88.07,13209.89,4403.30,8806.59
+figure-3-per-course,5,SYN1,"Cardiff University",247.00,350.82,103.82,15572.91,5190.97,10381.94
+figure-3-per-course,5,FG3-B,"University of Sheffield",222.00,303.87,81.87,12279.94,4093.31,8186.63
+figure-3-per-course,5,FG1-P2,"Oxford Brookes University",206.00,278.95,72.95,10942.81,3647.60,7295.20
+figure-3-per-course,5,FG2A-P1,"University of Surrey",120.00,146.09,26.09,3912.81,1304.27,2608.54
+figure-3-per-course,5,SYN2,"University of Manchester",108.00,204.74,96.74,14510.71,4836.90,9673.81
+figure-3-per-course,5,SYN3,"University of Wolverhampton",101.00,128.64,27.64,4145.94,1381.98,2763.96
+figure-3-per-course,5,SYN4,"University of Reading",85.00,118.59,33.59,5038.18,1679.39,3358.79
+figure-3-per-course,5,SYN5,"University of Liverpool",57.00,79.15,22.15,3323.23,1107.74,2215.49
+figure-3-per-course,5,SYN6,"University of Northumbria",55.00,66.64,11.64,1745.30,581.77,1163.54
+figure-3-per-course,5,FG2B-P2,"University of Glasgow",15.00,18.93,3.93,589.70,196.57,393.13
+figure-3-per-course,5,FG2A-P3,"University of East Anglia",3.00,5.43,2.43,363.83,121.28,242.55
+figure-3-per-course,5,FG2A-P2,"Royal Veterinary College",3.00,3.31,0.31,46.97,15.66,31.32
+figure-3-per-course,5,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,6,FG2B-P1,"Newcastle University",482.00,613.34,131.34,19700.83,6566.94,13133.89
+figure-3-per-course,6,FG1-P1,"King's College London",262.00,383.14,121.14,18171.03,6057.01,12114.02
+figure-3-per-course,6,FG3-C,"University of Bristol",249.00,337.87,88.87,13330.45,4443.48,8886.96
+figure-3-per-course,6,SYN1,"Cardiff University",247.00,350.76,103.76,15564.20,5188.07,10376.13
+figure-3-per-course,6,FG3-B,"University of Sheffield",222.00,304.13,82.13,12320.23,4106.74,8213.48
+figure-3-per-course,6,FG1-P2,"Oxford Brookes University",206.00,279.04,73.04,10956.49,3652.16,7304.32
+figure-3-per-course,6,FG2A-P1,"University of Surrey",120.00,146.69,26.69,4002.92,1334.31,2668.62
+figure-3-per-course,6,SYN2,"University of Manchester",108.00,205.00,97.00,14549.83,4849.94,9699.89
+figure-3-per-course,6,SYN3,"University of Wolverhampton",101.00,128.91,27.91,4187.07,1395.69,2791.38
+figure-3-per-course,6,SYN4,"University of Reading",85.00,118.28,33.28,4992.03,1664.01,3328.02
+figure-3-per-course,6,SYN5,"University of Liverpool",57.00,79.47,22.47,3370.79,1123.60,2247.20
+figure-3-per-course,6,SYN6,"University of Northumbria",55.00,66.48,11.48,1721.74,573.91,1147.83
+figure-3-per-course,6,FG2B-P2,"University of Glasgow",15.00,18.98,3.98,597.38,199.13,398.25
+figure-3-per-course,6,FG2A-P3,"University of East Anglia",3.00,5.39,2.39,358.00,119.33,238.67
+figure-3-per-course,6,FG2A-P2,"Royal Veterinary College",3.00,3.30,0.30,45.38,15.13,30.25
+figure-3-per-course,6,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,7,FG2B-P1,"Newcastle University",482.00,614.91,132.91,19936.39,6645.46,13290.93
+figure-3-per-course,7,FG1-P1,"King's College London",262.00,384.24,122.24,18335.54,6111.85,12223.70
+figure-3-per-course,7,FG3-C,"University of Bristol",249.00,338.89,89.89,13483.01,4494.34,8988.67
+figure-3-per-course,7,SYN1,"Cardiff University",247.00,350.77,103.77,15565.83,5188.61,10377.22
+figure-3-per-course,7,FG3-B,"University of Sheffield",222.00,302.69,80.69,12104.09,4034.70,8069.39
+figure-3-per-course,7,FG1-P2,"Oxford Brookes University",206.00,279.05,73.05,10957.43,3652.48,7304.95
+figure-3-per-course,7,FG2A-P1,"University of Surrey",120.00,146.85,26.85,4027.72,1342.57,2685.15
+figure-3-per-course,7,SYN2,"University of Manchester",108.00,204.23,96.23,14434.38,4811.46,9622.92
+figure-3-per-course,7,SYN3,"University of Wolverhampton",101.00,128.99,27.99,4198.30,1399.43,2798.87
+figure-3-per-course,7,SYN4,"University of Reading",85.00,118.37,33.37,5005.56,1668.52,3337.04
+figure-3-per-course,7,SYN5,"University of Liverpool",57.00,79.69,22.69,3403.38,1134.46,2268.92
+figure-3-per-course,7,SYN6,"University of Northumbria",55.00,66.78,11.78,1767.17,589.06,1178.11
+figure-3-per-course,7,FG2B-P2,"University of Glasgow",15.00,18.90,3.90,584.53,194.84,389.69
+figure-3-per-course,7,FG2A-P3,"University of East Anglia",3.00,5.32,2.32,348.64,116.21,232.43
+figure-3-per-course,7,FG2A-P2,"Royal Veterinary College",3.00,3.29,0.29,43.69,14.56,29.12
+figure-3-per-course,7,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,8,FG2B-P1,"Newcastle University",482.00,614.56,132.56,19883.95,6627.98,13255.97
+figure-3-per-course,8,FG1-P1,"King's College London",262.00,384.62,122.62,18393.53,6131.18,12262.35
+figure-3-per-course,8,FG3-C,"University of Bristol",249.00,337.61,88.61,13291.03,4430.34,8860.68
+figure-3-per-course,8,SYN1,"Cardiff University",247.00,350.50,103.50,15524.71,5174.90,10349.81
+figure-3-per-course,8,FG3-B,"University of Sheffield",222.00,301.48,79.48,11922.17,3974.06,7948.11
+figure-3-per-course,8,FG1-P2,"Oxford Brookes University",206.00,279.02,73.02,10952.31,3650.77,7301.54
+figure-3-per-course,8,FG2A-P1,"University of Surrey",120.00,147.44,27.44,4116.61,1372.20,2744.41
+figure-3-per-course,8,SYN2,"University of Manchester",108.00,204.45,96.45,14467.89,4822.63,9645.26
+figure-3-per-course,8,SYN3,"University of Wolverhampton",101.00,129.04,28.04,4206.56,1402.19,2804.37
+figure-3-per-course,8,SYN4,"University of Reading",85.00,118.80,33.80,5070.18,1690.06,3380.12
+figure-3-per-course,8,SYN5,"University of Liverpool",57.00,79.53,22.53,3379.94,1126.65,2253.29
+figure-3-per-course,8,SYN6,"University of Northumbria",55.00,66.58,11.58,1736.44,578.81,1157.63
+figure-3-per-course,8,FG2B-P2,"University of Glasgow",15.00,18.80,3.80,569.59,189.86,379.73
+figure-3-per-course,8,FG2A-P3,"University of East Anglia",3.00,5.30,2.30,345.16,115.05,230.11
+figure-3-per-course,8,FG2A-P2,"Royal Veterinary College",3.00,3.27,0.27,40.78,13.59,27.19
+figure-3-per-course,8,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,9,FG2B-P1,"Newcastle University",482.00,615.71,133.71,20056.89,6685.63,13371.26
+figure-3-per-course,9,FG1-P1,"King's College London",262.00,385.29,123.29,18493.67,6164.56,12329.11
+figure-3-per-course,9,FG3-C,"University of Bristol",249.00,338.63,89.63,13443.92,4481.31,8962.61
+figure-3-per-course,9,SYN1,"Cardiff University",247.00,349.42,102.42,15363.02,5121.01,10242.02
+figure-3-per-course,9,FG3-B,"University of Sheffield",222.00,301.47,79.47,11920.34,3973.45,7946.89
+figure-3-per-course,9,FG1-P2,"Oxford Brookes University",206.00,278.51,72.51,10877.09,3625.70,7251.40
+figure-3-per-course,9,FG2A-P1,"University of Surrey",120.00,147.36,27.36,4103.78,1367.93,2735.85
+figure-3-per-course,9,SYN2,"University of Manchester",108.00,203.83,95.83,14374.76,4791.59,9583.17
+figure-3-per-course,9,SYN3,"University of Wolverhampton",101.00,128.66,27.66,4149.42,1383.14,2766.28
+figure-3-per-course,9,SYN4,"University of Reading",85.00,118.88,33.88,5081.31,1693.77,3387.54
+figure-3-per-course,9,SYN5,"University of Liverpool",57.00,79.51,22.51,3376.01,1125.34,2250.67
+figure-3-per-course,9,SYN6,"University of Northumbria",55.00,66.39,11.39,1708.52,569.51,1139.01
+figure-3-per-course,9,FG2B-P2,"University of Glasgow",15.00,18.74,3.74,561.54,187.18,374.36
+figure-3-per-course,9,FG2A-P3,"University of East Anglia",3.00,5.29,2.29,342.84,114.28,228.56
+figure-3-per-course,9,FG2A-P2,"Royal Veterinary College",3.00,3.27,0.27,40.96,13.65,27.31
+figure-3-per-course,9,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,10,FG2B-P1,"Newcastle University",482.00,616.55,134.55,20182.40,6727.47,13454.94
+figure-3-per-course,10,FG1-P1,"King's College London",262.00,386.16,124.16,18624.17,6208.06,12416.11
+figure-3-per-course,10,FG3-C,"University of Bristol",249.00,338.86,89.86,13479.63,4493.21,8986.42
+figure-3-per-course,10,SYN1,"Cardiff University",247.00,349.07,102.07,15310.17,5103.39,10206.78
+figure-3-per-course,10,FG3-B,"University of Sheffield",222.00,301.37,79.37,11905.85,3968.62,7937.23
+figure-3-per-course,10,FG1-P2,"Oxford Brookes University",206.00,279.15,73.15,10971.92,3657.31,7314.61
+figure-3-per-course,10,FG2A-P1,"University of Surrey",120.00,146.78,26.78,4016.88,1338.96,2677.92
+figure-3-per-course,10,SYN2,"University of Manchester",108.00,203.10,95.10,14265.30,4755.10,9510.20
+figure-3-per-course,10,SYN3,"University of Wolverhampton",101.00,128.81,27.81,4172.18,1390.73,2781.45
+figure-3-per-course,10,SYN4,"University of Reading",85.00,119.17,34.17,5125.38,1708.46,3416.92
+figure-3-per-course,10,SYN5,"University of Liverpool",57.00,79.75,22.75,3412.50,1137.50,2275.00
+figure-3-per-course,10,SYN6,"University of Northumbria",55.00,66.51,11.51,1726.66,575.55,1151.11
+figure-3-per-course,10,FG2B-P2,"University of Glasgow",15.00,18.79,3.79,569.00,189.67,379.33
+figure-3-per-course,10,FG2A-P3,"University of East Anglia",3.00,5.25,2.25,337.45,112.48,224.97
+figure-3-per-course,10,FG2A-P2,"Royal Veterinary College",3.00,3.29,0.29,43.70,14.57,29.13
+figure-3-per-course,10,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,11,FG2B-P1,"Newcastle University",482.00,614.59,132.59,19887.91,6629.30,13258.61
+figure-3-per-course,11,FG1-P1,"King's College London",262.00,385.74,123.74,18561.43,6187.14,12374.28
+figure-3-per-course,11,FG3-C,"University of Bristol",249.00,340.11,91.11,13665.78,4555.26,9110.52
+figure-3-per-course,11,SYN1,"Cardiff University",247.00,349.53,102.53,15380.06,5126.69,10253.38
+figure-3-per-course,11,FG3-B,"University of Sheffield",222.00,302.82,80.82,12123.11,4041.04,8082.07
+figure-3-per-course,11,FG1-P2,"Oxford Brookes University",206.00,279.48,73.48,11022.39,3674.13,7348.26
+figure-3-per-course,11,FG2A-P1,"University of Surrey",120.00,146.13,26.13,3918.95,1306.32,2612.63
+figure-3-per-course,11,SYN2,"University of Manchester",108.00,202.99,94.99,14248.83,4749.61,9499.22
+figure-3-per-course,11,SYN3,"University of Wolverhampton",101.00,128.73,27.73,4160.18,1386.73,2773.45
+figure-3-per-course,11,SYN4,"University of Reading",85.00,119.65,34.65,5198.10,1732.70,3465.40
+figure-3-per-course,11,SYN5,"University of Liverpool",57.00,79.75,22.75,3412.07,1137.36,2274.71
+figure-3-per-course,11,SYN6,"University of Northumbria",55.00,66.46,11.46,1719.64,573.21,1146.43
+figure-3-per-course,11,FG2B-P2,"University of Glasgow",15.00,18.74,3.74,560.96,186.99,373.98
+figure-3-per-course,11,FG2A-P3,"University of East Anglia",3.00,5.22,2.22,333.49,111.16,222.33
+figure-3-per-course,11,FG2A-P2,"Royal Veterinary College",3.00,3.31,0.31,46.61,15.54,31.07
+figure-3-per-course,11,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,12,FG2B-P1,"Newcastle University",482.00,613.29,131.29,19693.28,6564.43,13128.85
+figure-3-per-course,12,FG1-P1,"King's College London",262.00,386.53,124.53,18679.08,6226.36,12452.72
+figure-3-per-course,12,FG3-C,"University of Bristol",249.00,338.60,89.60,13440.15,4480.05,8960.10
+figure-3-per-course,12,SYN1,"Cardiff University",247.00,349.39,102.39,15358.35,5119.45,10238.90
+figure-3-per-course,12,FG3-B,"University of Sheffield",222.00,301.59,79.59,11938.52,3979.51,7959.02
+figure-3-per-course,12,FG1-P2,"Oxford Brookes University",206.00,280.52,74.52,11177.29,3725.76,7451.53
+figure-3-per-course,12,FG2A-P1,"University of Surrey",120.00,146.01,26.01,3901.49,1300.50,2601.00
+figure-3-per-course,12,SYN2,"University of Manchester",108.00,201.81,93.81,14071.88,4690.63,9381.25
+figure-3-per-course,12,SYN3,"University of Wolverhampton",101.00,128.77,27.77,4164.81,1388.27,2776.54
+figure-3-per-course,12,SYN4,"University of Reading",85.00,119.75,34.75,5212.36,1737.45,3474.91
+figure-3-per-course,12,SYN5,"University of Liverpool",57.00,79.86,22.86,3428.83,1142.94,2285.89
+figure-3-per-course,12,SYN6,"University of Northumbria",55.00,66.71,11.71,1756.44,585.48,1170.96
+figure-3-per-course,12,FG2B-P2,"University of Glasgow",15.00,18.70,3.70,554.71,184.90,369.81
+figure-3-per-course,12,FG2A-P3,"University of East Anglia",3.00,5.24,2.24,335.53,111.84,223.69
+figure-3-per-course,12,FG2A-P2,"Royal Veterinary College",3.00,3.31,0.31,46.74,15.58,31.16
+figure-3-per-course,12,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,13,FG2B-P1,"Newcastle University",482.00,612.92,130.92,19638.32,6546.11,13092.21
+figure-3-per-course,13,FG1-P1,"King's College London",262.00,386.66,124.66,18698.95,6232.98,12465.97
+figure-3-per-course,13,FG3-C,"University of Bristol",249.00,339.01,90.01,13501.23,4500.41,9000.82
+figure-3-per-course,13,SYN1,"Cardiff University",247.00,348.34,101.34,15201.21,5067.07,10134.14
+figure-3-per-course,13,FG3-B,"University of Sheffield",222.00,300.47,78.47,11771.08,3923.69,7847.39
+figure-3-per-course,13,FG1-P2,"Oxford Brookes University",206.00,280.73,74.73,11210.15,3736.72,7473.43
+figure-3-per-course,13,FG2A-P1,"University of Surrey",120.00,146.03,26.03,3904.85,1301.62,2603.23
+figure-3-per-course,13,SYN2,"University of Manchester",108.00,201.16,93.16,13973.62,4657.87,9315.75
+figure-3-per-course,13,SYN3,"University of Wolverhampton",101.00,128.60,27.60,4140.49,1380.16,2760.32
+figure-3-per-course,13,SYN4,"University of Reading",85.00,119.64,34.64,5196.75,1732.25,3464.50
+figure-3-per-course,13,SYN5,"University of Liverpool",57.00,80.00,23.00,3450.23,1150.08,2300.15
+figure-3-per-course,13,SYN6,"University of Northumbria",55.00,66.35,11.35,1702.07,567.36,1134.71
+figure-3-per-course,13,FG2B-P2,"University of Glasgow",15.00,18.75,3.75,562.59,187.53,375.06
+figure-3-per-course,13,FG2A-P3,"University of East Anglia",3.00,5.17,2.17,325.85,108.62,217.23
+figure-3-per-course,13,FG2A-P2,"Royal Veterinary College",3.00,3.32,0.32,47.83,15.94,31.89
+figure-3-per-course,13,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,14,FG2B-P1,"Newcastle University",482.00,611.93,129.93,19489.19,6496.40,12992.80
+figure-3-per-course,14,FG1-P1,"King's College London",262.00,388.65,126.65,18997.07,6332.36,12664.71
+figure-3-per-course,14,FG3-C,"University of Bristol",249.00,339.34,90.34,13551.50,4517.17,9034.34
+figure-3-per-course,14,SYN1,"Cardiff University",247.00,348.15,101.15,15172.86,5057.62,10115.24
+figure-3-per-course,14,FG3-B,"University of Sheffield",222.00,300.55,78.55,11783.20,3927.73,7855.47
+figure-3-per-course,14,FG1-P2,"Oxford Brookes University",206.00,281.86,75.86,11378.86,3792.95,7585.91
+figure-3-per-course,14,FG2A-P1,"University of Surrey",120.00,145.51,25.51,3825.94,1275.31,2550.63
+figure-3-per-course,14,SYN2,"University of Manchester",108.00,200.82,92.82,13923.50,4641.17,9282.33
+figure-3-per-course,14,SYN3,"University of Wolverhampton",101.00,128.10,27.10,4064.96,1354.99,2709.97
+figure-3-per-course,14,SYN4,"University of Reading",85.00,119.49,34.49,5172.98,1724.33,3448.66
+figure-3-per-course,14,SYN5,"University of Liverpool",57.00,80.10,23.10,3464.77,1154.92,2309.84
+figure-3-per-course,14,SYN6,"University of Northumbria",55.00,66.12,11.12,1668.35,556.12,1112.23
+figure-3-per-course,14,FG2B-P2,"University of Glasgow",15.00,18.86,3.86,579.55,193.18,386.37
+figure-3-per-course,14,FG2A-P3,"University of East Anglia",3.00,5.11,2.11,317.19,105.73,211.46
+figure-3-per-course,14,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,51.78,17.26,34.52
+figure-3-per-course,14,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,15,FG2B-P1,"Newcastle University",482.00,611.47,129.47,19420.54,6473.51,12947.03
+figure-3-per-course,15,FG1-P1,"King's College London",262.00,387.30,125.30,18795.47,6265.16,12530.31
+figure-3-per-course,15,FG3-C,"University of Bristol",249.00,339.41,90.41,13560.86,4520.29,9040.58
+figure-3-per-course,15,SYN1,"Cardiff University",247.00,347.55,100.55,15082.80,5027.60,10055.20
+figure-3-per-course,15,FG3-B,"University of Sheffield",222.00,299.80,77.80,11670.33,3890.11,7780.22
+figure-3-per-course,15,FG1-P2,"Oxford Brookes University",206.00,281.78,75.78,11367.68,3789.23,7578.45
+figure-3-per-course,15,FG2A-P1,"University of Surrey",120.00,145.23,25.23,3784.84,1261.61,2523.22
+figure-3-per-course,15,SYN2,"University of Manchester",108.00,200.14,92.14,13821.22,4607.07,9214.14
+figure-3-per-course,15,SYN3,"University of Wolverhampton",101.00,128.30,27.30,4095.42,1365.14,2730.28
+figure-3-per-course,15,SYN4,"University of Reading",85.00,119.50,34.50,5174.72,1724.91,3449.81
+figure-3-per-course,15,SYN5,"University of Liverpool",57.00,80.05,23.05,3457.35,1152.45,2304.90
+figure-3-per-course,15,SYN6,"University of Northumbria",55.00,66.29,11.29,1692.79,564.26,1128.53
+figure-3-per-course,15,FG2B-P2,"University of Glasgow",15.00,18.88,3.88,581.27,193.76,387.52
+figure-3-per-course,15,FG2A-P3,"University of East Anglia",3.00,5.06,2.06,309.36,103.12,206.24
+figure-3-per-course,15,FG2A-P2,"Royal Veterinary College",3.00,3.37,0.37,55.10,18.37,36.74
+figure-3-per-course,15,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,16,FG2B-P1,"Newcastle University",482.00,610.90,128.90,19334.28,6444.76,12889.52
+figure-3-per-course,16,FG1-P1,"King's College London",262.00,386.76,124.76,18713.30,6237.77,12475.53
+figure-3-per-course,16,FG3-C,"University of Bristol",249.00,340.58,91.58,13736.36,4578.79,9157.57
+figure-3-per-course,16,SYN1,"Cardiff University",247.00,347.55,100.55,15081.85,5027.28,10054.57
+figure-3-per-course,16,FG3-B,"University of Sheffield",222.00,299.71,77.71,11656.03,3885.34,7770.69
+figure-3-per-course,16,FG1-P2,"Oxford Brookes University",206.00,281.72,75.72,11358.46,3786.15,7572.31
+figure-3-per-course,16,FG2A-P1,"University of Surrey",120.00,145.27,25.27,3790.14,1263.38,2526.76
+figure-3-per-course,16,SYN2,"University of Manchester",108.00,200.52,92.52,13878.04,4626.01,9252.02
+figure-3-per-course,16,SYN3,"University of Wolverhampton",101.00,128.68,27.68,4151.75,1383.92,2767.83
+figure-3-per-course,16,SYN4,"University of Reading",85.00,118.96,33.96,5094.51,1698.17,3396.34
+figure-3-per-course,16,SYN5,"University of Liverpool",57.00,79.92,22.92,3438.35,1146.12,2292.24
+figure-3-per-course,16,SYN6,"University of Northumbria",55.00,66.80,11.80,1770.12,590.04,1180.08
+figure-3-per-course,16,FG2B-P2,"University of Glasgow",15.00,18.92,3.92,588.15,196.05,392.10
+figure-3-per-course,16,FG2A-P3,"University of East Anglia",3.00,5.09,2.09,313.32,104.44,208.88
+figure-3-per-course,16,FG2A-P2,"Royal Veterinary College",3.00,3.37,0.37,55.89,18.63,37.26
+figure-3-per-course,16,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,17,FG2B-P1,"Newcastle University",482.00,611.35,129.35,19402.49,6467.50,12934.99
+figure-3-per-course,17,FG1-P1,"King's College London",262.00,390.20,128.20,19230.61,6410.20,12820.40
+figure-3-per-course,17,FG3-C,"University of Bristol",249.00,341.45,92.45,13867.00,4622.33,9244.66
+figure-3-per-course,17,SYN1,"Cardiff University",247.00,346.69,99.69,14953.35,4984.45,9968.90
+figure-3-per-course,17,FG3-B,"University of Sheffield",222.00,300.23,78.23,11733.81,3911.27,7822.54
+figure-3-per-course,17,FG1-P2,"Oxford Brookes University",206.00,282.57,76.57,11484.87,3828.29,7656.58
+figure-3-per-course,17,FG2A-P1,"University of Surrey",120.00,146.36,26.36,3953.98,1317.99,2635.99
+figure-3-per-course,17,SYN2,"University of Manchester",108.00,201.25,93.25,13987.51,4662.50,9325.01
+figure-3-per-course,17,SYN3,"University of Wolverhampton",101.00,128.43,27.43,4113.94,1371.31,2742.63
+figure-3-per-course,17,SYN4,"University of Reading",85.00,118.66,33.66,5049.65,1683.22,3366.44
+figure-3-per-course,17,SYN5,"University of Liverpool",57.00,80.36,23.36,3503.37,1167.79,2335.58
+figure-3-per-course,17,SYN6,"University of Northumbria",55.00,66.75,11.75,1763.16,587.72,1175.44
+figure-3-per-course,17,FG2B-P2,"University of Glasgow",15.00,18.86,3.86,579.64,193.21,386.43
+figure-3-per-course,17,FG2A-P3,"University of East Anglia",3.00,5.12,2.12,317.74,105.91,211.83
+figure-3-per-course,17,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,53.08,17.69,35.38
+figure-3-per-course,17,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,18,FG2B-P1,"Newcastle University",482.00,611.34,129.34,19401.46,6467.15,12934.30
+figure-3-per-course,18,FG1-P1,"King's College London",262.00,391.57,129.57,19435.45,6478.48,12956.97
+figure-3-per-course,18,FG3-C,"University of Bristol",249.00,341.90,92.90,13935.64,4645.21,9290.42
+figure-3-per-course,18,SYN1,"Cardiff University",247.00,346.42,99.42,14913.66,4971.22,9942.44
+figure-3-per-course,18,FG3-B,"University of Sheffield",222.00,299.51,77.51,11626.18,3875.39,7750.78
+figure-3-per-course,18,FG1-P2,"Oxford Brookes University",206.00,282.45,76.45,11468.05,3822.68,7645.37
+figure-3-per-course,18,FG2A-P1,"University of Surrey",120.00,146.73,26.73,4009.50,1336.50,2673.00
+figure-3-per-course,18,SYN2,"University of Manchester",108.00,200.97,92.97,13946.02,4648.67,9297.34
+figure-3-per-course,18,SYN3,"University of Wolverhampton",101.00,128.62,27.62,4142.30,1380.77,2761.53
+figure-3-per-course,18,SYN4,"University of Reading",85.00,118.88,33.88,5081.43,1693.81,3387.62
+figure-3-per-course,18,SYN5,"University of Liverpool",57.00,80.62,23.62,3543.14,1181.05,2362.09
+figure-3-per-course,18,SYN6,"University of Northumbria",55.00,66.73,11.73,1758.99,586.33,1172.66
+figure-3-per-course,18,FG2B-P2,"University of Glasgow",15.00,18.85,3.85,577.97,192.66,385.32
+figure-3-per-course,18,FG2A-P3,"University of East Anglia",3.00,5.12,2.12,318.67,106.22,212.45
+figure-3-per-course,18,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,52.50,17.50,35.00
+figure-3-per-course,18,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,19,FG2B-P1,"Newcastle University",482.00,609.40,127.40,19109.82,6369.94,12739.88
+figure-3-per-course,19,FG1-P1,"King's College London",262.00,391.89,129.89,19484.02,6494.67,12989.35
+figure-3-per-course,19,FG3-C,"University of Bristol",249.00,342.25,93.25,13987.92,4662.64,9325.28
+figure-3-per-course,19,SYN1,"Cardiff University",247.00,348.18,101.18,15177.45,5059.15,10118.30
+figure-3-per-course,19,FG3-B,"University of Sheffield",222.00,300.40,78.40,11759.77,3919.92,7839.85
+figure-3-per-course,19,FG1-P2,"Oxford Brookes University",206.00,281.26,75.26,11289.15,3763.05,7526.10
+figure-3-per-course,19,FG2A-P1,"University of Surrey",120.00,147.25,27.25,4088.08,1362.69,2725.39
+figure-3-per-course,19,SYN2,"University of Manchester",108.00,200.47,92.47,13870.62,4623.54,9247.08
+figure-3-per-course,19,SYN3,"University of Wolverhampton",101.00,128.40,27.40,4110.31,1370.10,2740.20
+figure-3-per-course,19,SYN4,"University of Reading",85.00,119.15,34.15,5121.92,1707.31,3414.62
+figure-3-per-course,19,SYN5,"University of Liverpool",57.00,80.58,23.58,3536.52,1178.84,2357.68
+figure-3-per-course,19,SYN6,"University of Northumbria",55.00,66.67,11.67,1751.12,583.71,1167.41
+figure-3-per-course,19,FG2B-P2,"University of Glasgow",15.00,18.88,3.88,582.61,194.20,388.41
+figure-3-per-course,19,FG2A-P3,"University of East Anglia",3.00,5.07,2.07,310.30,103.43,206.87
+figure-3-per-course,19,FG2A-P2,"Royal Veterinary College",3.00,3.33,0.33,49.93,16.64,33.29
+figure-3-per-course,19,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,20,FG2B-P1,"Newcastle University",482.00,610.54,128.54,19281.11,6427.04,12854.07
+figure-3-per-course,20,FG1-P1,"King's College London",262.00,391.40,129.40,19410.14,6470.05,12940.10
+figure-3-per-course,20,FG3-C,"University of Bristol",249.00,342.30,93.30,13995.58,4665.19,9330.39
+figure-3-per-course,20,SYN1,"Cardiff University",247.00,347.74,100.74,15110.73,5036.91,10073.82
+figure-3-per-course,20,FG3-B,"University of Sheffield",222.00,300.54,78.54,11781.68,3927.23,7854.46
+figure-3-per-course,20,FG1-P2,"Oxford Brookes University",206.00,280.52,74.52,11177.83,3725.94,7451.89
+figure-3-per-course,20,FG2A-P1,"University of Surrey",120.00,147.12,27.12,4067.53,1355.84,2711.68
+figure-3-per-course,20,SYN2,"University of Manchester",108.00,200.00,92.00,13800.29,4600.10,9200.19
+figure-3-per-course,20,SYN3,"University of Wolverhampton",101.00,128.20,27.20,4079.73,1359.91,2719.82
+figure-3-per-course,20,SYN4,"University of Reading",85.00,119.50,34.50,5174.73,1724.91,3449.82
+figure-3-per-course,20,SYN5,"University of Liverpool",57.00,80.33,23.33,3499.41,1166.47,2332.94
+figure-3-per-course,20,SYN6,"University of Northumbria",55.00,66.31,11.31,1695.98,565.33,1130.65
+figure-3-per-course,20,FG2B-P2,"University of Glasgow",15.00,18.82,3.82,572.84,190.95,381.89
+figure-3-per-course,20,FG2A-P3,"University of East Anglia",3.00,5.16,2.16,323.47,107.82,215.64
+figure-3-per-course,20,FG2A-P2,"Royal Veterinary College",3.00,3.34,0.34,50.32,16.77,33.55
+figure-3-per-course,20,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,21,FG2B-P1,"Newcastle University",482.00,610.56,128.56,19284.14,6428.05,12856.09
+figure-3-per-course,21,FG1-P1,"King's College London",262.00,391.36,129.36,19403.87,6467.96,12935.92
+figure-3-per-course,21,FG3-C,"University of Bristol",249.00,342.90,93.90,14084.75,4694.92,9389.83
+figure-3-per-course,21,SYN1,"Cardiff University",247.00,348.00,101.00,15150.45,5050.15,10100.30
+figure-3-per-course,21,FG3-B,"University of Sheffield",222.00,300.83,78.83,11824.31,3941.44,7882.87
+figure-3-per-course,21,FG1-P2,"Oxford Brookes University",206.00,280.04,74.04,11106.03,3702.01,7404.02
+figure-3-per-course,21,FG2A-P1,"University of Surrey",120.00,147.46,27.46,4118.99,1373.00,2745.99
+figure-3-per-course,21,SYN2,"University of Manchester",108.00,201.32,93.32,13998.45,4666.15,9332.30
+figure-3-per-course,21,SYN3,"University of Wolverhampton",101.00,127.83,26.83,4024.72,1341.57,2683.14
+figure-3-per-course,21,SYN4,"University of Reading",85.00,119.37,34.37,5155.16,1718.39,3436.77
+figure-3-per-course,21,SYN5,"University of Liverpool",57.00,80.22,23.22,3483.60,1161.20,2322.40
+figure-3-per-course,21,SYN6,"University of Northumbria",55.00,66.46,11.46,1719.01,573.00,1146.01
+figure-3-per-course,21,FG2B-P2,"University of Glasgow",15.00,18.93,3.93,589.96,196.65,393.31
+figure-3-per-course,21,FG2A-P3,"University of East Anglia",3.00,5.18,2.18,326.95,108.98,217.96
+figure-3-per-course,21,FG2A-P2,"Royal Veterinary College",3.00,3.34,0.34,51.30,17.10,34.20
+figure-3-per-course,21,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,22,FG2B-P1,"Newcastle University",482.00,610.39,128.39,19258.27,6419.42,12838.85
+figure-3-per-course,22,FG1-P1,"King's College London",262.00,390.32,128.32,19247.88,6415.96,12831.92
+figure-3-per-course,22,FG3-C,"University of Bristol",249.00,342.76,93.76,14063.88,4687.96,9375.92
+figure-3-per-course,22,SYN1,"Cardiff University",247.00,347.76,100.76,15113.58,5037.86,10075.72
+figure-3-per-course,22,FG3-B,"University of Sheffield",222.00,301.98,79.98,11996.69,3998.90,7997.79
+figure-3-per-course,22,FG1-P2,"Oxford Brookes University",206.00,278.97,72.97,10945.10,3648.37,7296.74
+figure-3-per-course,22,FG2A-P1,"University of Surrey",120.00,146.83,26.83,4024.87,1341.62,2683.25
+figure-3-per-course,22,SYN2,"University of Manchester",108.00,201.58,93.58,14037.30,4679.10,9358.20
+figure-3-per-course,22,SYN3,"University of Wolverhampton",101.00,127.98,26.98,4047.55,1349.18,2698.37
+figure-3-per-course,22,SYN4,"University of Reading",85.00,119.49,34.49,5174.20,1724.73,3449.47
+figure-3-per-course,22,SYN5,"University of Liverpool",57.00,79.97,22.97,3444.93,1148.31,2296.62
+figure-3-per-course,22,SYN6,"University of Northumbria",55.00,66.56,11.56,1733.48,577.83,1155.65
+figure-3-per-course,22,FG2B-P2,"University of Glasgow",15.00,18.89,3.89,582.85,194.28,388.56
+figure-3-per-course,22,FG2A-P3,"University of East Anglia",3.00,5.17,2.17,326.01,108.67,217.34
+figure-3-per-course,22,FG2A-P2,"Royal Veterinary College",3.00,3.34,0.34,50.60,16.87,33.74
+figure-3-per-course,22,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,23,FG2B-P1,"Newcastle University",482.00,610.31,128.31,19246.26,6415.42,12830.84
+figure-3-per-course,23,FG1-P1,"King's College London",262.00,390.78,128.78,19317.15,6439.05,12878.10
+figure-3-per-course,23,FG3-C,"University of Bristol",249.00,342.84,93.84,14076.37,4692.12,9384.25
+figure-3-per-course,23,SYN1,"Cardiff University",247.00,348.61,101.61,15241.56,5080.52,10161.04
+figure-3-per-course,23,FG3-B,"University of Sheffield",222.00,302.75,80.75,12112.90,4037.63,8075.27
+figure-3-per-course,23,FG1-P2,"Oxford Brookes University",206.00,279.09,73.09,10963.07,3654.36,7308.71
+figure-3-per-course,23,FG2A-P1,"University of Surrey",120.00,147.06,27.06,4059.16,1353.05,2706.11
+figure-3-per-course,23,SYN2,"University of Manchester",108.00,202.25,94.25,14137.06,4712.35,9424.71
+figure-3-per-course,23,SYN3,"University of Wolverhampton",101.00,127.80,26.80,4020.67,1340.22,2680.44
+figure-3-per-course,23,SYN4,"University of Reading",85.00,119.76,34.76,5213.29,1737.76,3475.53
+figure-3-per-course,23,SYN5,"University of Liverpool",57.00,80.28,23.28,3492.54,1164.18,2328.36
+figure-3-per-course,23,SYN6,"University of Northumbria",55.00,66.65,11.65,1746.79,582.26,1164.53
+figure-3-per-course,23,FG2B-P2,"University of Glasgow",15.00,18.91,3.91,585.99,195.33,390.66
+figure-3-per-course,23,FG2A-P3,"University of East Anglia",3.00,5.22,2.22,333.25,111.08,222.17
+figure-3-per-course,23,FG2A-P2,"Royal Veterinary College",3.00,3.34,0.34,50.80,16.93,33.87
+figure-3-per-course,23,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,24,FG2B-P1,"Newcastle University",482.00,612.42,130.42,19563.32,6521.11,13042.21
+figure-3-per-course,24,FG1-P1,"King's College London",262.00,391.92,129.92,19487.48,6495.83,12991.65
+figure-3-per-course,24,FG3-C,"University of Bristol",249.00,341.87,92.87,13929.81,4643.27,9286.54
+figure-3-per-course,24,SYN1,"Cardiff University",247.00,349.55,102.55,15382.13,5127.38,10254.75
+figure-3-per-course,24,FG3-B,"University of Sheffield",222.00,302.74,80.74,12110.80,4036.93,8073.86
+figure-3-per-course,24,FG1-P2,"Oxford Brookes University",206.00,278.91,72.91,10936.43,3645.48,7290.95
+figure-3-per-course,24,FG2A-P1,"University of Surrey",120.00,146.88,26.88,4032.23,1344.08,2688.15
+figure-3-per-course,24,SYN2,"University of Manchester",108.00,201.98,93.98,14096.97,4698.99,9397.98
+figure-3-per-course,24,SYN3,"University of Wolverhampton",101.00,128.03,27.03,4054.05,1351.35,2702.70
+figure-3-per-course,24,SYN4,"University of Reading",85.00,120.15,35.15,5272.08,1757.36,3514.72
+figure-3-per-course,24,SYN5,"University of Liverpool",57.00,80.58,23.58,3537.11,1179.04,2358.07
+figure-3-per-course,24,SYN6,"University of Northumbria",55.00,66.60,11.60,1740.58,580.19,1160.39
+figure-3-per-course,24,FG2B-P2,"University of Glasgow",15.00,18.96,3.96,593.60,197.87,395.73
+figure-3-per-course,24,FG2A-P3,"University of East Anglia",3.00,5.28,2.28,342.19,114.06,228.13
+figure-3-per-course,24,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,53.01,17.67,35.34
+figure-3-per-course,24,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,25,FG2B-P1,"Newcastle University",482.00,612.80,130.80,19619.48,6539.83,13079.65
+figure-3-per-course,25,FG1-P1,"King's College London",262.00,393.90,131.90,19784.78,6594.93,13189.85
+figure-3-per-course,25,FG3-C,"University of Bristol",249.00,340.60,91.60,13740.62,4580.21,9160.41
+figure-3-per-course,25,SYN1,"Cardiff University",247.00,349.19,102.19,15328.63,5109.54,10219.08
+figure-3-per-course,25,FG3-B,"University of Sheffield",222.00,300.93,78.93,11838.96,3946.32,7892.64
+figure-3-per-course,25,FG1-P2,"Oxford Brookes University",206.00,279.20,73.20,10979.48,3659.83,7319.66
+figure-3-per-course,25,FG2A-P1,"University of Surrey",120.00,146.94,26.94,4041.56,1347.19,2694.37
+figure-3-per-course,25,SYN2,"University of Manchester",108.00,203.13,95.13,14270.10,4756.70,9513.40
+figure-3-per-course,25,SYN3,"University of Wolverhampton",101.00,128.27,27.27,4089.89,1363.30,2726.60
+figure-3-per-course,25,SYN4,"University of Reading",85.00,119.88,34.88,5232.75,1744.25,3488.50
+figure-3-per-course,25,SYN5,"University of Liverpool",57.00,80.59,23.59,3538.61,1179.54,2359.07
+figure-3-per-course,25,SYN6,"University of Northumbria",55.00,66.48,11.48,1722.74,574.25,1148.50
+figure-3-per-course,25,FG2B-P2,"University of Glasgow",15.00,19.05,4.05,608.15,202.72,405.43
+figure-3-per-course,25,FG2A-P3,"University of East Anglia",3.00,5.24,2.24,335.50,111.83,223.67
+figure-3-per-course,25,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,52.14,17.38,34.76
+figure-3-per-course,25,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,26,FG2B-P1,"Newcastle University",482.00,614.41,132.41,19861.30,6620.43,13240.87
+figure-3-per-course,26,FG1-P1,"King's College London",262.00,395.28,133.28,19991.64,6663.88,13327.76
+figure-3-per-course,26,FG3-C,"University of Bristol",249.00,340.82,91.82,13772.45,4590.82,9181.63
+figure-3-per-course,26,SYN1,"Cardiff University",247.00,349.31,102.31,15347.10,5115.70,10231.40
+figure-3-per-course,26,FG3-B,"University of Sheffield",222.00,300.43,78.43,11765.22,3921.74,7843.48
+figure-3-per-course,26,FG1-P2,"Oxford Brookes University",206.00,279.08,73.08,10961.25,3653.75,7307.50
+figure-3-per-course,26,FG2A-P1,"University of Surrey",120.00,146.60,26.60,3990.46,1330.15,2660.31
+figure-3-per-course,26,SYN2,"University of Manchester",108.00,203.58,95.58,14337.36,4779.12,9558.24
+figure-3-per-course,26,SYN3,"University of Wolverhampton",101.00,128.67,27.67,4151.01,1383.67,2767.34
+figure-3-per-course,26,SYN4,"University of Reading",85.00,120.12,35.12,5267.30,1755.77,3511.53
+figure-3-per-course,26,SYN5,"University of Liverpool",57.00,80.52,23.52,3528.18,1176.06,2352.12
+figure-3-per-course,26,SYN6,"University of Northumbria",55.00,66.48,11.48,1722.23,574.08,1148.16
+figure-3-per-course,26,FG2B-P2,"University of Glasgow",15.00,19.01,4.01,601.20,200.40,400.80
+figure-3-per-course,26,FG2A-P3,"University of East Anglia",3.00,5.25,2.25,337.10,112.37,224.74
+figure-3-per-course,26,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,52.57,17.52,35.05
+figure-3-per-course,26,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,27,FG2B-P1,"Newcastle University",482.00,613.60,131.60,19739.62,6579.87,13159.74
+figure-3-per-course,27,FG1-P1,"King's College London",262.00,394.98,132.98,19947.59,6649.20,13298.40
+figure-3-per-course,27,FG3-C,"University of Bristol",249.00,340.29,91.29,13693.19,4564.40,9128.80
+figure-3-per-course,27,SYN1,"Cardiff University",247.00,350.55,103.55,15532.72,5177.57,10355.14
+figure-3-per-course,27,FG3-B,"University of Sheffield",222.00,299.87,77.87,11680.47,3893.49,7786.98
+figure-3-per-course,27,FG1-P2,"Oxford Brookes University",206.00,278.63,72.63,10895.07,3631.69,7263.38
+figure-3-per-course,27,FG2A-P1,"University of Surrey",120.00,146.80,26.80,4019.68,1339.89,2679.79
+figure-3-per-course,27,SYN2,"University of Manchester",108.00,202.47,94.47,14169.98,4723.33,9446.65
+figure-3-per-course,27,SYN3,"University of Wolverhampton",101.00,128.83,27.83,4174.26,1391.42,2782.84
+figure-3-per-course,27,SYN4,"University of Reading",85.00,119.82,34.82,5223.69,1741.23,3482.46
+figure-3-per-course,27,SYN5,"University of Liverpool",57.00,80.28,23.28,3492.62,1164.21,2328.41
+figure-3-per-course,27,SYN6,"University of Northumbria",55.00,66.60,11.60,1740.71,580.24,1160.48
+figure-3-per-course,27,FG2B-P2,"University of Glasgow",15.00,19.03,4.03,603.95,201.32,402.63
+figure-3-per-course,27,FG2A-P3,"University of East Anglia",3.00,5.24,2.24,336.42,112.14,224.28
+figure-3-per-course,27,FG2A-P2,"Royal Veterinary College",3.00,3.36,0.36,54.22,18.07,36.15
+figure-3-per-course,27,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,28,FG2B-P1,"Newcastle University",482.00,613.97,131.97,19794.96,6598.32,13196.64
+figure-3-per-course,28,FG1-P1,"King's College London",262.00,395.86,133.86,20078.61,6692.87,13385.74
+figure-3-per-course,28,FG3-C,"University of Bristol",249.00,338.55,89.55,13432.86,4477.62,8955.24
+figure-3-per-course,28,SYN1,"Cardiff University",247.00,350.46,103.46,15518.69,5172.90,10345.79
+figure-3-per-course,28,FG3-B,"University of Sheffield",222.00,298.93,76.93,11539.03,3846.34,7692.69
+figure-3-per-course,28,FG1-P2,"Oxford Brookes University",206.00,278.88,72.88,10931.72,3643.91,7287.81
+figure-3-per-course,28,FG2A-P1,"University of Surrey",120.00,146.81,26.81,4021.60,1340.53,2681.07
+figure-3-per-course,28,SYN2,"University of Manchester",108.00,202.38,94.38,14156.45,4718.82,9437.63
+figure-3-per-course,28,SYN3,"University of Wolverhampton",101.00,128.95,27.95,4192.11,1397.37,2794.74
+figure-3-per-course,28,SYN4,"University of Reading",85.00,119.37,34.37,5155.95,1718.65,3437.30
+figure-3-per-course,28,SYN5,"University of Liverpool",57.00,80.30,23.30,3495.68,1165.23,2330.45
+figure-3-per-course,28,SYN6,"University of Northumbria",55.00,66.63,11.63,1744.22,581.41,1162.81
+figure-3-per-course,28,FG2B-P2,"University of Glasgow",15.00,18.97,3.97,595.97,198.66,397.31
+figure-3-per-course,28,FG2A-P3,"University of East Anglia",3.00,5.21,2.21,330.91,110.30,220.61
+figure-3-per-course,28,FG2A-P2,"Royal Veterinary College",3.00,3.34,0.34,50.40,16.80,33.60
+figure-3-per-course,28,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,29,FG2B-P1,"Newcastle University",482.00,614.31,132.31,19845.87,6615.29,13230.58
+figure-3-per-course,29,FG1-P1,"King's College London",262.00,396.30,134.30,20144.48,6714.83,13429.66
+figure-3-per-course,29,FG3-C,"University of Bristol",249.00,337.38,88.38,13256.89,4418.96,8837.93
+figure-3-per-course,29,SYN1,"Cardiff University",247.00,351.08,104.08,15611.75,5203.92,10407.83
+figure-3-per-course,29,FG3-B,"University of Sheffield",222.00,299.86,77.86,11678.76,3892.92,7785.84
+figure-3-per-course,29,FG1-P2,"Oxford Brookes University",206.00,279.46,73.46,11018.83,3672.94,7345.88
+figure-3-per-course,29,FG2A-P1,"University of Surrey",120.00,147.25,27.25,4087.52,1362.51,2725.01
+figure-3-per-course,29,SYN2,"University of Manchester",108.00,202.47,94.47,14170.96,4723.65,9447.31
+figure-3-per-course,29,SYN3,"University of Wolverhampton",101.00,128.51,27.51,4126.57,1375.52,2751.05
+figure-3-per-course,29,SYN4,"University of Reading",85.00,119.15,34.15,5121.90,1707.30,3414.60
+figure-3-per-course,29,SYN5,"University of Liverpool",57.00,80.31,23.31,3496.02,1165.34,2330.68
+figure-3-per-course,29,SYN6,"University of Northumbria",55.00,66.79,11.79,1769.02,589.67,1179.34
+figure-3-per-course,29,FG2B-P2,"University of Glasgow",15.00,18.95,3.95,592.16,197.39,394.78
+figure-3-per-course,29,FG2A-P3,"University of East Anglia",3.00,5.21,2.21,331.44,110.48,220.96
+figure-3-per-course,29,FG2A-P2,"Royal Veterinary College",3.00,3.33,0.33,49.30,16.43,32.87
+figure-3-per-course,29,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,30,FG2B-P1,"Newcastle University",482.00,614.71,132.71,19906.67,6635.56,13271.11
+figure-3-per-course,30,FG1-P1,"King's College London",262.00,395.81,133.81,20072.09,6690.70,13381.39
+figure-3-per-course,30,FG3-C,"University of Bristol",249.00,337.79,88.79,13318.78,4439.59,8879.18
+figure-3-per-course,30,SYN1,"Cardiff University",247.00,351.16,104.16,15624.46,5208.15,10416.31
+figure-3-per-course,30,FG3-B,"University of Sheffield",222.00,300.26,78.26,11739.74,3913.25,7826.49
+figure-3-per-course,30,FG1-P2,"Oxford Brookes University",206.00,279.76,73.76,11064.16,3688.05,7376.11
+figure-3-per-course,30,FG2A-P1,"University of Surrey",120.00,147.36,27.36,4104.23,1368.08,2736.15
+figure-3-per-course,30,SYN2,"University of Manchester",108.00,203.09,95.09,14263.89,4754.63,9509.26
+figure-3-per-course,30,SYN3,"University of Wolverhampton",101.00,128.39,27.39,4109.22,1369.74,2739.48
+figure-3-per-course,30,SYN4,"University of Reading",85.00,118.96,33.96,5093.68,1697.89,3395.79
+figure-3-per-course,30,SYN5,"University of Liverpool",57.00,80.41,23.41,3512.08,1170.69,2341.39
+figure-3-per-course,30,SYN6,"University of Northumbria",55.00,66.67,11.67,1751.15,583.72,1167.44
+figure-3-per-course,30,FG2B-P2,"University of Glasgow",15.00,19.05,4.05,606.93,202.31,404.62
+figure-3-per-course,30,FG2A-P3,"University of East Anglia",3.00,5.26,2.26,339.43,113.14,226.29
+figure-3-per-course,30,FG2A-P2,"Royal Veterinary College",3.00,3.34,0.34,50.99,17.00,34.00
+figure-3-per-course,30,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,31,FG2B-P1,"Newcastle University",482.00,614.85,132.85,19927.58,6642.53,13285.05
+figure-3-per-course,31,FG1-P1,"King's College London",262.00,395.82,133.82,20072.64,6690.88,13381.76
+figure-3-per-course,31,FG3-C,"University of Bristol",249.00,338.93,89.93,13489.96,4496.65,8993.30
+figure-3-per-course,31,SYN1,"Cardiff University",247.00,351.92,104.92,15738.56,5246.19,10492.37
+figure-3-per-course,31,FG3-B,"University of Sheffield",222.00,300.54,78.54,11781.57,3927.19,7854.38
+figure-3-per-course,31,FG1-P2,"Oxford Brookes University",206.00,278.72,72.72,10907.52,3635.84,7271.68
+figure-3-per-course,31,FG2A-P1,"University of Surrey",120.00,147.14,27.14,4071.66,1357.22,2714.44
+figure-3-per-course,31,SYN2,"University of Manchester",108.00,202.91,94.91,14236.72,4745.57,9491.15
+figure-3-per-course,31,SYN3,"University of Wolverhampton",101.00,128.27,27.27,4090.21,1363.40,2726.81
+figure-3-per-course,31,SYN4,"University of Reading",85.00,118.79,33.79,5068.80,1689.60,3379.20
+figure-3-per-course,31,SYN5,"University of Liverpool",57.00,79.95,22.95,3441.77,1147.26,2294.51
+figure-3-per-course,31,SYN6,"University of Northumbria",55.00,66.51,11.51,1726.18,575.39,1150.79
+figure-3-per-course,31,FG2B-P2,"University of Glasgow",15.00,19.02,4.02,603.72,201.24,402.48
+figure-3-per-course,31,FG2A-P3,"University of East Anglia",3.00,5.28,2.28,342.66,114.22,228.44
+figure-3-per-course,31,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,52.29,17.43,34.86
+figure-3-per-course,31,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,32,FG2B-P1,"Newcastle University",482.00,614.83,132.83,19923.81,6641.27,13282.54
+figure-3-per-course,32,FG1-P1,"King's College London",262.00,397.15,135.15,20272.64,6757.55,13515.09
+figure-3-per-course,32,FG3-C,"University of Bristol",249.00,337.42,88.42,13262.54,4420.85,8841.69
+figure-3-per-course,32,SYN1,"Cardiff University",247.00,352.25,105.25,15786.96,5262.32,10524.64
+figure-3-per-course,32,FG3-B,"University of Sheffield",222.00,299.79,77.79,11668.95,3889.65,7779.30
+figure-3-per-course,32,FG1-P2,"Oxford Brookes University",206.00,279.92,73.92,11087.85,3695.95,7391.90
+figure-3-per-course,32,FG2A-P1,"University of Surrey",120.00,147.07,27.07,4060.99,1353.66,2707.33
+figure-3-per-course,32,SYN2,"University of Manchester",108.00,203.16,95.16,14274.59,4758.20,9516.39
+figure-3-per-course,32,SYN3,"University of Wolverhampton",101.00,128.72,27.72,4157.35,1385.78,2771.57
+figure-3-per-course,32,SYN4,"University of Reading",85.00,119.00,34.00,5099.63,1699.88,3399.75
+figure-3-per-course,32,SYN5,"University of Liverpool",57.00,80.43,23.43,3515.14,1171.71,2343.43
+figure-3-per-course,32,SYN6,"University of Northumbria",55.00,66.55,11.55,1732.46,577.49,1154.97
+figure-3-per-course,32,FG2B-P2,"University of Glasgow",15.00,19.07,4.07,609.89,203.30,406.60
+figure-3-per-course,32,FG2A-P3,"University of East Anglia",3.00,5.28,2.28,342.02,114.01,228.01
+figure-3-per-course,32,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,52.74,17.58,35.16
+figure-3-per-course,32,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,33,FG2B-P1,"Newcastle University",482.00,615.23,133.23,19983.97,6661.32,13322.64
+figure-3-per-course,33,FG1-P1,"King's College London",262.00,396.57,134.57,20185.74,6728.58,13457.16
+figure-3-per-course,33,FG3-C,"University of Bristol",249.00,336.43,87.43,13113.83,4371.28,8742.55
+figure-3-per-course,33,SYN1,"Cardiff University",247.00,351.60,104.60,15690.46,5230.15,10460.30
+figure-3-per-course,33,FG3-B,"University of Sheffield",222.00,299.99,77.99,11699.19,3899.73,7799.46
+figure-3-per-course,33,FG1-P2,"Oxford Brookes University",206.00,280.63,74.63,11195.05,3731.68,7463.37
+figure-3-per-course,33,FG2A-P1,"University of Surrey",120.00,146.56,26.56,3983.80,1327.93,2655.86
+figure-3-per-course,33,SYN2,"University of Manchester",108.00,202.77,94.77,14215.92,4738.64,9477.28
+figure-3-per-course,33,SYN3,"University of Wolverhampton",101.00,128.77,27.77,4166.20,1388.73,2777.46
+figure-3-per-course,33,SYN4,"University of Reading",85.00,118.87,33.87,5080.27,1693.42,3386.85
+figure-3-per-course,33,SYN5,"University of Liverpool",57.00,80.25,23.25,3486.86,1162.29,2324.57
+figure-3-per-course,33,SYN6,"University of Northumbria",55.00,66.48,11.48,1722.27,574.09,1148.18
+figure-3-per-course,33,FG2B-P2,"University of Glasgow",15.00,19.21,4.21,631.96,210.65,421.31
+figure-3-per-course,33,FG2A-P3,"University of East Anglia",3.00,5.30,2.30,344.91,114.97,229.94
+figure-3-per-course,33,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,52.55,17.52,35.03
+figure-3-per-course,33,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,34,FG2B-P1,"Newcastle University",482.00,614.35,132.35,19851.96,6617.32,13234.64
+figure-3-per-course,34,FG1-P1,"King's College London",262.00,396.41,134.41,20161.09,6720.36,13440.72
+figure-3-per-course,34,FG3-C,"University of Bristol",249.00,335.74,86.74,13010.41,4336.80,8673.60
+figure-3-per-course,34,SYN1,"Cardiff University",247.00,350.96,103.96,15594.36,5198.12,10396.24
+figure-3-per-course,34,FG3-B,"University of Sheffield",222.00,299.59,77.59,11638.44,3879.48,7758.96
+figure-3-per-course,34,FG1-P2,"Oxford Brookes University",206.00,281.33,75.33,11299.51,3766.50,7533.01
+figure-3-per-course,34,FG2A-P1,"University of Surrey",120.00,146.55,26.55,3982.86,1327.62,2655.24
+figure-3-per-course,34,SYN2,"University of Manchester",108.00,203.44,95.44,14316.17,4772.06,9544.12
+figure-3-per-course,34,SYN3,"University of Wolverhampton",101.00,128.86,27.86,4179.45,1393.15,2786.30
+figure-3-per-course,34,SYN4,"University of Reading",85.00,118.75,33.75,5062.97,1687.66,3375.31
+figure-3-per-course,34,SYN5,"University of Liverpool",57.00,80.47,23.47,3521.05,1173.68,2347.37
+figure-3-per-course,34,SYN6,"University of Northumbria",55.00,66.24,11.24,1686.68,562.23,1124.45
+figure-3-per-course,34,FG2B-P2,"University of Glasgow",15.00,19.14,4.14,621.35,207.12,414.23
+figure-3-per-course,34,FG2A-P3,"University of East Anglia",3.00,5.23,2.23,334.08,111.36,222.72
+figure-3-per-course,34,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,53.17,17.72,35.45
+figure-3-per-course,34,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,35,FG2B-P1,"Newcastle University",482.00,615.74,133.74,20060.94,6686.98,13373.96
+figure-3-per-course,35,FG1-P1,"King's College London",262.00,396.37,134.37,20154.78,6718.26,13436.52
+figure-3-per-course,35,FG3-C,"University of Bristol",249.00,335.78,86.78,13017.14,4339.05,8678.09
+figure-3-per-course,35,SYN1,"Cardiff University",247.00,350.74,103.74,15561.59,5187.20,10374.40
+figure-3-per-course,35,FG3-B,"University of Sheffield",222.00,298.21,76.21,11431.56,3810.52,7621.04
+figure-3-per-course,35,FG1-P2,"Oxford Brookes University",206.00,282.13,76.13,11419.66,3806.55,7613.11
+figure-3-per-course,35,FG2A-P1,"University of Surrey",120.00,145.96,25.96,3894.73,1298.24,2596.49
+figure-3-per-course,35,SYN2,"University of Manchester",108.00,203.65,95.65,14346.93,4782.31,9564.62
+figure-3-per-course,35,SYN3,"University of Wolverhampton",101.00,128.86,27.86,4179.28,1393.09,2786.19
+figure-3-per-course,35,SYN4,"University of Reading",85.00,118.99,33.99,5097.92,1699.31,3398.61
+figure-3-per-course,35,SYN5,"University of Liverpool",57.00,80.45,23.45,3517.13,1172.38,2344.75
+figure-3-per-course,35,SYN6,"University of Northumbria",55.00,66.42,11.42,1712.77,570.92,1141.85
+figure-3-per-course,35,FG2B-P2,"University of Glasgow",15.00,19.06,4.06,608.86,202.95,405.90
+figure-3-per-course,35,FG2A-P3,"University of East Anglia",3.00,5.25,2.25,338.12,112.71,225.41
+figure-3-per-course,35,FG2A-P2,"Royal Veterinary College",3.00,3.38,0.38,57.38,19.13,38.25
+figure-3-per-course,35,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,36,FG2B-P1,"Newcastle University",482.00,615.07,133.07,19959.83,6653.28,13306.55
+figure-3-per-course,36,FG1-P1,"King's College London",262.00,395.36,133.36,20004.68,6668.23,13336.45
+figure-3-per-course,36,FG3-C,"University of Bristol",249.00,335.90,86.90,13034.60,4344.87,8689.73
+figure-3-per-course,36,SYN1,"Cardiff University",247.00,350.43,103.43,15514.01,5171.34,10342.67
+figure-3-per-course,36,FG3-B,"University of Sheffield",222.00,297.68,75.68,11352.75,3784.25,7568.50
+figure-3-per-course,36,FG1-P2,"Oxford Brookes University",206.00,282.37,76.37,11455.26,3818.42,7636.84
+figure-3-per-course,36,FG2A-P1,"University of Surrey",120.00,146.29,26.29,3942.86,1314.29,2628.57
+figure-3-per-course,36,SYN2,"University of Manchester",108.00,202.71,94.71,14207.08,4735.69,9471.39
+figure-3-per-course,36,SYN3,"University of Wolverhampton",101.00,128.99,27.99,4198.05,1399.35,2798.70
+figure-3-per-course,36,SYN4,"University of Reading",85.00,119.12,34.12,5117.90,1705.97,3411.93
+figure-3-per-course,36,SYN5,"University of Liverpool",57.00,80.50,23.50,3524.38,1174.79,2349.59
+figure-3-per-course,36,SYN6,"University of Northumbria",55.00,66.45,11.45,1718.20,572.73,1145.46
+figure-3-per-course,36,FG2B-P2,"University of Glasgow",15.00,19.05,4.05,606.88,202.29,404.59
+figure-3-per-course,36,FG2A-P3,"University of East Anglia",3.00,5.24,2.24,335.58,111.86,223.72
+figure-3-per-course,36,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,53.17,17.72,35.45
+figure-3-per-course,36,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,37,FG2B-P1,"Newcastle University",482.00,613.06,131.06,19659.38,6553.13,13106.25
+figure-3-per-course,37,FG1-P1,"King's College London",262.00,393.23,131.23,19685.23,6561.74,13123.49
+figure-3-per-course,37,FG3-C,"University of Bristol",249.00,336.55,87.55,13132.36,4377.45,8754.91
+figure-3-per-course,37,SYN1,"Cardiff University",247.00,349.67,102.67,15399.88,5133.29,10266.59
+figure-3-per-course,37,FG3-B,"University of Sheffield",222.00,297.06,75.06,11258.29,3752.76,7505.53
+figure-3-per-course,37,FG1-P2,"Oxford Brookes University",206.00,282.54,76.54,11481.36,3827.12,7654.24
+figure-3-per-course,37,FG2A-P1,"University of Surrey",120.00,146.78,26.78,4017.02,1339.01,2678.01
+figure-3-per-course,37,SYN2,"University of Manchester",108.00,201.84,93.84,14076.11,4692.04,9384.07
+figure-3-per-course,37,SYN3,"University of Wolverhampton",101.00,129.23,28.23,4234.79,1411.60,2823.20
+figure-3-per-course,37,SYN4,"University of Reading",85.00,119.14,34.14,5120.68,1706.89,3413.79
+figure-3-per-course,37,SYN5,"University of Liverpool",57.00,80.85,23.85,3578.08,1192.69,2385.38
+figure-3-per-course,37,SYN6,"University of Northumbria",55.00,66.51,11.51,1726.12,575.37,1150.75
+figure-3-per-course,37,FG2B-P2,"University of Glasgow",15.00,19.06,4.06,609.73,203.24,406.49
+figure-3-per-course,37,FG2A-P3,"University of East Anglia",3.00,5.24,2.24,335.48,111.83,223.65
+figure-3-per-course,37,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,53.17,17.72,35.45
+figure-3-per-course,37,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,38,FG2B-P1,"Newcastle University",482.00,614.90,132.90,19934.71,6644.90,13289.80
+figure-3-per-course,38,FG1-P1,"King's College London",262.00,392.39,130.39,19558.99,6519.66,13039.33
+figure-3-per-course,38,FG3-C,"University of Bristol",249.00,336.75,87.75,13162.91,4387.64,8775.27
+figure-3-per-course,38,SYN1,"Cardiff University",247.00,349.54,102.54,15381.38,5127.13,10254.25
+figure-3-per-course,38,FG3-B,"University of Sheffield",222.00,297.44,75.44,11315.73,3771.91,7543.82
+figure-3-per-course,38,FG1-P2,"Oxford Brookes University",206.00,281.63,75.63,11344.45,3781.48,7562.97
+figure-3-per-course,38,FG2A-P1,"University of Surrey",120.00,147.26,27.26,4088.38,1362.79,2725.59
+figure-3-per-course,38,SYN2,"University of Manchester",108.00,201.62,93.62,14042.46,4680.82,9361.64
+figure-3-per-course,38,SYN3,"University of Wolverhampton",101.00,129.24,28.24,4235.81,1411.94,2823.87
+figure-3-per-course,38,SYN4,"University of Reading",85.00,118.99,33.99,5098.13,1699.38,3398.75
+figure-3-per-course,38,SYN5,"University of Liverpool",57.00,80.92,23.92,3588.44,1196.15,2392.29
+figure-3-per-course,38,SYN6,"University of Northumbria",55.00,66.42,11.42,1713.35,571.12,1142.24
+figure-3-per-course,38,FG2B-P2,"University of Glasgow",15.00,19.05,4.05,607.63,202.54,405.09
+figure-3-per-course,38,FG2A-P3,"University of East Anglia",3.00,5.23,2.23,334.05,111.35,222.70
+figure-3-per-course,38,FG2A-P2,"Royal Veterinary College",3.00,3.36,0.36,54.64,18.21,36.43
+figure-3-per-course,38,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,39,FG2B-P1,"Newcastle University",482.00,614.39,132.39,19859.19,6619.73,13239.46
+figure-3-per-course,39,FG1-P1,"King's College London",262.00,393.26,131.26,19689.35,6563.12,13126.23
+figure-3-per-course,39,FG3-C,"University of Bristol",249.00,337.27,88.27,13240.53,4413.51,8827.02
+figure-3-per-course,39,SYN1,"Cardiff University",247.00,349.76,102.76,15413.41,5137.80,10275.61
+figure-3-per-course,39,FG3-B,"University of Sheffield",222.00,298.28,76.28,11442.35,3814.12,7628.23
+figure-3-per-course,39,FG1-P2,"Oxford Brookes University",206.00,281.03,75.03,11254.26,3751.42,7502.84
+figure-3-per-course,39,FG2A-P1,"University of Surrey",120.00,146.92,26.92,4038.31,1346.10,2692.21
+figure-3-per-course,39,SYN2,"University of Manchester",108.00,200.79,92.79,13917.99,4639.33,9278.66
+figure-3-per-course,39,SYN3,"University of Wolverhampton",101.00,129.21,28.21,4232.20,1410.73,2821.47
+figure-3-per-course,39,SYN4,"University of Reading",85.00,119.12,34.12,5118.19,1706.06,3412.12
+figure-3-per-course,39,SYN5,"University of Liverpool",57.00,80.99,23.99,3598.41,1199.47,2398.94
+figure-3-per-course,39,SYN6,"University of Northumbria",55.00,66.35,11.35,1702.75,567.58,1135.17
+figure-3-per-course,39,FG2B-P2,"University of Glasgow",15.00,19.09,4.09,612.92,204.31,408.62
+figure-3-per-course,39,FG2A-P3,"University of East Anglia",3.00,5.19,2.19,328.19,109.40,218.80
+figure-3-per-course,39,FG2A-P2,"Royal Veterinary College",3.00,3.36,0.36,54.16,18.05,36.11
+figure-3-per-course,39,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,40,FG2B-P1,"Newcastle University",482.00,615.14,133.14,19970.35,6656.78,13313.57
+figure-3-per-course,40,FG1-P1,"King's College London",262.00,393.16,131.16,19674.11,6558.04,13116.07
+figure-3-per-course,40,FG3-C,"University of Bristol",249.00,337.19,88.19,13228.07,4409.36,8818.71
+figure-3-per-course,40,SYN1,"Cardiff University",247.00,350.01,103.01,15451.89,5150.63,10301.26
+figure-3-per-course,40,FG3-B,"University of Sheffield",222.00,298.49,76.49,11474.20,3824.73,7649.46
+figure-3-per-course,40,FG1-P2,"Oxford Brookes University",206.00,280.28,74.28,11141.35,3713.78,7427.56
+figure-3-per-course,40,FG2A-P1,"University of Surrey",120.00,146.85,26.85,4027.38,1342.46,2684.92
+figure-3-per-course,40,SYN2,"University of Manchester",108.00,202.64,94.64,14195.72,4731.91,9463.82
+figure-3-per-course,40,SYN3,"University of Wolverhampton",101.00,129.34,28.34,4250.55,1416.85,2833.70
+figure-3-per-course,40,SYN4,"University of Reading",85.00,119.10,34.10,5114.78,1704.93,3409.85
+figure-3-per-course,40,SYN5,"University of Liverpool",57.00,81.00,24.00,3600.30,1200.10,2400.20
+figure-3-per-course,40,SYN6,"University of Northumbria",55.00,66.39,11.39,1708.48,569.49,1138.99
+figure-3-per-course,40,FG2B-P2,"University of Glasgow",15.00,19.03,4.03,604.93,201.64,403.29
+figure-3-per-course,40,FG2A-P3,"University of East Anglia",3.00,5.21,2.21,331.95,110.65,221.30
+figure-3-per-course,40,FG2A-P2,"Royal Veterinary College",3.00,3.33,0.33,49.54,16.51,33.03
+figure-3-per-course,40,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,41,FG2B-P1,"Newcastle University",482.00,615.18,133.18,19977.43,6659.14,13318.29
+figure-3-per-course,41,FG1-P1,"King's College London",262.00,392.23,130.23,19534.10,6511.37,13022.73
+figure-3-per-course,41,FG3-C,"University of Bristol",249.00,336.23,87.23,13085.00,4361.67,8723.34
+figure-3-per-course,41,SYN1,"Cardiff University",247.00,348.51,101.51,15226.69,5075.56,10151.12
+figure-3-per-course,41,FG3-B,"University of Sheffield",222.00,298.87,76.87,11530.35,3843.45,7686.90
+figure-3-per-course,41,FG1-P2,"Oxford Brookes University",206.00,280.56,74.56,11183.78,3727.93,7455.85
+figure-3-per-course,41,FG2A-P1,"University of Surrey",120.00,146.49,26.49,3973.43,1324.48,2648.95
+figure-3-per-course,41,SYN2,"University of Manchester",108.00,202.88,94.88,14231.74,4743.91,9487.82
+figure-3-per-course,41,SYN3,"University of Wolverhampton",101.00,129.65,28.65,4297.23,1432.41,2864.82
+figure-3-per-course,41,SYN4,"University of Reading",85.00,118.87,33.87,5081.09,1693.70,3387.39
+figure-3-per-course,41,SYN5,"University of Liverpool",57.00,80.90,23.90,3584.84,1194.95,2389.89
+figure-3-per-course,41,SYN6,"University of Northumbria",55.00,66.36,11.36,1703.63,567.88,1135.75
+figure-3-per-course,41,FG2B-P2,"University of Glasgow",15.00,19.08,4.08,612.23,204.08,408.16
+figure-3-per-course,41,FG2A-P3,"University of East Anglia",3.00,5.26,2.26,339.51,113.17,226.34
+figure-3-per-course,41,FG2A-P2,"Royal Veterinary College",3.00,3.33,0.33,49.58,16.53,33.05
+figure-3-per-course,41,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,42,FG2B-P1,"Newcastle University",482.00,614.58,132.58,19886.29,6628.76,13257.53
+figure-3-per-course,42,FG1-P1,"King's College London",262.00,393.24,131.24,19685.51,6561.84,13123.68
+figure-3-per-course,42,FG3-C,"University of Bristol",249.00,337.50,88.50,13275.19,4425.06,8850.13
+figure-3-per-course,42,SYN1,"Cardiff University",247.00,347.81,100.81,15120.83,5040.28,10080.55
+figure-3-per-course,42,FG3-B,"University of Sheffield",222.00,298.67,76.67,11500.53,3833.51,7667.02
+figure-3-per-course,42,FG1-P2,"Oxford Brookes University",206.00,280.37,74.37,11155.02,3718.34,7436.68
+figure-3-per-course,42,FG2A-P1,"University of Surrey",120.00,145.69,25.69,3853.73,1284.58,2569.15
+figure-3-per-course,42,SYN2,"University of Manchester",108.00,202.24,94.24,14135.42,4711.81,9423.61
+figure-3-per-course,42,SYN3,"University of Wolverhampton",101.00,129.73,28.73,4309.61,1436.54,2873.08
+figure-3-per-course,42,SYN4,"University of Reading",85.00,118.77,33.77,5065.75,1688.58,3377.17
+figure-3-per-course,42,SYN5,"University of Liverpool",57.00,80.82,23.82,3572.95,1190.98,2381.97
+figure-3-per-course,42,SYN6,"University of Northumbria",55.00,66.39,11.39,1708.39,569.46,1138.93
+figure-3-per-course,42,FG2B-P2,"University of Glasgow",15.00,19.15,4.15,622.46,207.49,414.97
+figure-3-per-course,42,FG2A-P3,"University of East Anglia",3.00,5.27,2.27,340.67,113.56,227.11
+figure-3-per-course,42,FG2A-P2,"Royal Veterinary College",3.00,3.33,0.33,49.46,16.49,32.97
+figure-3-per-course,42,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,43,FG2B-P1,"Newcastle University",482.00,615.18,133.18,19976.42,6658.81,13317.61
+figure-3-per-course,43,FG1-P1,"King's College London",262.00,392.60,130.60,19590.48,6530.16,13060.32
+figure-3-per-course,43,FG3-C,"University of Bristol",249.00,336.90,87.90,13185.30,4395.10,8790.20
+figure-3-per-course,43,SYN1,"Cardiff University",247.00,348.59,101.59,15239.24,5079.75,10159.49
+figure-3-per-course,43,FG3-B,"University of Sheffield",222.00,299.19,77.19,11578.55,3859.52,7719.03
+figure-3-per-course,43,FG1-P2,"Oxford Brookes University",206.00,280.38,74.38,11156.72,3718.91,7437.81
+figure-3-per-course,43,FG2A-P1,"University of Surrey",120.00,145.80,25.80,3870.40,1290.13,2580.27
+figure-3-per-course,43,SYN2,"University of Manchester",108.00,203.39,95.39,14308.63,4769.54,9539.08
+figure-3-per-course,43,SYN3,"University of Wolverhampton",101.00,129.56,28.56,4283.90,1427.97,2855.94
+figure-3-per-course,43,SYN4,"University of Reading",85.00,119.23,34.23,5134.63,1711.54,3423.08
+figure-3-per-course,43,SYN5,"University of Liverpool",57.00,80.75,23.75,3562.17,1187.39,2374.78
+figure-3-per-course,43,SYN6,"University of Northumbria",55.00,66.57,11.57,1735.62,578.54,1157.08
+figure-3-per-course,43,FG2B-P2,"University of Glasgow",15.00,19.06,4.06,608.48,202.83,405.65
+figure-3-per-course,43,FG2A-P3,"University of East Anglia",3.00,5.27,2.27,340.43,113.48,226.95
+figure-3-per-course,43,FG2A-P2,"Royal Veterinary College",3.00,3.34,0.34,51.20,17.07,34.13
+figure-3-per-course,43,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,44,FG2B-P1,"Newcastle University",482.00,617.29,135.29,20293.36,6764.45,13528.91
+figure-3-per-course,44,FG1-P1,"King's College London",262.00,392.26,130.26,19539.05,6513.02,13026.04
+figure-3-per-course,44,FG3-C,"University of Bristol",249.00,337.87,88.87,13331.07,4443.69,8887.38
+figure-3-per-course,44,SYN1,"Cardiff University",247.00,348.59,101.59,15238.73,5079.58,10159.15
+figure-3-per-course,44,FG3-B,"University of Sheffield",222.00,299.21,77.21,11580.76,3860.25,7720.51
+figure-3-per-course,44,FG1-P2,"Oxford Brookes University",206.00,281.21,75.21,11282.00,3760.67,7521.33
+figure-3-per-course,44,FG2A-P1,"University of Surrey",120.00,145.13,25.13,3770.14,1256.71,2513.42
+figure-3-per-course,44,SYN2,"University of Manchester",108.00,203.50,95.50,14324.87,4774.96,9549.92
+figure-3-per-course,44,SYN3,"University of Wolverhampton",101.00,129.94,28.94,4341.10,1447.03,2894.07
+figure-3-per-course,44,SYN4,"University of Reading",85.00,119.35,34.35,5153.00,1717.67,3435.33
+figure-3-per-course,44,SYN5,"University of Liverpool",57.00,80.92,23.92,3587.34,1195.78,2391.56
+figure-3-per-course,44,SYN6,"University of Northumbria",55.00,66.45,11.45,1717.93,572.64,1145.29
+figure-3-per-course,44,FG2B-P2,"University of Glasgow",15.00,18.97,3.97,594.88,198.29,396.59
+figure-3-per-course,44,FG2A-P3,"University of East Anglia",3.00,5.30,2.30,344.39,114.80,229.59
+figure-3-per-course,44,FG2A-P2,"Royal Veterinary College",3.00,3.34,0.34,51.45,17.15,34.30
+figure-3-per-course,44,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,45,FG2B-P1,"Newcastle University",482.00,617.46,135.46,20319.21,6773.07,13546.14
+figure-3-per-course,45,FG1-P1,"King's College London",262.00,392.47,130.47,19570.96,6523.65,13047.30
+figure-3-per-course,45,FG3-C,"University of Bristol",249.00,338.08,89.08,13362.14,4454.05,8908.09
+figure-3-per-course,45,SYN1,"Cardiff University",247.00,348.08,101.08,15162.70,5054.23,10108.46
+figure-3-per-course,45,FG3-B,"University of Sheffield",222.00,297.05,75.05,11257.10,3752.37,7504.73
+figure-3-per-course,45,FG1-P2,"Oxford Brookes University",206.00,281.68,75.68,11351.50,3783.83,7567.66
+figure-3-per-course,45,FG2A-P1,"University of Surrey",120.00,145.33,25.33,3800.20,1266.73,2533.47
+figure-3-per-course,45,SYN2,"University of Manchester",108.00,204.96,96.96,14543.33,4847.78,9695.56
+figure-3-per-course,45,SYN3,"University of Wolverhampton",101.00,129.79,28.79,4319.25,1439.75,2879.50
+figure-3-per-course,45,SYN4,"University of Reading",85.00,119.10,34.10,5114.53,1704.84,3409.69
+figure-3-per-course,45,SYN5,"University of Liverpool",57.00,80.94,23.94,3591.20,1197.07,2394.14
+figure-3-per-course,45,SYN6,"University of Northumbria",55.00,66.30,11.30,1694.82,564.94,1129.88
+figure-3-per-course,45,FG2B-P2,"University of Glasgow",15.00,18.94,3.94,591.43,197.14,394.29
+figure-3-per-course,45,FG2A-P3,"University of East Anglia",3.00,5.33,2.33,349.96,116.65,233.31
+figure-3-per-course,45,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,52.47,17.49,34.98
+figure-3-per-course,45,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,46,FG2B-P1,"Newcastle University",482.00,617.92,135.92,20387.84,6795.95,13591.89
+figure-3-per-course,46,FG1-P1,"King's College London",262.00,393.18,131.18,19677.44,6559.15,13118.29
+figure-3-per-course,46,FG3-C,"University of Bristol",249.00,338.19,89.19,13377.93,4459.31,8918.62
+figure-3-per-course,46,SYN1,"Cardiff University",247.00,348.67,101.67,15251.17,5083.72,10167.45
+figure-3-per-course,46,FG3-B,"University of Sheffield",222.00,298.06,76.06,11408.93,3802.98,7605.95
+figure-3-per-course,46,FG1-P2,"Oxford Brookes University",206.00,280.95,74.95,11242.64,3747.55,7495.09
+figure-3-per-course,46,FG2A-P1,"University of Surrey",120.00,144.95,24.95,3742.78,1247.59,2495.19
+figure-3-per-course,46,SYN2,"University of Manchester",108.00,204.86,96.86,14529.42,4843.14,9686.28
+figure-3-per-course,46,SYN3,"University of Wolverhampton",101.00,129.54,28.54,4280.62,1426.87,2853.75
+figure-3-per-course,46,SYN4,"University of Reading",85.00,118.95,33.95,5091.80,1697.27,3394.53
+figure-3-per-course,46,SYN5,"University of Liverpool",57.00,80.72,23.72,3558.54,1186.18,2372.36
+figure-3-per-course,46,SYN6,"University of Northumbria",55.00,66.18,11.18,1676.30,558.77,1117.53
+figure-3-per-course,46,FG2B-P2,"University of Glasgow",15.00,18.95,3.95,591.76,197.25,394.50
+figure-3-per-course,46,FG2A-P3,"University of East Anglia",3.00,5.26,2.26,339.03,113.01,226.02
+figure-3-per-course,46,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,51.99,17.33,34.66
+figure-3-per-course,46,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,47,FG2B-P1,"Newcastle University",482.00,615.72,133.72,20057.80,6685.93,13371.86
+figure-3-per-course,47,FG1-P1,"King's College London",262.00,392.06,130.06,19508.58,6502.86,13005.72
+figure-3-per-course,47,FG3-C,"University of Bristol",249.00,337.48,88.48,13271.86,4423.95,8847.91
+figure-3-per-course,47,SYN1,"Cardiff University",247.00,348.39,101.39,15208.56,5069.52,10139.04
+figure-3-per-course,47,FG3-B,"University of Sheffield",222.00,298.02,76.02,11403.73,3801.24,7602.49
+figure-3-per-course,47,FG1-P2,"Oxford Brookes University",206.00,280.81,74.81,11222.05,3740.68,7481.37
+figure-3-per-course,47,FG2A-P1,"University of Surrey",120.00,144.68,24.68,3702.54,1234.18,2468.36
+figure-3-per-course,47,SYN2,"University of Manchester",108.00,204.53,96.53,14478.87,4826.29,9652.58
+figure-3-per-course,47,SYN3,"University of Wolverhampton",101.00,129.23,28.23,4235.13,1411.71,2823.42
+figure-3-per-course,47,SYN4,"University of Reading",85.00,119.44,34.44,5165.30,1721.77,3443.53
+figure-3-per-course,47,SYN5,"University of Liverpool",57.00,80.85,23.85,3577.14,1192.38,2384.76
+figure-3-per-course,47,SYN6,"University of Northumbria",55.00,66.16,11.16,1674.61,558.20,1116.41
+figure-3-per-course,47,FG2B-P2,"University of Glasgow",15.00,18.99,3.99,597.86,199.29,398.57
+figure-3-per-course,47,FG2A-P3,"University of East Anglia",3.00,5.27,2.27,340.46,113.49,226.97
+figure-3-per-course,47,FG2A-P2,"Royal Veterinary College",3.00,3.34,0.34,50.59,16.86,33.73
+figure-3-per-course,47,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,48,FG2B-P1,"Newcastle University",482.00,615.25,133.25,19986.78,6662.26,13324.52
+figure-3-per-course,48,FG1-P1,"King's College London",262.00,391.58,129.58,19437.12,6479.04,12958.08
+figure-3-per-course,48,FG3-C,"University of Bristol",249.00,337.30,88.30,13245.51,4415.17,8830.34
+figure-3-per-course,48,SYN1,"Cardiff University",247.00,348.05,101.05,15157.24,5052.41,10104.83
+figure-3-per-course,48,FG3-B,"University of Sheffield",222.00,299.01,77.01,11551.07,3850.36,7700.72
+figure-3-per-course,48,FG1-P2,"Oxford Brookes University",206.00,280.84,74.84,11226.65,3742.22,7484.43
+figure-3-per-course,48,FG2A-P1,"University of Surrey",120.00,144.67,24.67,3701.20,1233.73,2467.47
+figure-3-per-course,48,SYN2,"University of Manchester",108.00,204.80,96.80,14519.64,4839.88,9679.76
+figure-3-per-course,48,SYN3,"University of Wolverhampton",101.00,129.16,28.16,4224.71,1408.24,2816.47
+figure-3-per-course,48,SYN4,"University of Reading",85.00,119.46,34.46,5168.30,1722.77,3445.53
+figure-3-per-course,48,SYN5,"University of Liverpool",57.00,80.85,23.85,3578.01,1192.67,2385.34
+figure-3-per-course,48,SYN6,"University of Northumbria",55.00,66.10,11.10,1665.28,555.09,1110.19
+figure-3-per-course,48,FG2B-P2,"University of Glasgow",15.00,18.99,3.99,598.76,199.59,399.17
+figure-3-per-course,48,FG2A-P3,"University of East Anglia",3.00,5.23,2.23,335.03,111.68,223.35
+figure-3-per-course,48,FG2A-P2,"Royal Veterinary College",3.00,3.35,0.35,51.98,17.33,34.66
+figure-3-per-course,48,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-per-course,49,FG2B-P1,"Newcastle University",482.00,614.48,132.48,19872.29,6624.10,13248.20
+figure-3-per-course,49,FG1-P1,"King's College London",262.00,391.84,129.84,19475.76,6491.92,12983.84
+figure-3-per-course,49,FG3-C,"University of Bristol",249.00,338.11,89.11,13366.63,4455.54,8911.09
+figure-3-per-course,49,SYN1,"Cardiff University",247.00,348.23,101.23,15184.78,5061.59,10123.19
+figure-3-per-course,49,FG3-B,"University of Sheffield",222.00,299.73,77.73,11659.41,3886.47,7772.94
+figure-3-per-course,49,FG1-P2,"Oxford Brookes University",206.00,281.80,75.80,11370.33,3790.11,7580.22
+figure-3-per-course,49,FG2A-P1,"University of Surrey",120.00,144.71,24.71,3706.09,1235.36,2470.73
+figure-3-per-course,49,SYN2,"University of Manchester",108.00,205.25,97.25,14587.94,4862.65,9725.29
+figure-3-per-course,49,SYN3,"University of Wolverhampton",101.00,129.35,28.35,4253.20,1417.73,2835.46
+figure-3-per-course,49,SYN4,"University of Reading",85.00,119.52,34.52,5177.59,1725.86,3451.73
+figure-3-per-course,49,SYN5,"University of Liverpool",57.00,80.62,23.62,3542.34,1180.78,2361.56
+figure-3-per-course,49,SYN6,"University of Northumbria",55.00,66.26,11.26,1689.32,563.11,1126.21
+figure-3-per-course,49,FG2B-P2,"University of Glasgow",15.00,18.92,3.92,587.55,195.85,391.70
+figure-3-per-course,49,FG2A-P3,"University of East Anglia",3.00,5.20,2.20,330.15,110.05,220.10
+figure-3-per-course,49,FG2A-P2,"Royal Veterinary College",3.00,3.36,0.36,53.49,17.83,35.66
+figure-3-per-course,49,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00

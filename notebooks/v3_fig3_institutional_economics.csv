@@ -1,0 +1,801 @@
+config_id,seed,institution,institution_name,t1_at_start,t1_at_end,t1_delta_over_horizon,gross_revenue_gbp,gross_cost_gbp,gross_margin_gbp
+figure-3-institutional,0,FG2B-P1,"Newcastle University",482.00,907.69,425.69,63853.97,21284.66,42569.31
+figure-3-institutional,0,FG1-P1,"King's College London",262.00,641.86,379.86,56978.41,18992.80,37985.60
+figure-3-institutional,0,FG3-C,"University of Bristol",249.00,538.71,289.71,43456.48,14485.49,28970.98
+figure-3-institutional,0,SYN1,"Cardiff University",247.00,575.75,328.75,49312.16,16437.39,32874.77
+figure-3-institutional,0,FG3-B,"University of Sheffield",222.00,481.32,259.32,38898.21,12966.07,25932.14
+figure-3-institutional,0,FG1-P2,"Oxford Brookes University",206.00,440.19,234.19,35129.09,11709.70,23419.39
+figure-3-institutional,0,FG2A-P1,"University of Surrey",120.00,209.78,89.78,13466.71,4488.90,8977.81
+figure-3-institutional,0,SYN2,"University of Manchester",108.00,394.21,286.21,42931.34,14310.45,28620.89
+figure-3-institutional,0,SYN3,"University of Wolverhampton",101.00,195.49,94.49,14173.47,4724.49,9448.98
+figure-3-institutional,0,SYN4,"University of Reading",85.00,195.73,110.73,16609.75,5536.58,11073.16
+figure-3-institutional,0,SYN5,"University of Liverpool",57.00,129.12,72.12,10818.01,3606.00,7212.00
+figure-3-institutional,0,SYN6,"University of Northumbria",55.00,96.01,41.01,6150.82,2050.27,4100.55
+figure-3-institutional,0,FG2B-P2,"University of Glasgow",15.00,29.45,14.45,2167.28,722.43,1444.86
+figure-3-institutional,0,FG2A-P3,"University of East Anglia",3.00,11.80,8.80,1320.01,440.00,880.00
+figure-3-institutional,0,FG2A-P2,"Royal Veterinary College",3.00,4.22,1.22,182.71,60.90,121.81
+figure-3-institutional,0,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,1,FG2B-P1,"Newcastle University",482.00,909.76,427.76,64163.41,21387.80,42775.61
+figure-3-institutional,1,FG1-P1,"King's College London",262.00,643.97,381.97,57296.05,19098.68,38197.37
+figure-3-institutional,1,FG3-C,"University of Bristol",249.00,541.43,292.43,43864.83,14621.61,29243.22
+figure-3-institutional,1,SYN1,"Cardiff University",247.00,574.67,327.67,49151.24,16383.75,32767.49
+figure-3-institutional,1,FG3-B,"University of Sheffield",222.00,482.26,260.26,39039.25,13013.08,26026.17
+figure-3-institutional,1,FG1-P2,"Oxford Brookes University",206.00,442.27,236.27,35440.72,11813.57,23627.15
+figure-3-institutional,1,FG2A-P1,"University of Surrey",120.00,211.06,91.06,13659.49,4553.16,9106.33
+figure-3-institutional,1,SYN2,"University of Manchester",108.00,393.73,285.73,42860.01,14286.67,28573.34
+figure-3-institutional,1,SYN3,"University of Wolverhampton",101.00,194.31,93.31,13996.89,4665.63,9331.26
+figure-3-institutional,1,SYN4,"University of Reading",85.00,196.01,111.01,16652.19,5550.73,11101.46
+figure-3-institutional,1,SYN5,"University of Liverpool",57.00,129.13,72.13,10820.24,3606.75,7213.49
+figure-3-institutional,1,SYN6,"University of Northumbria",55.00,95.64,40.64,6095.42,2031.81,4063.61
+figure-3-institutional,1,FG2B-P2,"University of Glasgow",15.00,29.20,14.20,2130.16,710.05,1420.10
+figure-3-institutional,1,FG2A-P3,"University of East Anglia",3.00,11.70,8.70,1305.61,435.20,870.41
+figure-3-institutional,1,FG2A-P2,"Royal Veterinary College",3.00,4.21,1.21,181.42,60.47,120.95
+figure-3-institutional,1,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,2,FG2B-P1,"Newcastle University",482.00,914.58,432.58,64886.27,21628.76,43257.51
+figure-3-institutional,2,FG1-P1,"King's College London",262.00,642.67,380.67,57100.46,19033.49,38066.97
+figure-3-institutional,2,FG3-C,"University of Bristol",249.00,543.53,294.53,44179.25,14726.42,29452.84
+figure-3-institutional,2,SYN1,"Cardiff University",247.00,573.77,326.77,49016.00,16338.67,32677.33
+figure-3-institutional,2,FG3-B,"University of Sheffield",222.00,482.88,260.88,39132.01,13044.00,26088.00
+figure-3-institutional,2,FG1-P2,"Oxford Brookes University",206.00,442.13,236.13,35419.56,11806.52,23613.04
+figure-3-institutional,2,FG2A-P1,"University of Surrey",120.00,209.47,89.47,13420.57,4473.52,8947.05
+figure-3-institutional,2,SYN2,"University of Manchester",108.00,395.83,287.83,43175.05,14391.68,28783.37
+figure-3-institutional,2,SYN3,"University of Wolverhampton",101.00,193.49,92.49,13874.12,4624.71,9249.41
+figure-3-institutional,2,SYN4,"University of Reading",85.00,195.78,110.78,16617.19,5539.06,11078.12
+figure-3-institutional,2,SYN5,"University of Liverpool",57.00,129.21,72.21,10831.99,3610.66,7221.32
+figure-3-institutional,2,SYN6,"University of Northumbria",55.00,95.79,40.79,6118.29,2039.43,4078.86
+figure-3-institutional,2,FG2B-P2,"University of Glasgow",15.00,28.82,13.82,2073.71,691.24,1382.47
+figure-3-institutional,2,FG2A-P3,"University of East Anglia",3.00,11.72,8.72,1307.31,435.77,871.54
+figure-3-institutional,2,FG2A-P2,"Royal Veterinary College",3.00,4.25,1.25,187.78,62.59,125.19
+figure-3-institutional,2,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,3,FG2B-P1,"Newcastle University",482.00,919.37,437.37,65605.58,21868.53,43737.06
+figure-3-institutional,3,FG1-P1,"King's College London",262.00,642.18,380.18,57026.95,19008.98,38017.97
+figure-3-institutional,3,FG3-C,"University of Bristol",249.00,539.58,290.58,43586.30,14528.77,29057.53
+figure-3-institutional,3,SYN1,"Cardiff University",247.00,576.24,329.24,49386.06,16462.02,32924.04
+figure-3-institutional,3,FG3-B,"University of Sheffield",222.00,481.63,259.63,38944.78,12981.59,25963.19
+figure-3-institutional,3,FG1-P2,"Oxford Brookes University",206.00,441.77,235.77,35364.90,11788.30,23576.60
+figure-3-institutional,3,FG2A-P1,"University of Surrey",120.00,209.65,89.65,13448.21,4482.74,8965.48
+figure-3-institutional,3,SYN2,"University of Manchester",108.00,395.56,287.56,43133.68,14377.89,28755.79
+figure-3-institutional,3,SYN3,"University of Wolverhampton",101.00,192.54,91.54,13731.45,4577.15,9154.30
+figure-3-institutional,3,SYN4,"University of Reading",85.00,194.05,109.05,16356.89,5452.30,10904.59
+figure-3-institutional,3,SYN5,"University of Liverpool",57.00,129.59,72.59,10889.22,3629.74,7259.48
+figure-3-institutional,3,SYN6,"University of Northumbria",55.00,95.01,40.01,6001.42,2000.47,4000.95
+figure-3-institutional,3,FG2B-P2,"University of Glasgow",15.00,28.67,13.67,2050.45,683.48,1366.97
+figure-3-institutional,3,FG2A-P3,"University of East Anglia",3.00,11.42,8.42,1263.27,421.09,842.18
+figure-3-institutional,3,FG2A-P2,"Royal Veterinary College",3.00,4.25,1.25,187.67,62.56,125.11
+figure-3-institutional,3,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,4,FG2B-P1,"Newcastle University",482.00,916.81,434.81,65220.84,21740.28,43480.56
+figure-3-institutional,4,FG1-P1,"King's College London",262.00,641.18,379.18,56876.55,18958.85,37917.70
+figure-3-institutional,4,FG3-C,"University of Bristol",249.00,533.52,284.52,42678.01,14226.00,28452.01
+figure-3-institutional,4,SYN1,"Cardiff University",247.00,574.45,327.45,49116.91,16372.30,32744.61
+figure-3-institutional,4,FG3-B,"University of Sheffield",222.00,485.41,263.41,39511.88,13170.63,26341.25
+figure-3-institutional,4,FG1-P2,"Oxford Brookes University",206.00,440.40,234.40,35160.44,11720.15,23440.30
+figure-3-institutional,4,FG2A-P1,"University of Surrey",120.00,208.89,88.89,13333.35,4444.45,8888.90
+figure-3-institutional,4,SYN2,"University of Manchester",108.00,395.81,287.81,43171.41,14390.47,28780.94
+figure-3-institutional,4,SYN3,"University of Wolverhampton",101.00,192.87,91.87,13780.59,4593.53,9187.06
+figure-3-institutional,4,SYN4,"University of Reading",85.00,195.39,110.39,16557.96,5519.32,11038.64
+figure-3-institutional,4,SYN5,"University of Liverpool",57.00,130.01,73.01,10951.93,3650.64,7301.29
+figure-3-institutional,4,SYN6,"University of Northumbria",55.00,94.86,39.86,5978.61,1992.87,3985.74
+figure-3-institutional,4,FG2B-P2,"University of Glasgow",15.00,28.78,13.78,2067.57,689.19,1378.38
+figure-3-institutional,4,FG2A-P3,"University of East Anglia",3.00,11.25,8.25,1237.37,412.46,824.92
+figure-3-institutional,4,FG2A-P2,"Royal Veterinary College",3.00,4.24,1.24,185.75,61.92,123.84
+figure-3-institutional,4,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,5,FG2B-P1,"Newcastle University",482.00,910.75,428.75,64312.65,21437.55,42875.10
+figure-3-institutional,5,FG1-P1,"King's College London",262.00,628.63,366.63,54995.14,18331.71,36663.42
+figure-3-institutional,5,FG3-C,"University of Bristol",249.00,526.46,277.46,41619.57,13873.19,27746.38
+figure-3-institutional,5,SYN1,"Cardiff University",247.00,568.59,321.59,48238.12,16079.37,32158.75
+figure-3-institutional,5,FG3-B,"University of Sheffield",222.00,480.89,258.89,38833.75,12944.58,25889.17
+figure-3-institutional,5,FG1-P2,"Oxford Brookes University",206.00,436.57,230.57,34584.89,11528.30,23056.59
+figure-3-institutional,5,FG2A-P1,"University of Surrey",120.00,206.34,86.34,12951.54,4317.18,8634.36
+figure-3-institutional,5,SYN2,"University of Manchester",108.00,390.18,282.18,42326.25,14108.75,28217.50
+figure-3-institutional,5,SYN3,"University of Wolverhampton",101.00,191.08,90.08,13511.41,4503.80,9007.60
+figure-3-institutional,5,SYN4,"University of Reading",85.00,192.24,107.24,16085.76,5361.92,10723.84
+figure-3-institutional,5,SYN5,"University of Liverpool",57.00,128.58,71.58,10737.51,3579.17,7158.34
+figure-3-institutional,5,SYN6,"University of Northumbria",55.00,93.90,38.90,5834.93,1944.98,3889.95
+figure-3-institutional,5,FG2B-P2,"University of Glasgow",15.00,28.25,13.25,1987.96,662.65,1325.31
+figure-3-institutional,5,FG2A-P3,"University of East Anglia",3.00,11.19,8.19,1229.16,409.72,819.44
+figure-3-institutional,5,FG2A-P2,"Royal Veterinary College",3.00,4.15,1.15,172.76,57.59,115.17
+figure-3-institutional,5,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,6,FG2B-P1,"Newcastle University",482.00,910.75,428.75,64312.51,21437.50,42875.01
+figure-3-institutional,6,FG1-P1,"King's College London",262.00,641.44,379.44,56916.25,18972.08,37944.16
+figure-3-institutional,6,FG3-C,"University of Bristol",249.00,535.57,286.57,42986.23,14328.74,28657.48
+figure-3-institutional,6,SYN1,"Cardiff University",247.00,575.66,328.66,49298.62,16432.87,32865.74
+figure-3-institutional,6,FG3-B,"University of Sheffield",222.00,487.53,265.53,39829.66,13276.55,26553.11
+figure-3-institutional,6,FG1-P2,"Oxford Brookes University",206.00,442.28,236.28,35441.39,11813.80,23627.59
+figure-3-institutional,6,FG2A-P1,"University of Surrey",120.00,210.43,90.43,13565.09,4521.70,9043.40
+figure-3-institutional,6,SYN2,"University of Manchester",108.00,396.19,288.19,43228.51,14409.50,28819.01
+figure-3-institutional,6,SYN3,"University of Wolverhampton",101.00,194.16,93.16,13973.53,4657.84,9315.69
+figure-3-institutional,6,SYN4,"University of Reading",85.00,193.98,108.98,16346.92,5448.97,10897.94
+figure-3-institutional,6,SYN5,"University of Liverpool",57.00,131.40,74.40,11159.93,3719.98,7439.95
+figure-3-institutional,6,SYN6,"University of Northumbria",55.00,94.42,39.42,5912.78,1970.93,3941.85
+figure-3-institutional,6,FG2B-P2,"University of Glasgow",15.00,28.77,13.77,2065.21,688.40,1376.81
+figure-3-institutional,6,FG2A-P3,"University of East Anglia",3.00,11.28,8.28,1241.63,413.88,827.76
+figure-3-institutional,6,FG2A-P2,"Royal Veterinary College",3.00,4.16,1.16,173.98,57.99,115.98
+figure-3-institutional,6,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,7,FG2B-P1,"Newcastle University",482.00,915.48,433.48,65021.42,21673.81,43347.62
+figure-3-institutional,7,FG1-P1,"King's College London",262.00,644.65,382.65,57397.18,19132.39,38264.78
+figure-3-institutional,7,FG3-C,"University of Bristol",249.00,538.37,289.37,43405.33,14468.44,28936.89
+figure-3-institutional,7,SYN1,"Cardiff University",247.00,575.63,328.63,49294.43,16431.48,32862.95
+figure-3-institutional,7,FG3-B,"University of Sheffield",222.00,483.22,261.22,39183.62,13061.21,26122.41
+figure-3-institutional,7,FG1-P2,"Oxford Brookes University",206.00,442.27,236.27,35440.04,11813.35,23626.69
+figure-3-institutional,7,FG2A-P1,"University of Surrey",120.00,211.04,91.04,13655.66,4551.89,9103.77
+figure-3-institutional,7,SYN2,"University of Manchester",108.00,394.42,286.42,42963.58,14321.19,28642.39
+figure-3-institutional,7,SYN3,"University of Wolverhampton",101.00,194.40,93.40,14010.50,4670.17,9340.34
+figure-3-institutional,7,SYN4,"University of Reading",85.00,194.25,109.25,16387.54,5462.51,10925.02
+figure-3-institutional,7,SYN5,"University of Liverpool",57.00,132.06,75.06,11258.54,3752.85,7505.70
+figure-3-institutional,7,SYN6,"University of Northumbria",55.00,95.41,40.41,6061.77,2020.59,4041.18
+figure-3-institutional,7,FG2B-P2,"University of Glasgow",15.00,28.47,13.47,2020.76,673.59,1347.18
+figure-3-institutional,7,FG2A-P3,"University of East Anglia",3.00,11.07,8.07,1210.83,403.61,807.22
+figure-3-institutional,7,FG2A-P2,"Royal Veterinary College",3.00,4.12,1.12,168.32,56.11,112.21
+figure-3-institutional,7,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,8,FG2B-P1,"Newcastle University",482.00,914.68,432.68,64901.51,21633.84,43267.67
+figure-3-institutional,8,FG1-P1,"King's College London",262.00,645.62,383.62,57543.46,19181.15,38362.31
+figure-3-institutional,8,FG3-C,"University of Bristol",249.00,534.73,285.73,42859.90,14286.63,28573.26
+figure-3-institutional,8,SYN1,"Cardiff University",247.00,574.70,327.70,49155.14,16385.05,32770.09
+figure-3-institutional,8,FG3-B,"University of Sheffield",222.00,479.68,257.68,38652.01,12884.00,25768.01
+figure-3-institutional,8,FG1-P2,"Oxford Brookes University",206.00,442.06,236.06,35408.35,11802.78,23605.57
+figure-3-institutional,8,FG2A-P1,"University of Surrey",120.00,212.93,92.93,13939.69,4646.56,9293.12
+figure-3-institutional,8,SYN2,"University of Manchester",108.00,394.93,286.93,43039.49,14346.50,28693.00
+figure-3-institutional,8,SYN3,"University of Wolverhampton",101.00,194.57,93.57,14034.99,4678.33,9356.66
+figure-3-institutional,8,SYN4,"University of Reading",85.00,195.50,110.50,16574.54,5524.85,11049.70
+figure-3-institutional,8,SYN5,"University of Liverpool",57.00,131.57,74.57,11185.02,3728.34,7456.68
+figure-3-institutional,8,SYN6,"University of Northumbria",55.00,94.72,39.72,5958.20,1986.07,3972.14
+figure-3-institutional,8,FG2B-P2,"University of Glasgow",15.00,28.14,13.14,1970.41,656.80,1313.60
+figure-3-institutional,8,FG2A-P3,"University of East Anglia",3.00,11.00,8.00,1199.29,399.76,799.53
+figure-3-institutional,8,FG2A-P2,"Royal Veterinary College",3.00,4.05,1.05,157.62,52.54,105.08
+figure-3-institutional,8,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,9,FG2B-P1,"Newcastle University",482.00,905.25,423.25,63487.06,21162.35,42324.71
+figure-3-institutional,9,FG1-P1,"King's College London",262.00,636.28,374.28,56141.25,18713.75,37427.50
+figure-3-institutional,9,FG3-C,"University of Bristol",249.00,529.00,280.00,41999.78,13999.93,27999.85
+figure-3-institutional,9,SYN1,"Cardiff University",247.00,562.24,315.24,47286.23,15762.08,31524.15
+figure-3-institutional,9,FG3-B,"University of Sheffield",222.00,472.07,250.07,37511.04,12503.68,25007.36
+figure-3-institutional,9,FG1-P2,"Oxford Brookes University",206.00,433.46,227.46,34119.38,11373.13,22746.25
+figure-3-institutional,9,FG2A-P1,"University of Surrey",120.00,209.53,89.53,13429.30,4476.43,8952.87
+figure-3-institutional,9,SYN2,"University of Manchester",108.00,386.17,278.17,41725.84,13908.61,27817.23
+figure-3-institutional,9,SYN3,"University of Wolverhampton",101.00,190.42,89.42,13412.50,4470.83,8941.67
+figure-3-institutional,9,SYN4,"University of Reading",85.00,192.35,107.35,16103.04,5367.68,10735.36
+figure-3-institutional,9,SYN5,"University of Liverpool",57.00,129.10,72.10,10815.27,3605.09,7210.18
+figure-3-institutional,9,SYN6,"University of Northumbria",55.00,92.78,37.78,5667.10,1889.03,3778.07
+figure-3-institutional,9,FG2B-P2,"University of Glasgow",15.00,27.50,12.50,1874.49,624.83,1249.66
+figure-3-institutional,9,FG2A-P3,"University of East Anglia",3.00,10.66,7.66,1149.00,383.00,766.00
+figure-3-institutional,9,FG2A-P2,"Royal Veterinary College",3.00,4.00,1.00,150.21,50.07,100.14
+figure-3-institutional,9,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,10,FG2B-P1,"Newcastle University",482.00,907.46,425.46,63818.45,21272.82,42545.63
+figure-3-institutional,10,FG1-P1,"King's College London",262.00,638.59,376.59,56488.90,18829.63,37659.26
+figure-3-institutional,10,FG3-C,"University of Bristol",249.00,529.61,280.61,42090.85,14030.28,28060.56
+figure-3-institutional,10,SYN1,"Cardiff University",247.00,561.25,314.25,47138.15,15712.72,31425.43
+figure-3-institutional,10,FG3-B,"University of Sheffield",222.00,471.77,249.77,37465.12,12488.37,24976.75
+figure-3-institutional,10,FG1-P2,"Oxford Brookes University",206.00,435.38,229.38,34406.71,11468.90,22937.81
+figure-3-institutional,10,FG2A-P1,"University of Surrey",120.00,207.70,87.70,13155.61,4385.20,8770.41
+figure-3-institutional,10,SYN2,"University of Manchester",108.00,384.37,276.37,41456.07,13818.69,27637.38
+figure-3-institutional,10,SYN3,"University of Wolverhampton",101.00,190.87,89.87,13480.60,4493.53,8987.06
+figure-3-institutional,10,SYN4,"University of Reading",85.00,193.24,108.24,16235.43,5411.81,10823.62
+figure-3-institutional,10,SYN5,"University of Liverpool",57.00,129.86,72.86,10928.92,3642.97,7285.94
+figure-3-institutional,10,SYN6,"University of Northumbria",55.00,93.14,38.14,5720.85,1906.95,3813.90
+figure-3-institutional,10,FG2B-P2,"University of Glasgow",15.00,27.64,12.64,1896.48,632.16,1264.32
+figure-3-institutional,10,FG2A-P3,"University of East Anglia",3.00,10.54,7.54,1131.21,377.07,754.14
+figure-3-institutional,10,FG2A-P2,"Royal Veterinary College",3.00,4.05,1.05,157.58,52.53,105.05
+figure-3-institutional,10,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,11,FG2B-P1,"Newcastle University",482.00,914.54,432.54,64881.40,21627.13,43254.26
+figure-3-institutional,11,FG1-P1,"King's College London",262.00,648.66,386.66,57999.05,19333.02,38666.03
+figure-3-institutional,11,FG3-C,"University of Bristol",249.00,541.92,292.92,43938.29,14646.10,29292.20
+figure-3-institutional,11,SYN1,"Cardiff University",247.00,572.08,325.08,48762.36,16254.12,32508.24
+figure-3-institutional,11,FG3-B,"University of Sheffield",222.00,483.63,261.63,39245.13,13081.71,26163.42
+figure-3-institutional,11,FG1-P2,"Oxford Brookes University",206.00,443.55,237.55,35632.98,11877.66,23755.32
+figure-3-institutional,11,FG2A-P1,"University of Surrey",120.00,208.61,88.61,13290.81,4430.27,8860.54
+figure-3-institutional,11,SYN2,"University of Manchester",108.00,391.37,283.37,42505.00,14168.33,28336.67
+figure-3-institutional,11,SYN3,"University of Wolverhampton",101.00,193.61,92.61,13891.17,4630.39,9260.78
+figure-3-institutional,11,SYN4,"University of Reading",85.00,198.20,113.20,16980.72,5660.24,11320.48
+figure-3-institutional,11,SYN5,"University of Liverpool",57.00,132.25,75.25,11287.01,3762.34,7524.67
+figure-3-institutional,11,SYN6,"University of Northumbria",55.00,94.38,39.38,5906.61,1968.87,3937.74
+figure-3-institutional,11,FG2B-P2,"University of Glasgow",15.00,27.94,12.94,1940.39,646.80,1293.60
+figure-3-institutional,11,FG2A-P3,"University of East Anglia",3.00,10.73,7.73,1160.02,386.67,773.35
+figure-3-institutional,11,FG2A-P2,"Royal Veterinary College",3.00,4.16,1.16,174.26,58.09,116.17
+figure-3-institutional,11,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,12,FG2B-P1,"Newcastle University",482.00,910.63,428.63,64295.20,21431.73,42863.47
+figure-3-institutional,12,FG1-P1,"King's College London",262.00,650.88,388.88,58332.63,19444.21,38888.42
+figure-3-institutional,12,FG3-C,"University of Bristol",249.00,537.55,288.55,43283.13,14427.71,28855.42
+figure-3-institutional,12,SYN1,"Cardiff University",247.00,571.47,324.47,48670.48,16223.49,32446.99
+figure-3-institutional,12,FG3-B,"University of Sheffield",222.00,480.01,258.01,38700.99,12900.33,25800.66
+figure-3-institutional,12,FG1-P2,"Oxford Brookes University",206.00,446.64,240.64,36096.08,12032.03,24064.05
+figure-3-institutional,12,FG2A-P1,"University of Surrey",120.00,208.24,88.24,13235.72,4411.91,8823.81
+figure-3-institutional,12,SYN2,"University of Manchester",108.00,388.56,280.56,42084.68,14028.23,28056.45
+figure-3-institutional,12,SYN3,"University of Wolverhampton",101.00,193.65,92.65,13898.09,4632.70,9265.39
+figure-3-institutional,12,SYN4,"University of Reading",85.00,198.43,113.43,17015.07,5671.69,11343.38
+figure-3-institutional,12,SYN5,"University of Liverpool",57.00,132.60,75.60,11340.27,3780.09,7560.18
+figure-3-institutional,12,SYN6,"University of Northumbria",55.00,95.13,40.13,6019.55,2006.52,4013.04
+figure-3-institutional,12,FG2B-P2,"University of Glasgow",15.00,27.80,12.80,1920.67,640.22,1280.44
+figure-3-institutional,12,FG2A-P3,"University of East Anglia",3.00,10.77,7.77,1165.47,388.49,776.98
+figure-3-institutional,12,FG2A-P2,"Royal Veterinary College",3.00,4.16,1.16,174.25,58.08,116.17
+figure-3-institutional,12,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,13,FG2B-P1,"Newcastle University",482.00,909.53,427.53,64130.17,21376.72,42753.45
+figure-3-institutional,13,FG1-P1,"King's College London",262.00,651.33,389.33,58399.22,19466.41,38932.81
+figure-3-institutional,13,FG3-C,"University of Bristol",249.00,538.73,289.73,43459.99,14486.66,28973.32
+figure-3-institutional,13,SYN1,"Cardiff University",247.00,568.31,321.31,48196.59,16065.53,32131.06
+figure-3-institutional,13,FG3-B,"University of Sheffield",222.00,476.68,254.68,38201.49,12733.83,25467.66
+figure-3-institutional,13,FG1-P2,"Oxford Brookes University",206.00,447.41,241.41,36210.95,12070.32,24140.63
+figure-3-institutional,13,FG2A-P1,"University of Surrey",120.00,208.20,88.20,13230.44,4410.15,8820.30
+figure-3-institutional,13,SYN2,"University of Manchester",108.00,386.99,278.99,41848.61,13949.54,27899.07
+figure-3-institutional,13,SYN3,"University of Wolverhampton",101.00,193.13,92.13,13819.18,4606.39,9212.79
+figure-3-institutional,13,SYN4,"University of Reading",85.00,198.10,113.10,16965.40,5655.13,11310.27
+figure-3-institutional,13,SYN5,"University of Liverpool",57.00,133.05,76.05,11407.61,3802.54,7605.08
+figure-3-institutional,13,SYN6,"University of Northumbria",55.00,93.96,38.96,5844.05,1948.02,3896.03
+figure-3-institutional,13,FG2B-P2,"University of Glasgow",15.00,27.99,12.99,1948.56,649.52,1299.04
+figure-3-institutional,13,FG2A-P3,"University of East Anglia",3.00,10.55,7.55,1132.81,377.60,755.20
+figure-3-institutional,13,FG2A-P2,"Royal Veterinary College",3.00,4.19,1.19,179.15,59.72,119.44
+figure-3-institutional,13,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,14,FG2B-P1,"Newcastle University",482.00,893.50,411.50,61725.51,20575.17,41150.34
+figure-3-institutional,14,FG1-P1,"King's College London",262.00,645.18,383.18,57477.39,19159.13,38318.26
+figure-3-institutional,14,FG3-C,"University of Bristol",249.00,531.02,282.02,42302.98,14100.99,28201.99
+figure-3-institutional,14,SYN1,"Cardiff University",247.00,558.21,311.21,46681.25,15560.42,31120.83
+figure-3-institutional,14,FG3-B,"University of Sheffield",222.00,469.03,247.03,37054.17,12351.39,24702.78
+figure-3-institutional,14,FG1-P2,"Oxford Brookes University",206.00,443.50,237.50,35624.85,11874.95,23749.90
+figure-3-institutional,14,FG2A-P1,"University of Surrey",120.00,203.55,83.55,12532.28,4177.43,8354.86
+figure-3-institutional,14,SYN2,"University of Manchester",108.00,378.81,270.81,40622.01,13540.67,27081.34
+figure-3-institutional,14,SYN3,"University of Wolverhampton",101.00,188.66,87.66,13149.04,4383.01,8766.03
+figure-3-institutional,14,SYN4,"University of Reading",85.00,194.05,109.05,16358.23,5452.74,10905.49
+figure-3-institutional,14,SYN5,"University of Liverpool",57.00,130.91,73.91,11086.74,3695.58,7391.16
+figure-3-institutional,14,SYN6,"University of Northumbria",55.00,92.00,37.00,5550.35,1850.12,3700.23
+figure-3-institutional,14,FG2B-P2,"University of Glasgow",15.00,27.91,12.91,1936.65,645.55,1291.10
+figure-3-institutional,14,FG2A-P3,"University of East Anglia",3.00,10.07,7.07,1060.94,353.65,707.29
+figure-3-institutional,14,FG2A-P2,"Royal Veterinary College",3.00,4.23,1.23,184.81,61.60,123.21
+figure-3-institutional,14,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,15,FG2B-P1,"Newcastle University",482.00,905.04,423.04,63456.23,21152.08,42304.15
+figure-3-institutional,15,FG1-P1,"King's College London",262.00,652.86,390.86,58629.48,19543.16,39086.32
+figure-3-institutional,15,FG3-C,"University of Bristol",249.00,539.97,290.97,43646.13,14548.71,29097.42
+figure-3-institutional,15,SYN1,"Cardiff University",247.00,566.06,319.06,47859.32,15953.11,31906.21
+figure-3-institutional,15,FG3-B,"University of Sheffield",222.00,474.64,252.64,37895.41,12631.80,25263.60
+figure-3-institutional,15,FG1-P2,"Oxford Brookes University",206.00,450.56,244.56,36684.11,12228.04,24456.08
+figure-3-institutional,15,FG2A-P1,"University of Surrey",120.00,205.63,85.63,12844.57,4281.52,8563.05
+figure-3-institutional,15,SYN2,"University of Manchester",108.00,384.55,276.55,41482.27,13827.42,27654.85
+figure-3-institutional,15,SYN3,"University of Wolverhampton",101.00,192.27,91.27,13690.40,4563.47,9126.93
+figure-3-institutional,15,SYN4,"University of Reading",85.00,197.60,112.60,16890.27,5630.09,11260.18
+figure-3-institutional,15,SYN5,"University of Liverpool",57.00,133.18,76.18,11427.56,3809.19,7618.37
+figure-3-institutional,15,SYN6,"University of Northumbria",55.00,93.86,38.86,5829.32,1943.11,3886.21
+figure-3-institutional,15,FG2B-P2,"University of Glasgow",15.00,28.40,13.40,2010.42,670.14,1340.28
+figure-3-institutional,15,FG2A-P3,"University of East Anglia",3.00,10.18,7.18,1077.28,359.09,718.19
+figure-3-institutional,15,FG2A-P2,"Royal Veterinary College",3.00,4.35,1.35,202.46,67.49,134.97
+figure-3-institutional,15,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,16,FG2B-P1,"Newcastle University",482.00,903.33,421.33,63200.20,21066.73,42133.46
+figure-3-institutional,16,FG1-P1,"King's College London",262.00,651.76,389.76,58463.56,19487.85,38975.71
+figure-3-institutional,16,FG3-C,"University of Bristol",249.00,543.46,294.46,44168.46,14722.82,29445.64
+figure-3-institutional,16,SYN1,"Cardiff University",247.00,566.06,319.06,47858.91,15952.97,31905.94
+figure-3-institutional,16,FG3-B,"University of Sheffield",222.00,474.30,252.30,37845.32,12615.11,25230.21
+figure-3-institutional,16,FG1-P2,"Oxford Brookes University",206.00,450.53,244.53,36680.23,12226.74,24453.49
+figure-3-institutional,16,FG2A-P1,"University of Surrey",120.00,205.90,85.90,12884.93,4294.98,8589.95
+figure-3-institutional,16,SYN2,"University of Manchester",108.00,385.50,277.50,41624.98,13874.99,27749.99
+figure-3-institutional,16,SYN3,"University of Wolverhampton",101.00,193.42,92.42,13862.83,4620.94,9241.89
+figure-3-institutional,16,SYN4,"University of Reading",85.00,196.02,111.02,16653.12,5551.04,11102.08
+figure-3-institutional,16,SYN5,"University of Liverpool",57.00,132.86,75.86,11378.32,3792.77,7585.55
+figure-3-institutional,16,SYN6,"University of Northumbria",55.00,95.53,40.53,6079.77,2026.59,4053.18
+figure-3-institutional,16,FG2B-P2,"University of Glasgow",15.00,28.56,13.56,2033.43,677.81,1355.62
+figure-3-institutional,16,FG2A-P3,"University of East Anglia",3.00,10.27,7.27,1090.67,363.56,727.11
+figure-3-institutional,16,FG2A-P2,"Royal Veterinary College",3.00,4.36,1.36,204.67,68.22,136.45
+figure-3-institutional,16,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,17,FG2B-P1,"Newcastle University",482.00,904.65,422.65,63397.27,21132.42,42264.85
+figure-3-institutional,17,FG1-P1,"King's College London",262.00,660.88,398.88,59832.48,19944.16,39888.32
+figure-3-institutional,17,FG3-C,"University of Bristol",249.00,545.98,296.98,44547.41,14849.14,29698.27
+figure-3-institutional,17,SYN1,"Cardiff University",247.00,563.73,316.73,47508.91,15836.30,31672.60
+figure-3-institutional,17,FG3-B,"University of Sheffield",222.00,475.76,253.76,38064.50,12688.17,25376.33
+figure-3-institutional,17,FG1-P2,"Oxford Brookes University",206.00,452.95,246.95,37042.46,12347.49,24694.97
+figure-3-institutional,17,FG2A-P1,"University of Surrey",120.00,209.38,89.38,13406.99,4469.00,8937.99
+figure-3-institutional,17,SYN2,"University of Manchester",108.00,387.15,279.15,41872.26,13957.42,27914.84
+figure-3-institutional,17,SYN3,"University of Wolverhampton",101.00,192.67,91.67,13750.36,4583.45,9166.91
+figure-3-institutional,17,SYN4,"University of Reading",85.00,195.17,110.17,16525.89,5508.63,11017.26
+figure-3-institutional,17,SYN5,"University of Liverpool",57.00,134.20,77.20,11579.77,3859.92,7719.85
+figure-3-institutional,17,SYN6,"University of Northumbria",55.00,95.36,40.36,6053.93,2017.98,4035.95
+figure-3-institutional,17,FG2B-P2,"University of Glasgow",15.00,28.36,13.36,2004.42,668.14,1336.28
+figure-3-institutional,17,FG2A-P3,"University of East Anglia",3.00,10.37,7.37,1104.86,368.29,736.57
+figure-3-institutional,17,FG2A-P2,"Royal Veterinary College",3.00,4.30,1.30,195.16,65.05,130.10
+figure-3-institutional,17,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,18,FG2B-P1,"Newcastle University",482.00,904.32,422.32,63348.15,21116.05,42232.10
+figure-3-institutional,18,FG1-P1,"King's College London",262.00,664.78,402.78,60417.40,20139.13,40278.26
+figure-3-institutional,18,FG3-C,"University of Bristol",249.00,547.39,298.39,44758.27,14919.42,29838.85
+figure-3-institutional,18,SYN1,"Cardiff University",247.00,563.23,316.23,47434.04,15811.35,31622.69
+figure-3-institutional,18,FG3-B,"University of Sheffield",222.00,473.73,251.73,37759.26,12586.42,25172.84
+figure-3-institutional,18,FG1-P2,"Oxford Brookes University",206.00,452.54,246.54,36981.51,12327.17,24654.34
+figure-3-institutional,18,FG2A-P1,"University of Surrey",120.00,210.64,90.64,13596.31,4532.10,9064.21
+figure-3-institutional,18,SYN2,"University of Manchester",108.00,386.46,278.46,41769.07,13923.02,27846.04
+figure-3-institutional,18,SYN3,"University of Wolverhampton",101.00,193.22,92.22,13833.22,4611.07,9222.15
+figure-3-institutional,18,SYN4,"University of Reading",85.00,195.86,110.86,16628.60,5542.87,11085.73
+figure-3-institutional,18,SYN5,"University of Liverpool",57.00,135.02,78.02,11702.49,3900.83,7801.66
+figure-3-institutional,18,SYN6,"University of Northumbria",55.00,95.27,40.27,6039.93,2013.31,4026.62
+figure-3-institutional,18,FG2B-P2,"University of Glasgow",15.00,28.32,13.32,1998.73,666.24,1332.49
+figure-3-institutional,18,FG2A-P3,"University of East Anglia",3.00,10.38,7.38,1107.20,369.07,738.13
+figure-3-institutional,18,FG2A-P2,"Royal Veterinary College",3.00,4.28,1.28,192.67,64.22,128.45
+figure-3-institutional,18,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,19,FG2B-P1,"Newcastle University",482.00,885.89,403.89,60584.09,20194.70,40389.39
+figure-3-institutional,19,FG1-P1,"King's College London",262.00,654.19,392.19,58828.65,19609.55,39219.10
+figure-3-institutional,19,FG3-C,"University of Bristol",249.00,539.74,290.74,43611.25,14537.08,29074.17
+figure-3-institutional,19,SYN1,"Cardiff University",247.00,558.64,311.64,46746.19,15582.06,31164.12
+figure-3-institutional,19,FG3-B,"University of Sheffield",222.00,468.72,246.72,37007.56,12335.85,24671.71
+figure-3-institutional,19,FG1-P2,"Oxford Brookes University",206.00,441.59,235.59,35337.92,11779.31,23558.62
+figure-3-institutional,19,FG2A-P1,"University of Surrey",120.00,209.33,89.33,13398.85,4466.28,8932.57
+figure-3-institutional,19,SYN2,"University of Manchester",108.00,377.86,269.86,40478.90,13492.97,26985.93
+figure-3-institutional,19,SYN3,"University of Wolverhampton",101.00,189.50,88.50,13275.47,4425.16,8850.31
+figure-3-institutional,19,SYN4,"University of Reading",85.00,193.25,108.25,16237.66,5412.55,10825.11
+figure-3-institutional,19,SYN5,"University of Liverpool",57.00,132.40,75.40,11309.57,3769.86,7539.71
+figure-3-institutional,19,SYN6,"University of Northumbria",55.00,93.69,38.69,5803.87,1934.62,3869.24
+figure-3-institutional,19,FG2B-P2,"University of Glasgow",15.00,27.96,12.96,1943.42,647.81,1295.61
+figure-3-institutional,19,FG2A-P3,"University of East Anglia",3.00,9.94,6.94,1041.21,347.07,694.14
+figure-3-institutional,19,FG2A-P2,"Royal Veterinary College",3.00,4.18,1.18,177.08,59.03,118.06
+figure-3-institutional,19,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,20,FG2B-P1,"Newcastle University",482.00,901.89,419.89,62983.64,20994.55,41989.09
+figure-3-institutional,20,FG1-P1,"King's College London",262.00,664.13,402.13,60319.84,20106.61,40213.23
+figure-3-institutional,20,FG3-C,"University of Bristol",249.00,548.61,299.61,44941.21,14980.40,29960.81
+figure-3-institutional,20,SYN1,"Cardiff University",247.00,566.95,319.95,47992.98,15997.66,31995.32
+figure-3-institutional,20,FG3-B,"University of Sheffield",222.00,476.90,254.90,38235.04,12745.01,25490.03
+figure-3-institutional,20,FG1-P2,"Oxford Brookes University",206.00,446.73,240.73,36109.40,12036.47,24072.93
+figure-3-institutional,20,FG2A-P1,"University of Surrey",120.00,211.91,91.91,13786.67,4595.56,9191.12
+figure-3-institutional,20,SYN2,"University of Manchester",108.00,384.17,276.17,41425.46,13808.49,27616.97
+figure-3-institutional,20,SYN3,"University of Wolverhampton",101.00,191.83,90.83,13623.92,4541.31,9082.61
+figure-3-institutional,20,SYN4,"University of Reading",85.00,197.68,112.68,16901.54,5633.85,11267.69
+figure-3-institutional,20,SYN5,"University of Liverpool",57.00,134.06,77.06,11559.39,3853.13,7706.26
+figure-3-institutional,20,SYN6,"University of Northumbria",55.00,93.90,38.90,5835.68,1945.23,3890.45
+figure-3-institutional,20,FG2B-P2,"University of Glasgow",15.00,28.22,13.22,1982.43,660.81,1321.62
+figure-3-institutional,20,FG2A-P3,"University of East Anglia",3.00,10.50,7.50,1124.34,374.78,749.56
+figure-3-institutional,20,FG2A-P2,"Royal Veterinary College",3.00,4.24,1.24,185.54,61.85,123.69
+figure-3-institutional,20,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,21,FG2B-P1,"Newcastle University",482.00,902.00,420.00,62999.77,20999.92,41999.85
+figure-3-institutional,21,FG1-P1,"King's College London",262.00,664.03,402.03,60304.09,20101.36,40202.72
+figure-3-institutional,21,FG3-C,"University of Bristol",249.00,550.37,301.37,45205.73,15068.58,30137.15
+figure-3-institutional,21,SYN1,"Cardiff University",247.00,567.68,320.68,48102.46,16034.15,32068.31
+figure-3-institutional,21,FG3-B,"University of Sheffield",222.00,477.91,255.91,38386.53,12795.51,25591.02
+figure-3-institutional,21,FG1-P2,"Oxford Brookes University",206.00,445.26,239.26,35889.09,11963.03,23926.06
+figure-3-institutional,21,FG2A-P1,"University of Surrey",120.00,212.93,92.93,13939.78,4646.59,9293.19
+figure-3-institutional,21,SYN2,"University of Manchester",108.00,387.38,279.38,41906.91,13968.97,27937.94
+figure-3-institutional,21,SYN3,"University of Wolverhampton",101.00,190.67,89.67,13450.48,4483.49,8966.99
+figure-3-institutional,21,SYN4,"University of Reading",85.00,197.39,112.39,16858.89,5619.63,11239.26
+figure-3-institutional,21,SYN5,"University of Liverpool",57.00,133.75,76.75,11511.82,3837.27,7674.55
+figure-3-institutional,21,SYN6,"University of Northumbria",55.00,94.42,39.42,5913.44,1971.15,3942.30
+figure-3-institutional,21,FG2B-P2,"University of Glasgow",15.00,28.58,13.58,2037.58,679.19,1358.39
+figure-3-institutional,21,FG2A-P3,"University of East Anglia",3.00,10.57,7.57,1136.20,378.73,757.46
+figure-3-institutional,21,FG2A-P2,"Royal Veterinary College",3.00,4.26,1.26,188.49,62.83,125.66
+figure-3-institutional,21,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,22,FG2B-P1,"Newcastle University",482.00,901.45,419.45,62917.18,20972.39,41944.79
+figure-3-institutional,22,FG1-P1,"King's College London",262.00,661.24,399.24,59886.13,19962.04,39924.09
+figure-3-institutional,22,FG3-C,"University of Bristol",249.00,550.03,301.03,45154.48,15051.49,30102.99
+figure-3-institutional,22,SYN1,"Cardiff University",247.00,567.17,320.17,48025.65,16008.55,32017.10
+figure-3-institutional,22,FG3-B,"University of Sheffield",222.00,481.38,259.38,38907.09,12969.03,25938.06
+figure-3-institutional,22,FG1-P2,"Oxford Brookes University",206.00,442.09,236.09,35414.06,11804.69,23609.37
+figure-3-institutional,22,FG2A-P1,"University of Surrey",120.00,211.00,91.00,13650.67,4550.22,9100.45
+figure-3-institutional,22,SYN2,"University of Manchester",108.00,388.00,280.00,41999.63,13999.88,27999.75
+figure-3-institutional,22,SYN3,"University of Wolverhampton",101.00,191.13,90.13,13519.10,4506.37,9012.73
+figure-3-institutional,22,SYN4,"University of Reading",85.00,197.86,112.86,16929.60,5643.20,11286.40
+figure-3-institutional,22,SYN5,"University of Liverpool",57.00,132.98,75.98,11396.46,3798.82,7597.64
+figure-3-institutional,22,SYN6,"University of Northumbria",55.00,94.75,39.75,5962.37,1987.46,3974.91
+figure-3-institutional,22,FG2B-P2,"University of Glasgow",15.00,28.43,13.43,2015.19,671.73,1343.46
+figure-3-institutional,22,FG2A-P3,"University of East Anglia",3.00,10.56,7.56,1134.37,378.12,756.25
+figure-3-institutional,22,FG2A-P2,"Royal Veterinary College",3.00,4.25,1.25,186.81,62.27,124.54
+figure-3-institutional,22,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,23,FG2B-P1,"Newcastle University",482.00,901.34,419.34,62901.02,20967.01,41934.02
+figure-3-institutional,23,FG1-P1,"King's College London",262.00,662.56,400.56,60083.65,20027.88,40055.77
+figure-3-institutional,23,FG3-C,"University of Bristol",249.00,550.19,301.19,45178.86,15059.62,30119.24
+figure-3-institutional,23,SYN1,"Cardiff University",247.00,569.58,322.58,48387.14,16129.05,32258.10
+figure-3-institutional,23,FG3-B,"University of Sheffield",222.00,483.57,261.57,39235.26,13078.42,26156.84
+figure-3-institutional,23,FG1-P2,"Oxford Brookes University",206.00,442.42,236.42,35463.69,11821.23,23642.46
+figure-3-institutional,23,FG2A-P1,"University of Surrey",120.00,211.69,91.69,13753.24,4584.41,9168.83
+figure-3-institutional,23,SYN2,"University of Manchester",108.00,389.59,281.59,42238.71,14079.57,28159.14
+figure-3-institutional,23,SYN3,"University of Wolverhampton",101.00,190.60,89.60,13440.30,4480.10,8960.20
+figure-3-institutional,23,SYN4,"University of Reading",85.00,198.70,113.70,17054.35,5684.78,11369.57
+figure-3-institutional,23,SYN5,"University of Liverpool",57.00,134.01,77.01,11551.02,3850.34,7700.68
+figure-3-institutional,23,SYN6,"University of Northumbria",55.00,95.03,40.03,6005.09,2001.70,4003.39
+figure-3-institutional,23,FG2B-P2,"University of Glasgow",15.00,28.51,13.51,2026.78,675.59,1351.19
+figure-3-institutional,23,FG2A-P3,"University of East Anglia",3.00,10.73,7.73,1158.97,386.32,772.64
+figure-3-institutional,23,FG2A-P2,"Royal Veterinary College",3.00,4.25,1.25,187.35,62.45,124.90
+figure-3-institutional,23,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,24,FG2B-P1,"Newcastle University",482.00,907.70,425.70,63855.49,21285.16,42570.33
+figure-3-institutional,24,FG1-P1,"King's College London",262.00,665.79,403.79,60568.74,20189.58,40379.16
+figure-3-institutional,24,FG3-C,"University of Bristol",249.00,547.27,298.27,44740.05,14913.35,29826.70
+figure-3-institutional,24,SYN1,"Cardiff University",247.00,572.10,325.10,48764.37,16254.79,32509.58
+figure-3-institutional,24,FG3-B,"University of Sheffield",222.00,483.37,261.37,39205.97,13068.66,26137.32
+figure-3-institutional,24,FG1-P2,"Oxford Brookes University",206.00,441.94,235.94,35390.44,11796.81,23593.63
+figure-3-institutional,24,FG2A-P1,"University of Surrey",120.00,211.12,91.12,13667.44,4555.81,9111.63
+figure-3-institutional,24,SYN2,"University of Manchester",108.00,389.03,281.03,42154.13,14051.38,28102.76
+figure-3-institutional,24,SYN3,"University of Wolverhampton",101.00,191.33,90.33,13549.98,4516.66,9033.32
+figure-3-institutional,24,SYN4,"University of Reading",85.00,199.87,114.87,17230.69,5743.56,11487.13
+figure-3-institutional,24,SYN5,"University of Liverpool",57.00,134.91,77.91,11686.33,3895.44,7790.89
+figure-3-institutional,24,SYN6,"University of Northumbria",55.00,94.91,39.91,5986.87,1995.62,3991.25
+figure-3-institutional,24,FG2B-P2,"University of Glasgow",15.00,28.68,13.68,2052.36,684.12,1368.24
+figure-3-institutional,24,FG2A-P3,"University of East Anglia",3.00,10.92,7.92,1188.12,396.04,792.08
+figure-3-institutional,24,FG2A-P2,"Royal Veterinary College",3.00,4.30,1.30,194.74,64.91,129.83
+figure-3-institutional,24,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,25,FG2B-P1,"Newcastle University",482.00,899.29,417.29,62593.99,20864.66,41729.33
+figure-3-institutional,25,FG1-P1,"King's College London",262.00,662.79,400.79,60118.21,20039.40,40078.81
+figure-3-institutional,25,FG3-C,"University of Bristol",249.00,536.96,287.96,43193.69,14397.90,28795.79
+figure-3-institutional,25,SYN1,"Cardiff University",247.00,563.99,316.99,47548.45,15849.48,31698.97
+figure-3-institutional,25,FG3-B,"University of Sheffield",222.00,471.98,249.98,37497.57,12499.19,24998.38
+figure-3-institutional,25,FG1-P2,"Oxford Brookes University",206.00,437.26,231.26,34688.53,11562.84,23125.68
+figure-3-institutional,25,FG2A-P1,"University of Surrey",120.00,209.00,89.00,13349.93,4449.98,8899.95
+figure-3-institutional,25,SYN2,"University of Manchester",108.00,386.24,278.24,41736.25,13912.08,27824.17
+figure-3-institutional,25,SYN3,"University of Wolverhampton",101.00,189.94,88.94,13341.72,4447.24,8894.48
+figure-3-institutional,25,SYN4,"University of Reading",85.00,196.51,111.51,16726.46,5575.49,11150.97
+figure-3-institutional,25,SYN5,"University of Liverpool",57.00,133.11,76.11,11416.74,3805.58,7611.16
+figure-3-institutional,25,SYN6,"University of Northumbria",55.00,93.49,38.49,5773.52,1924.51,3849.01
+figure-3-institutional,25,FG2B-P2,"University of Glasgow",15.00,28.64,13.64,2046.57,682.19,1364.38
+figure-3-institutional,25,FG2A-P3,"University of East Anglia",3.00,10.56,7.56,1133.57,377.86,755.71
+figure-3-institutional,25,FG2A-P2,"Royal Veterinary College",3.00,4.24,1.24,186.61,62.20,124.41
+figure-3-institutional,25,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,26,FG2B-P1,"Newcastle University",482.00,900.89,418.89,62833.51,20944.50,41889.01
+figure-3-institutional,26,FG1-P1,"King's College London",262.00,663.56,401.56,60233.29,20077.76,40155.52
+figure-3-institutional,26,FG3-C,"University of Bristol",249.00,535.27,286.27,42940.31,14313.44,28626.87
+figure-3-institutional,26,SYN1,"Cardiff University",247.00,562.11,315.11,47266.58,15755.53,31511.05
+figure-3-institutional,26,FG3-B,"University of Sheffield",222.00,468.61,246.61,36990.86,12330.29,24660.57
+figure-3-institutional,26,FG1-P2,"Oxford Brookes University",206.00,435.04,229.04,34356.54,11452.18,22904.36
+figure-3-institutional,26,FG2A-P1,"University of Surrey",120.00,207.27,87.27,13090.47,4363.49,8726.98
+figure-3-institutional,26,SYN2,"University of Manchester",108.00,385.40,277.40,41610.40,13870.13,27740.27
+figure-3-institutional,26,SYN3,"University of Wolverhampton",101.00,190.45,89.45,13418.24,4472.75,8945.50
+figure-3-institutional,26,SYN4,"University of Reading",85.00,196.25,111.25,16687.84,5562.61,11125.23
+figure-3-institutional,26,SYN5,"University of Liverpool",57.00,132.25,75.25,11286.80,3762.27,7524.53
+figure-3-institutional,26,SYN6,"University of Northumbria",55.00,93.17,38.17,5724.89,1908.30,3816.59
+figure-3-institutional,26,FG2B-P2,"University of Glasgow",15.00,28.37,13.37,2006.05,668.68,1337.37
+figure-3-institutional,26,FG2A-P3,"University of East Anglia",3.00,10.52,7.52,1128.35,376.12,752.23
+figure-3-institutional,26,FG2A-P2,"Royal Veterinary College",3.00,4.24,1.24,186.00,62.00,124.00
+figure-3-institutional,26,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,27,FG2B-P1,"Newcastle University",482.00,911.38,429.38,64406.72,21468.91,42937.81
+figure-3-institutional,27,FG1-P1,"King's College London",262.00,673.94,411.94,61790.32,20596.77,41193.55
+figure-3-institutional,27,FG3-C,"University of Bristol",249.00,542.52,293.52,44027.62,14675.87,29351.75
+figure-3-institutional,27,SYN1,"Cardiff University",247.00,574.99,327.99,49198.49,16399.50,32798.99
+figure-3-institutional,27,FG3-B,"University of Sheffield",222.00,474.71,252.71,37906.32,12635.44,25270.88
+figure-3-institutional,27,FG1-P2,"Oxford Brookes University",206.00,441.09,235.09,35264.02,11754.67,23509.35
+figure-3-institutional,27,FG2A-P1,"University of Surrey",120.00,210.88,90.88,13632.63,4544.21,9088.42
+figure-3-institutional,27,SYN2,"University of Manchester",108.00,390.12,282.12,42318.05,14106.02,28212.03
+figure-3-institutional,27,SYN3,"University of Wolverhampton",101.00,193.91,92.91,13935.92,4645.31,9290.61
+figure-3-institutional,27,SYN4,"University of Reading",85.00,198.85,113.85,17077.02,5692.34,11384.68
+figure-3-institutional,27,SYN5,"University of Liverpool",57.00,134.01,77.01,11551.92,3850.64,7701.28
+figure-3-institutional,27,SYN6,"University of Northumbria",55.00,94.92,39.92,5988.22,1996.07,3992.14
+figure-3-institutional,27,FG2B-P2,"University of Glasgow",15.00,28.89,13.89,2084.24,694.75,1389.50
+figure-3-institutional,27,FG2A-P3,"University of East Anglia",3.00,10.78,7.78,1167.52,389.17,778.35
+figure-3-institutional,27,FG2A-P2,"Royal Veterinary College",3.00,4.32,1.32,198.41,66.14,132.27
+figure-3-institutional,27,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,28,FG2B-P1,"Newcastle University",482.00,912.62,430.62,64593.66,21531.22,43062.44
+figure-3-institutional,28,FG1-P1,"King's College London",262.00,676.22,414.22,62133.17,20711.06,41422.11
+figure-3-institutional,28,FG3-C,"University of Bristol",249.00,537.45,288.45,43267.38,14422.46,28844.92
+figure-3-institutional,28,SYN1,"Cardiff University",247.00,574.92,327.92,49187.78,16395.93,32791.85
+figure-3-institutional,28,FG3-B,"University of Sheffield",222.00,472.07,250.07,37511.00,12503.67,25007.33
+figure-3-institutional,28,FG1-P2,"Oxford Brookes University",206.00,441.82,235.82,35373.56,11791.19,23582.37
+figure-3-institutional,28,FG2A-P1,"University of Surrey",120.00,210.95,90.95,13642.88,4547.63,9095.25
+figure-3-institutional,28,SYN2,"University of Manchester",108.00,389.89,281.89,42283.61,14094.54,28189.07
+figure-3-institutional,28,SYN3,"University of Wolverhampton",101.00,194.23,93.23,13983.81,4661.27,9322.54
+figure-3-institutional,28,SYN4,"University of Reading",85.00,197.36,112.36,16854.17,5618.06,11236.11
+figure-3-institutional,28,SYN5,"University of Liverpool",57.00,134.04,77.04,11556.69,3852.23,7704.46
+figure-3-institutional,28,SYN6,"University of Northumbria",55.00,95.01,40.01,6002.08,2000.69,4001.39
+figure-3-institutional,28,FG2B-P2,"University of Glasgow",15.00,28.73,13.73,2058.88,686.29,1372.58
+figure-3-institutional,28,FG2A-P3,"University of East Anglia",3.00,10.67,7.67,1150.23,383.41,766.82
+figure-3-institutional,28,FG2A-P2,"Royal Veterinary College",3.00,4.24,1.24,185.65,61.88,123.77
+figure-3-institutional,28,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,29,FG2B-P1,"Newcastle University",482.00,913.59,431.59,64737.75,21579.25,43158.50
+figure-3-institutional,29,FG1-P1,"King's College London",262.00,677.25,415.25,62287.42,20762.47,41524.95
+figure-3-institutional,29,FG3-C,"University of Bristol",249.00,534.13,285.13,42769.95,14256.65,28513.30
+figure-3-institutional,29,SYN1,"Cardiff University",247.00,576.68,329.68,49452.67,16484.22,32968.45
+figure-3-institutional,29,FG3-B,"University of Sheffield",222.00,474.90,252.90,37935.31,12645.10,25290.20
+figure-3-institutional,29,FG1-P2,"Oxford Brookes University",206.00,443.51,237.51,35626.29,11875.43,23750.86
+figure-3-institutional,29,FG2A-P1,"University of Surrey",120.00,212.39,92.39,13858.87,4619.62,9239.25
+figure-3-institutional,29,SYN2,"University of Manchester",108.00,390.17,282.17,42325.80,14108.60,28217.20
+figure-3-institutional,29,SYN3,"University of Wolverhampton",101.00,192.84,91.84,13775.58,4591.86,9183.72
+figure-3-institutional,29,SYN4,"University of Reading",85.00,196.56,111.56,16734.65,5578.22,11156.43
+figure-3-institutional,29,SYN5,"University of Liverpool",57.00,134.05,77.05,11557.61,3852.54,7705.08
+figure-3-institutional,29,SYN6,"University of Northumbria",55.00,95.51,40.51,6076.31,2025.44,4050.87
+figure-3-institutional,29,FG2B-P2,"University of Glasgow",15.00,28.65,13.65,2047.44,682.48,1364.96
+figure-3-institutional,29,FG2A-P3,"University of East Anglia",3.00,10.68,7.68,1152.19,384.06,768.12
+figure-3-institutional,29,FG2A-P2,"Royal Veterinary College",3.00,4.21,1.21,182.02,60.67,121.35
+figure-3-institutional,29,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,30,FG2B-P1,"Newcastle University",482.00,914.87,432.87,64930.32,21643.44,43286.88
+figure-3-institutional,30,FG1-P1,"King's College London",262.00,676.09,414.09,62113.02,20704.34,41408.68
+figure-3-institutional,30,FG3-C,"University of Bristol",249.00,535.44,286.44,42965.45,14321.82,28643.63
+figure-3-institutional,30,SYN1,"Cardiff University",247.00,576.99,329.99,49498.16,16499.39,32998.77
+figure-3-institutional,30,FG3-B,"University of Sheffield",222.00,476.11,254.11,38116.47,12705.49,25410.98
+figure-3-institutional,30,FG1-P2,"Oxford Brookes University",206.00,444.32,238.32,35747.70,11915.90,23831.80
+figure-3-institutional,30,FG2A-P1,"University of Surrey",120.00,212.68,92.68,13902.49,4634.16,9268.33
+figure-3-institutional,30,SYN2,"University of Manchester",108.00,391.63,283.63,42544.12,14181.37,28362.75
+figure-3-institutional,30,SYN3,"University of Wolverhampton",101.00,192.47,91.47,13720.43,4573.48,9146.96
+figure-3-institutional,30,SYN4,"University of Reading",85.00,196.00,111.00,16650.11,5550.04,11100.08
+figure-3-institutional,30,SYN5,"University of Liverpool",57.00,134.34,77.34,11600.72,3866.91,7733.81
+figure-3-institutional,30,SYN6,"University of Northumbria",55.00,95.10,40.10,6014.36,2004.79,4009.57
+figure-3-institutional,30,FG2B-P2,"University of Glasgow",15.00,28.97,13.97,2095.96,698.65,1397.31
+figure-3-institutional,30,FG2A-P3,"University of East Anglia",3.00,10.86,7.86,1179.66,393.22,786.44
+figure-3-institutional,30,FG2A-P2,"Royal Veterinary College",3.00,4.26,1.26,188.25,62.75,125.50
+figure-3-institutional,30,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,31,FG2B-P1,"Newcastle University",482.00,915.38,433.38,65006.61,21668.87,43337.74
+figure-3-institutional,31,FG1-P1,"King's College London",262.00,676.23,414.23,62135.22,20711.74,41423.48
+figure-3-institutional,31,FG3-C,"University of Bristol",249.00,538.59,289.59,43438.39,14479.46,28958.92
+figure-3-institutional,31,SYN1,"Cardiff University",247.00,579.18,332.18,49827.54,16609.18,33218.36
+figure-3-institutional,31,FG3-B,"University of Sheffield",222.00,476.93,254.93,38239.19,12746.40,25492.79
+figure-3-institutional,31,FG1-P2,"Oxford Brookes University",206.00,441.31,235.31,35296.86,11765.62,23531.24
+figure-3-institutional,31,FG2A-P1,"University of Surrey",120.00,211.96,91.96,13794.12,4598.04,9196.08
+figure-3-institutional,31,SYN2,"University of Manchester",108.00,391.23,283.23,42484.94,14161.65,28323.29
+figure-3-institutional,31,SYN3,"University of Wolverhampton",101.00,192.11,91.11,13666.74,4555.58,9111.16
+figure-3-institutional,31,SYN4,"University of Reading",85.00,195.50,110.50,16575.59,5525.20,11050.40
+figure-3-institutional,31,SYN5,"University of Liverpool",57.00,132.90,75.90,11384.52,3794.84,7589.68
+figure-3-institutional,31,SYN6,"University of Northumbria",55.00,94.55,39.55,5932.40,1977.47,3954.93
+figure-3-institutional,31,FG2B-P2,"University of Glasgow",15.00,28.91,13.91,2086.75,695.58,1391.16
+figure-3-institutional,31,FG2A-P3,"University of East Anglia",3.00,10.94,7.94,1190.47,396.82,793.64
+figure-3-institutional,31,FG2A-P2,"Royal Veterinary College",3.00,4.28,1.28,192.51,64.17,128.34
+figure-3-institutional,31,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,32,FG2B-P1,"Newcastle University",482.00,902.38,420.38,63057.22,21019.07,42038.15
+figure-3-institutional,32,FG1-P1,"King's College London",262.00,668.44,406.44,60966.28,20322.09,40644.19
+figure-3-institutional,32,FG3-C,"University of Bristol",249.00,525.13,276.13,41419.12,13806.37,27612.74
+figure-3-institutional,32,SYN1,"Cardiff University",247.00,570.44,323.44,48515.32,16171.77,32343.54
+figure-3-institutional,32,FG3-B,"University of Sheffield",222.00,466.92,244.92,36737.88,12245.96,24491.92
+figure-3-institutional,32,FG1-P2,"Oxford Brookes University",206.00,437.82,231.82,34773.20,11591.07,23182.13
+figure-3-institutional,32,FG2A-P1,"University of Surrey",120.00,208.64,88.64,13295.76,4431.92,8863.84
+figure-3-institutional,32,SYN2,"University of Manchester",108.00,384.57,276.57,41486.03,13828.68,27657.35
+figure-3-institutional,32,SYN3,"University of Wolverhampton",101.00,190.56,89.56,13433.80,4477.93,8955.87
+figure-3-institutional,32,SYN4,"University of Reading",85.00,192.62,107.62,16143.64,5381.21,10762.42
+figure-3-institutional,32,SYN5,"University of Liverpool",57.00,131.98,74.98,11247.34,3749.11,7498.22
+figure-3-institutional,32,SYN6,"University of Northumbria",55.00,93.28,38.28,5742.07,1914.02,3828.05
+figure-3-institutional,32,FG2B-P2,"University of Glasgow",15.00,28.60,13.60,2039.57,679.86,1359.72
+figure-3-institutional,32,FG2A-P3,"University of East Anglia",3.00,10.64,7.64,1146.35,382.12,764.23
+figure-3-institutional,32,FG2A-P2,"Royal Veterinary College",3.00,4.24,1.24,186.73,62.24,124.48
+figure-3-institutional,32,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,33,FG2B-P1,"Newcastle University",482.00,903.65,421.65,63247.16,21082.39,42164.77
+figure-3-institutional,33,FG1-P1,"King's College London",262.00,666.95,404.95,60743.15,20247.72,40495.43
+figure-3-institutional,33,FG3-C,"University of Bristol",249.00,522.22,273.22,40982.76,13660.92,27321.84
+figure-3-institutional,33,SYN1,"Cardiff University",247.00,568.60,321.60,48240.40,16080.13,32160.27
+figure-3-institutional,33,FG3-B,"University of Sheffield",222.00,467.32,245.32,36798.60,12266.20,24532.40
+figure-3-institutional,33,FG1-P2,"Oxford Brookes University",206.00,440.01,234.01,35101.18,11700.39,23400.78
+figure-3-institutional,33,FG2A-P1,"University of Surrey",120.00,207.03,87.03,13054.42,4351.47,8702.95
+figure-3-institutional,33,SYN2,"University of Manchester",108.00,383.77,275.77,41365.92,13788.64,27577.28
+figure-3-institutional,33,SYN3,"University of Wolverhampton",101.00,190.75,89.75,13462.63,4487.54,8975.09
+figure-3-institutional,33,SYN4,"University of Reading",85.00,192.27,107.27,16090.82,5363.61,10727.21
+figure-3-institutional,33,SYN5,"University of Liverpool",57.00,131.43,74.43,11164.04,3721.35,7442.70
+figure-3-institutional,33,SYN6,"University of Northumbria",55.00,93.06,38.06,5709.69,1903.23,3806.46
+figure-3-institutional,33,FG2B-P2,"University of Glasgow",15.00,29.05,14.05,2107.62,702.54,1405.08
+figure-3-institutional,33,FG2A-P3,"University of East Anglia",3.00,10.70,7.70,1155.21,385.07,770.14
+figure-3-institutional,33,FG2A-P2,"Royal Veterinary College",3.00,4.24,1.24,186.31,62.10,124.20
+figure-3-institutional,33,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,34,FG2B-P1,"Newcastle University",482.00,913.88,431.88,64781.87,21593.96,43187.91
+figure-3-institutional,34,FG1-P1,"King's College London",262.00,677.55,415.55,62332.87,20777.62,41555.24
+figure-3-institutional,34,FG3-C,"University of Bristol",249.00,529.10,280.10,42014.32,14004.77,28009.55
+figure-3-institutional,34,SYN1,"Cardiff University",247.00,576.37,329.37,49404.96,16468.32,32936.64
+figure-3-institutional,34,FG3-B,"University of Sheffield",222.00,473.92,251.92,37787.28,12595.76,25191.52
+figure-3-institutional,34,FG1-P2,"Oxford Brookes University",206.00,449.30,243.30,36494.42,12164.81,24329.61
+figure-3-institutional,34,FG2A-P1,"University of Surrey",120.00,209.96,89.96,13493.76,4497.92,8995.84
+figure-3-institutional,34,SYN2,"University of Manchester",108.00,392.50,284.50,42674.86,14224.95,28449.90
+figure-3-institutional,34,SYN3,"University of Wolverhampton",101.00,193.99,92.99,13948.56,4649.52,9299.04
+figure-3-institutional,34,SYN4,"University of Reading",85.00,195.52,110.52,16578.27,5526.09,11052.18
+figure-3-institutional,34,SYN5,"University of Liverpool",57.00,134.54,77.54,11631.17,3877.06,7754.11
+figure-3-institutional,34,SYN6,"University of Northumbria",55.00,93.67,38.67,5799.76,1933.25,3866.50
+figure-3-institutional,34,FG2B-P2,"University of Glasgow",15.00,29.30,14.30,2144.93,714.98,1429.95
+figure-3-institutional,34,FG2A-P3,"University of East Anglia",3.00,10.75,7.75,1161.91,387.30,774.60
+figure-3-institutional,34,FG2A-P2,"Royal Veterinary College",3.00,4.31,1.31,195.95,65.32,130.63
+figure-3-institutional,34,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,35,FG2B-P1,"Newcastle University",482.00,904.94,422.94,63441.40,21147.13,42294.26
+figure-3-institutional,35,FG1-P1,"King's College London",262.00,666.00,404.00,60599.33,20199.78,40399.55
+figure-3-institutional,35,FG3-C,"University of Bristol",249.00,520.49,271.49,40724.24,13574.75,27149.49
+figure-3-institutional,35,SYN1,"Cardiff University",247.00,566.17,319.17,47876.11,15958.70,31917.41
+figure-3-institutional,35,FG3-B,"University of Sheffield",222.00,461.87,239.87,35980.48,11993.49,23986.99
+figure-3-institutional,35,FG1-P2,"Oxford Brookes University",206.00,444.42,238.42,35762.78,11920.93,23841.85
+figure-3-institutional,35,FG2A-P1,"University of Surrey",120.00,205.28,85.28,12792.27,4264.09,8528.18
+figure-3-institutional,35,SYN2,"University of Manchester",108.00,385.57,277.57,41635.23,13878.41,27756.82
+figure-3-institutional,35,SYN3,"University of Wolverhampton",101.00,191.05,90.05,13507.41,4502.47,9004.94
+figure-3-institutional,35,SYN4,"University of Reading",85.00,192.75,107.75,16163.23,5387.74,10775.49
+figure-3-institutional,35,SYN5,"University of Liverpool",57.00,132.08,75.08,11261.69,3753.90,7507.80
+figure-3-institutional,35,SYN6,"University of Northumbria",55.00,92.87,37.87,5680.74,1893.58,3787.16
+figure-3-institutional,35,FG2B-P2,"University of Glasgow",15.00,28.55,13.55,2032.35,677.45,1354.90
+figure-3-institutional,35,FG2A-P3,"University of East Anglia",3.00,10.55,7.55,1132.75,377.58,755.17
+figure-3-institutional,35,FG2A-P2,"Royal Veterinary College",3.00,4.34,1.34,201.45,67.15,134.30
+figure-3-institutional,35,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,36,FG2B-P1,"Newcastle University",482.00,915.80,433.80,65069.54,21689.85,43379.69
+figure-3-institutional,36,FG1-P1,"King's College London",262.00,674.70,412.70,61904.82,20634.94,41269.88
+figure-3-institutional,36,FG3-C,"University of Bristol",249.00,529.58,280.58,42086.82,14028.94,28057.88
+figure-3-institutional,36,SYN1,"Cardiff University",247.00,574.78,327.78,49167.63,16389.21,32778.42
+figure-3-institutional,36,FG3-B,"University of Sheffield",222.00,468.16,246.16,36924.18,12308.06,24616.12
+figure-3-institutional,36,FG1-P2,"Oxford Brookes University",206.00,452.39,246.39,36958.72,12319.57,24639.15
+figure-3-institutional,36,FG2A-P1,"University of Surrey",120.00,209.25,89.25,13388.04,4462.68,8925.36
+figure-3-institutional,36,SYN2,"University of Manchester",108.00,390.68,282.68,42402.34,14134.11,28268.23
+figure-3-institutional,36,SYN3,"University of Wolverhampton",101.00,194.41,93.41,14011.62,4670.54,9341.08
+figure-3-institutional,36,SYN4,"University of Reading",85.00,196.67,111.67,16750.11,5583.37,11166.74
+figure-3-institutional,36,SYN5,"University of Liverpool",57.00,134.66,77.66,11649.71,3883.24,7766.48
+figure-3-institutional,36,SYN6,"University of Northumbria",55.00,94.35,39.35,5902.38,1967.46,3934.92
+figure-3-institutional,36,FG2B-P2,"University of Glasgow",15.00,28.98,13.98,2096.47,698.82,1397.65
+figure-3-institutional,36,FG2A-P3,"University of East Anglia",3.00,10.77,7.77,1166.23,388.74,777.49
+figure-3-institutional,36,FG2A-P2,"Royal Veterinary College",3.00,4.30,1.30,195.51,65.17,130.34
+figure-3-institutional,36,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,37,FG2B-P1,"Newcastle University",482.00,909.97,427.97,64195.57,21398.52,42797.05
+figure-3-institutional,37,FG1-P1,"King's College London",262.00,669.15,407.15,61071.82,20357.27,40714.55
+figure-3-institutional,37,FG3-C,"University of Bristol",249.00,531.60,282.60,42389.31,14129.77,28259.54
+figure-3-institutional,37,SYN1,"Cardiff University",247.00,572.66,325.66,48849.02,16283.01,32566.01
+figure-3-institutional,37,FG3-B,"University of Sheffield",222.00,466.32,244.32,36647.85,12215.95,24431.90
+figure-3-institutional,37,FG1-P2,"Oxford Brookes University",206.00,452.81,246.81,37021.62,12340.54,24681.08
+figure-3-institutional,37,FG2A-P1,"University of Surrey",120.00,210.85,90.85,13626.86,4542.29,9084.57
+figure-3-institutional,37,SYN2,"University of Manchester",108.00,388.52,280.52,42077.35,14025.78,28051.57
+figure-3-institutional,37,SYN3,"University of Wolverhampton",101.00,195.19,94.19,14128.12,4709.37,9418.75
+figure-3-institutional,37,SYN4,"University of Reading",85.00,196.68,111.68,16751.41,5583.80,11167.61
+figure-3-institutional,37,SYN5,"University of Liverpool",57.00,135.79,78.79,11819.15,3939.72,7879.43
+figure-3-institutional,37,SYN6,"University of Northumbria",55.00,94.51,39.51,5926.99,1975.66,3951.33
+figure-3-institutional,37,FG2B-P2,"University of Glasgow",15.00,29.04,14.04,2106.55,702.18,1404.37
+figure-3-institutional,37,FG2A-P3,"University of East Anglia",3.00,10.77,7.77,1165.47,388.49,776.98
+figure-3-institutional,37,FG2A-P2,"Royal Veterinary College",3.00,4.30,1.30,195.28,65.09,130.19
+figure-3-institutional,37,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,38,FG2B-P1,"Newcastle University",482.00,915.30,433.30,64995.57,21665.19,43330.38
+figure-3-institutional,38,FG1-P1,"King's College London",262.00,666.96,404.96,60744.50,20248.17,40496.33
+figure-3-institutional,38,FG3-C,"University of Bristol",249.00,532.16,283.16,42474.35,14158.12,28316.24
+figure-3-institutional,38,SYN1,"Cardiff University",247.00,572.35,325.35,48801.75,16267.25,32534.50
+figure-3-institutional,38,FG3-B,"University of Sheffield",222.00,467.54,245.54,36830.91,12276.97,24553.94
+figure-3-institutional,38,FG1-P2,"Oxford Brookes University",206.00,450.04,244.04,36605.69,12201.90,24403.79
+figure-3-institutional,38,FG2A-P1,"University of Surrey",120.00,212.36,92.36,13853.89,4617.96,9235.93
+figure-3-institutional,38,SYN2,"University of Manchester",108.00,387.99,279.99,41998.43,13999.48,27998.96
+figure-3-institutional,38,SYN3,"University of Wolverhampton",101.00,195.17,94.17,14126.21,4708.74,9417.47
+figure-3-institutional,38,SYN4,"University of Reading",85.00,196.27,111.27,16689.94,5563.31,11126.63
+figure-3-institutional,38,SYN5,"University of Liverpool",57.00,136.00,79.00,11850.46,3950.15,7900.31
+figure-3-institutional,38,SYN6,"University of Northumbria",55.00,94.23,39.23,5883.77,1961.26,3922.51
+figure-3-institutional,38,FG2B-P2,"University of Glasgow",15.00,29.00,14.00,2100.08,700.03,1400.05
+figure-3-institutional,38,FG2A-P3,"University of East Anglia",3.00,10.73,7.73,1160.11,386.70,773.40
+figure-3-institutional,38,FG2A-P2,"Royal Veterinary College",3.00,4.34,1.34,200.46,66.82,133.64
+figure-3-institutional,38,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,39,FG2B-P1,"Newcastle University",482.00,913.88,431.88,64781.36,21593.79,43187.57
+figure-3-institutional,39,FG1-P1,"King's College London",262.00,669.08,407.08,61062.10,20354.03,40708.07
+figure-3-institutional,39,FG3-C,"University of Bristol",249.00,533.69,284.69,42703.38,14234.46,28468.92
+figure-3-institutional,39,SYN1,"Cardiff University",247.00,572.91,325.91,48885.79,16295.26,32590.53
+figure-3-institutional,39,FG3-B,"University of Sheffield",222.00,470.14,248.14,37220.30,12406.77,24813.53
+figure-3-institutional,39,FG1-P2,"Oxford Brookes University",206.00,448.20,242.20,36330.66,12110.22,24220.44
+figure-3-institutional,39,FG2A-P1,"University of Surrey",120.00,211.25,91.25,13688.22,4562.74,9125.48
+figure-3-institutional,39,SYN2,"University of Manchester",108.00,386.08,278.08,41712.02,13904.01,27808.02
+figure-3-institutional,39,SYN3,"University of Wolverhampton",101.00,195.14,94.14,14121.40,4707.13,9414.27
+figure-3-institutional,39,SYN4,"University of Reading",85.00,196.67,111.67,16750.53,5583.51,11167.02
+figure-3-institutional,39,SYN5,"University of Liverpool",57.00,136.21,79.21,11881.03,3960.34,7920.69
+figure-3-institutional,39,SYN6,"University of Northumbria",55.00,94.00,39.00,5850.53,1950.18,3900.35
+figure-3-institutional,39,FG2B-P2,"University of Glasgow",15.00,29.11,14.11,2117.25,705.75,1411.50
+figure-3-institutional,39,FG2A-P3,"University of East Anglia",3.00,10.61,7.61,1140.78,380.26,760.52
+figure-3-institutional,39,FG2A-P2,"Royal Veterinary College",3.00,4.32,1.32,198.21,66.07,132.14
+figure-3-institutional,39,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,40,FG2B-P1,"Newcastle University",482.00,903.09,421.09,63164.16,21054.72,42109.44
+figure-3-institutional,40,FG1-P1,"King's College London",262.00,657.43,395.43,59315.10,19771.70,39543.40
+figure-3-institutional,40,FG3-C,"University of Bristol",249.00,524.61,275.61,41341.05,13780.35,27560.70
+figure-3-institutional,40,SYN1,"Cardiff University",247.00,563.77,316.77,47515.28,15838.43,31676.86
+figure-3-institutional,40,FG3-B,"University of Sheffield",222.00,462.95,240.95,36142.87,12047.62,24095.25
+figure-3-institutional,40,FG1-P2,"Oxford Brookes University",206.00,438.76,232.76,34913.28,11637.76,23275.52
+figure-3-institutional,40,FG2A-P1,"University of Surrey",120.00,207.98,87.98,13196.38,4398.79,8797.58
+figure-3-institutional,40,SYN2,"University of Manchester",108.00,383.16,275.16,41273.91,13757.97,27515.94
+figure-3-institutional,40,SYN3,"University of Wolverhampton",101.00,192.62,91.62,13743.28,4581.09,9162.18
+figure-3-institutional,40,SYN4,"University of Reading",85.00,192.97,107.97,16196.15,5398.72,10797.43
+figure-3-institutional,40,SYN5,"University of Liverpool",57.00,133.79,76.79,11518.80,3839.60,7679.20
+figure-3-institutional,40,SYN6,"University of Northumbria",55.00,92.81,37.81,5671.02,1890.34,3780.68
+figure-3-institutional,40,FG2B-P2,"University of Glasgow",15.00,28.49,13.49,2023.89,674.63,1349.26
+figure-3-institutional,40,FG2A-P3,"University of East Anglia",3.00,10.43,7.43,1113.82,371.27,742.55
+figure-3-institutional,40,FG2A-P2,"Royal Veterinary College",3.00,4.17,1.17,175.40,58.47,116.93
+figure-3-institutional,40,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,41,FG2B-P1,"Newcastle University",482.00,916.13,434.13,65120.07,21706.69,43413.38
+figure-3-institutional,41,FG1-P1,"King's College London",262.00,666.17,404.17,60625.13,20208.38,40416.75
+figure-3-institutional,41,FG3-C,"University of Bristol",249.00,530.72,281.72,42258.60,14086.20,28172.40
+figure-3-institutional,41,SYN1,"Cardiff University",247.00,569.26,322.26,48339.54,16113.18,32226.36
+figure-3-institutional,41,FG3-B,"University of Sheffield",222.00,471.87,249.87,37480.99,12493.66,24987.33
+figure-3-institutional,41,FG1-P2,"Oxford Brookes University",206.00,446.80,240.80,36120.03,12040.01,24080.02
+figure-3-institutional,41,FG2A-P1,"University of Surrey",120.00,209.83,89.83,13473.97,4491.32,8982.65
+figure-3-institutional,41,SYN2,"University of Manchester",108.00,390.99,282.99,42448.03,14149.34,28298.69
+figure-3-institutional,41,SYN3,"University of Wolverhampton",101.00,196.56,95.56,14333.71,4777.90,9555.81
+figure-3-institutional,41,SYN4,"University of Reading",85.00,195.78,110.78,16617.45,5539.15,11078.30
+figure-3-institutional,41,SYN5,"University of Liverpool",57.00,135.90,78.90,11834.89,3944.96,7889.93
+figure-3-institutional,41,SYN6,"University of Northumbria",55.00,94.07,39.07,5860.40,1953.47,3906.93
+figure-3-institutional,41,FG2B-P2,"University of Glasgow",15.00,29.11,14.11,2117.02,705.67,1411.35
+figure-3-institutional,41,FG2A-P3,"University of East Anglia",3.00,10.86,7.86,1179.59,393.20,786.40
+figure-3-institutional,41,FG2A-P2,"Royal Veterinary College",3.00,4.22,1.22,182.64,60.88,121.76
+figure-3-institutional,41,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,42,FG2B-P1,"Newcastle University",482.00,901.79,419.79,62968.60,20989.53,41979.07
+figure-3-institutional,42,FG1-P1,"King's College London",262.00,657.31,395.31,59295.96,19765.32,39530.64
+figure-3-institutional,42,FG3-C,"University of Bristol",249.00,525.63,276.63,41494.52,13831.51,27663.01
+figure-3-institutional,42,SYN1,"Cardiff University",247.00,557.81,310.81,46621.92,15540.64,31081.28
+figure-3-institutional,42,FG3-B,"University of Sheffield",222.00,463.48,241.48,36221.30,12073.77,24147.54
+figure-3-institutional,42,FG1-P2,"Oxford Brookes University",206.00,439.07,233.07,34961.14,11653.71,23307.43
+figure-3-institutional,42,FG2A-P1,"University of Surrey",120.00,204.30,84.30,12644.47,4214.82,8429.65
+figure-3-institutional,42,SYN2,"University of Manchester",108.00,382.33,274.33,41148.95,13716.32,27432.63
+figure-3-institutional,42,SYN3,"University of Wolverhampton",101.00,193.85,92.85,13927.57,4642.52,9285.05
+figure-3-institutional,42,SYN4,"University of Reading",85.00,192.14,107.14,16070.50,5356.83,10713.67
+figure-3-institutional,42,SYN5,"University of Liverpool",57.00,133.24,76.24,11435.42,3811.81,7623.61
+figure-3-institutional,42,SYN6,"University of Northumbria",55.00,92.86,37.86,5679.55,1893.18,3786.37
+figure-3-institutional,42,FG2B-P2,"University of Glasgow",15.00,28.84,13.84,2076.53,692.18,1384.36
+figure-3-institutional,42,FG2A-P3,"University of East Anglia",3.00,10.62,7.62,1142.69,380.90,761.79
+figure-3-institutional,42,FG2A-P2,"Royal Veterinary College",3.00,4.17,1.17,175.20,58.40,116.80
+figure-3-institutional,42,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,43,FG2B-P1,"Newcastle University",482.00,916.42,434.42,65162.40,21720.80,43441.60
+figure-3-institutional,43,FG1-P1,"King's College London",262.00,666.83,404.83,60725.22,20241.74,40483.48
+figure-3-institutional,43,FG3-C,"University of Bristol",249.00,532.70,283.70,42555.75,14185.25,28370.50
+figure-3-institutional,43,SYN1,"Cardiff University",247.00,569.44,322.44,48366.01,16122.00,32244.01
+figure-3-institutional,43,FG3-B,"University of Sheffield",222.00,472.76,250.76,37613.57,12537.86,25075.71
+figure-3-institutional,43,FG1-P2,"Oxford Brookes University",206.00,446.34,240.34,36051.25,12017.08,24034.17
+figure-3-institutional,43,FG2A-P1,"University of Surrey",120.00,207.59,87.59,13137.93,4379.31,8758.62
+figure-3-institutional,43,SYN2,"University of Manchester",108.00,392.27,284.27,42640.74,14213.58,28427.16
+figure-3-institutional,43,SYN3,"University of Wolverhampton",101.00,196.31,95.31,14295.87,4765.29,9530.58
+figure-3-institutional,43,SYN4,"University of Reading",85.00,196.94,111.94,16790.31,5596.77,11193.54
+figure-3-institutional,43,SYN5,"University of Liverpool",57.00,135.46,78.46,11768.74,3922.91,7845.83
+figure-3-institutional,43,SYN6,"University of Northumbria",55.00,94.79,39.79,5967.93,1989.31,3978.62
+figure-3-institutional,43,FG2B-P2,"University of Glasgow",15.00,29.02,14.02,2102.70,700.90,1401.80
+figure-3-institutional,43,FG2A-P3,"University of East Anglia",3.00,10.89,7.89,1183.90,394.63,789.27
+figure-3-institutional,43,FG2A-P2,"Royal Veterinary College",3.00,4.25,1.25,188.07,62.69,125.38
+figure-3-institutional,43,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,44,FG2B-P1,"Newcastle University",482.00,913.26,431.26,64688.61,21562.87,43125.74
+figure-3-institutional,44,FG1-P1,"King's College London",262.00,657.66,395.66,59349.43,19783.14,39566.29
+figure-3-institutional,44,FG3-C,"University of Bristol",249.00,528.87,279.87,41979.88,13993.29,27986.59
+figure-3-institutional,44,SYN1,"Cardiff University",247.00,562.16,315.16,47273.71,15757.90,31515.80
+figure-3-institutional,44,FG3-B,"University of Sheffield",222.00,466.60,244.60,36690.20,12230.07,24460.13
+figure-3-institutional,44,FG1-P2,"Oxford Brookes University",206.00,443.31,237.31,35595.77,11865.26,23730.51
+figure-3-institutional,44,FG2A-P1,"University of Surrey",120.00,203.23,83.23,12484.74,4161.58,8323.16
+figure-3-institutional,44,SYN2,"University of Manchester",108.00,387.20,279.20,41880.10,13960.03,27920.06
+figure-3-institutional,44,SYN3,"University of Wolverhampton",101.00,195.19,94.19,14128.61,4709.54,9419.07
+figure-3-institutional,44,SYN4,"University of Reading",85.00,194.67,109.67,16450.50,5483.50,10967.00
+figure-3-institutional,44,SYN5,"University of Liverpool",57.00,134.13,77.13,11570.01,3856.67,7713.34
+figure-3-institutional,44,SYN6,"University of Northumbria",55.00,93.35,38.35,5752.04,1917.35,3834.69
+figure-3-institutional,44,FG2B-P2,"University of Glasgow",15.00,28.36,13.36,2004.49,668.16,1336.33
+figure-3-institutional,44,FG2A-P3,"University of East Anglia",3.00,10.77,7.77,1164.78,388.26,776.52
+figure-3-institutional,44,FG2A-P2,"Royal Veterinary College",3.00,4.22,1.22,183.19,61.06,122.13
+figure-3-institutional,44,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,45,FG2B-P1,"Newcastle University",482.00,923.29,441.29,66193.07,22064.36,44128.71
+figure-3-institutional,45,FG1-P1,"King's College London",262.00,666.71,404.71,60706.19,20235.40,40470.79
+figure-3-institutional,45,FG3-C,"University of Bristol",249.00,536.21,287.21,43081.78,14360.59,28721.18
+figure-3-institutional,45,SYN1,"Cardiff University",247.00,568.08,321.08,48162.48,16054.16,32108.32
+figure-3-institutional,45,FG3-B,"University of Sheffield",222.00,466.35,244.35,36652.70,12217.57,24435.14
+figure-3-institutional,45,FG1-P2,"Oxford Brookes University",206.00,450.11,244.11,36616.33,12205.44,24410.89
+figure-3-institutional,45,FG2A-P1,"University of Surrey",120.00,206.06,86.06,12908.26,4302.75,8605.51
+figure-3-institutional,45,SYN2,"University of Manchester",108.00,396.01,288.01,43201.45,14400.48,28800.97
+figure-3-institutional,45,SYN3,"University of Wolverhampton",101.00,197.00,96.00,14399.79,4799.93,9599.86
+figure-3-institutional,45,SYN4,"University of Reading",85.00,196.59,111.59,16738.93,5579.64,11159.29
+figure-3-institutional,45,SYN5,"University of Liverpool",57.00,136.05,79.05,11857.28,3952.43,7904.86
+figure-3-institutional,45,SYN6,"University of Northumbria",55.00,93.90,38.90,5834.86,1944.95,3889.91
+figure-3-institutional,45,FG2B-P2,"University of Glasgow",15.00,28.64,13.64,2046.64,682.21,1364.43
+figure-3-institutional,45,FG2A-P3,"University of East Anglia",3.00,11.10,8.10,1214.53,404.84,809.68
+figure-3-institutional,45,FG2A-P2,"Royal Veterinary College",3.00,4.28,1.28,192.08,64.03,128.05
+figure-3-institutional,45,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,46,FG2B-P1,"Newcastle University",482.00,924.47,442.47,66370.87,22123.62,44247.24
+figure-3-institutional,46,FG1-P1,"King's College London",262.00,668.43,406.43,60964.26,20321.42,40642.84
+figure-3-institutional,46,FG3-C,"University of Bristol",249.00,536.51,287.51,43127.05,14375.68,28751.37
+figure-3-institutional,46,SYN1,"Cardiff University",247.00,569.60,322.60,48389.77,16129.92,32259.85
+figure-3-institutional,46,FG3-B,"University of Sheffield",222.00,469.27,247.27,37091.24,12363.75,24727.49
+figure-3-institutional,46,FG1-P2,"Oxford Brookes University",206.00,447.97,241.97,36296.24,12098.75,24197.50
+figure-3-institutional,46,FG2A-P1,"University of Surrey",120.00,204.81,84.81,12722.22,4240.74,8481.48
+figure-3-institutional,46,SYN2,"University of Manchester",108.00,395.75,287.75,43163.19,14387.73,28775.46
+figure-3-institutional,46,SYN3,"University of Wolverhampton",101.00,196.17,95.17,14275.79,4758.60,9517.19
+figure-3-institutional,46,SYN4,"University of Reading",85.00,196.22,111.22,16683.60,5561.20,11122.40
+figure-3-institutional,46,SYN5,"University of Liverpool",57.00,135.38,78.38,11757.16,3919.05,7838.10
+figure-3-institutional,46,SYN6,"University of Northumbria",55.00,93.52,38.52,5778.45,1926.15,3852.30
+figure-3-institutional,46,FG2B-P2,"University of Glasgow",15.00,28.66,13.66,2048.37,682.79,1365.58
+figure-3-institutional,46,FG2A-P3,"University of East Anglia",3.00,10.85,7.85,1178.09,392.70,785.39
+figure-3-institutional,46,FG2A-P2,"Royal Veterinary College",3.00,4.27,1.27,190.52,63.51,127.01
+figure-3-institutional,46,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,47,FG2B-P1,"Newcastle University",482.00,917.91,435.91,65387.16,21795.72,43591.44
+figure-3-institutional,47,FG1-P1,"King's College London",262.00,665.44,403.44,60515.53,20171.84,40343.69
+figure-3-institutional,47,FG3-C,"University of Bristol",249.00,534.45,285.45,42817.60,14272.53,28545.06
+figure-3-institutional,47,SYN1,"Cardiff University",247.00,568.71,321.71,48256.23,16085.41,32170.82
+figure-3-institutional,47,FG3-B,"University of Sheffield",222.00,469.29,247.29,37094.00,12364.67,24729.34
+figure-3-institutional,47,FG1-P2,"Oxford Brookes University",206.00,447.59,241.59,36238.83,12079.61,24159.22
+figure-3-institutional,47,FG2A-P1,"University of Surrey",120.00,203.98,83.98,12597.51,4199.17,8398.34
+figure-3-institutional,47,SYN2,"University of Manchester",108.00,395.00,287.00,43050.66,14350.22,28700.44
+figure-3-institutional,47,SYN3,"University of Wolverhampton",101.00,195.21,94.21,14132.16,4710.72,9421.44
+figure-3-institutional,47,SYN4,"University of Reading",85.00,197.65,112.65,16898.00,5632.67,11265.34
+figure-3-institutional,47,SYN5,"University of Liverpool",57.00,135.76,78.76,11813.62,3937.87,7875.75
+figure-3-institutional,47,SYN6,"University of Northumbria",55.00,93.46,38.46,5768.37,1922.79,3845.58
+figure-3-institutional,47,FG2B-P2,"University of Glasgow",15.00,28.79,13.79,2068.88,689.63,1379.25
+figure-3-institutional,47,FG2A-P3,"University of East Anglia",3.00,10.88,7.88,1182.54,394.18,788.36
+figure-3-institutional,47,FG2A-P2,"Royal Veterinary College",3.00,4.24,1.24,185.96,61.99,123.97
+figure-3-institutional,47,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,48,FG2B-P1,"Newcastle University",482.00,903.32,421.32,63198.66,21066.22,42132.44
+figure-3-institutional,48,FG1-P1,"King's College London",262.00,653.11,391.11,58665.76,19555.25,39110.51
+figure-3-institutional,48,FG3-C,"University of Bristol",249.00,525.29,276.29,41442.90,13814.30,27628.60
+figure-3-institutional,48,SYN1,"Cardiff University",247.00,558.37,311.37,46704.77,15568.26,31136.51
+figure-3-institutional,48,FG3-B,"University of Sheffield",222.00,464.56,242.56,36384.23,12128.08,24256.15
+figure-3-institutional,48,FG1-P2,"Oxford Brookes University",206.00,440.55,234.55,35183.19,11727.73,23455.46
+figure-3-institutional,48,FG2A-P1,"University of Surrey",120.00,200.95,80.95,12143.21,4047.74,8095.47
+figure-3-institutional,48,SYN2,"University of Manchester",108.00,388.43,280.43,42064.69,14021.56,28043.12
+figure-3-institutional,48,SYN3,"University of Wolverhampton",101.00,192.07,91.07,13660.72,4553.57,9107.14
+figure-3-institutional,48,SYN4,"University of Reading",85.00,194.27,109.27,16390.64,5463.55,10927.09
+figure-3-institutional,48,SYN5,"University of Liverpool",57.00,133.33,76.33,11450.02,3816.67,7633.35
+figure-3-institutional,48,SYN6,"University of Northumbria",55.00,91.94,36.94,5540.72,1846.91,3693.81
+figure-3-institutional,48,FG2B-P2,"University of Glasgow",15.00,28.33,13.33,1999.25,666.42,1332.83
+figure-3-institutional,48,FG2A-P3,"University of East Anglia",3.00,10.48,7.48,1122.41,374.14,748.27
+figure-3-institutional,48,FG2A-P2,"Royal Veterinary College",3.00,4.22,1.22,183.34,61.11,122.23
+figure-3-institutional,48,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
+figure-3-institutional,49,FG2B-P1,"Newcastle University",482.00,913.87,431.87,64781.13,21593.71,43187.42
+figure-3-institutional,49,FG1-P1,"King's College London",262.00,664.81,402.81,60421.66,20140.55,40281.10
+figure-3-institutional,49,FG3-C,"University of Bristol",249.00,536.32,287.32,43098.57,14366.19,28732.38
+figure-3-institutional,49,SYN1,"Cardiff University",247.00,568.46,321.46,48219.73,16073.24,32146.48
+figure-3-institutional,49,FG3-B,"University of Sheffield",222.00,474.43,252.43,37863.87,12621.29,25242.58
+figure-3-institutional,49,FG1-P2,"Oxford Brookes University",206.00,450.54,244.54,36681.59,12227.20,24454.40
+figure-3-institutional,49,FG2A-P1,"University of Surrey",120.00,203.98,83.98,12597.74,4199.25,8398.49
+figure-3-institutional,49,SYN2,"University of Manchester",108.00,396.62,288.62,43293.05,14431.02,28862.03
+figure-3-institutional,49,SYN3,"University of Wolverhampton",101.00,195.61,94.61,14191.59,4730.53,9461.06
+figure-3-institutional,49,SYN4,"University of Reading",85.00,197.88,112.88,16931.34,5643.78,11287.56
+figure-3-institutional,49,SYN5,"University of Liverpool",57.00,135.04,78.04,11706.27,3902.09,7804.18
+figure-3-institutional,49,SYN6,"University of Northumbria",55.00,93.79,38.79,5818.95,1939.65,3879.30
+figure-3-institutional,49,FG2B-P2,"University of Glasgow",15.00,28.57,13.57,2034.77,678.26,1356.51
+figure-3-institutional,49,FG2A-P3,"University of East Anglia",3.00,10.66,7.66,1148.79,382.93,765.86
+figure-3-institutional,49,FG2A-P2,"Royal Veterinary College",3.00,4.30,1.30,195.55,65.18,130.36
+figure-3-institutional,49,FG3-A,"University of Aberdeen",0.00,0.00,0.00,0.00,0.00,0.00
