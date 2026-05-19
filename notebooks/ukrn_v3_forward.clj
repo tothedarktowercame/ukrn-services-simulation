@@ -80,15 +80,25 @@
      :latent (* pD-low pA-high)
      :mismatch (* pD-low pA-low)}))
 
+(defn- operational-capability-specs
+  []
+  (remove #(= :meta-monitor (:activation-mode %))
+          sub/ukrns-capabilities))
+
+(defn- operational-ukrns-cap-state
+  [ukrns-cap-state]
+  (dissoc ukrns-cap-state :r-a-attention))
+
 (defn- capability-portfolio-fraction-online
   [ukrns-cap-state]
-  (let [total (double (count sub/ukrns-capabilities))
-        online (double (count (filter pos? (vals ukrns-cap-state))))]
+  (let [operational-state (operational-ukrns-cap-state ukrns-cap-state)
+        total (double (count (operational-capability-specs)))
+        online (double (count (filter pos? (vals operational-state))))]
     (if (zero? total) 0.0 (/ online total))))
 
 (defn- facet-emphasis-coverage
   [ukrns-cap-state emphasized-facet]
-  (let [active-cap-ids (->> ukrns-cap-state
+  (let [active-cap-ids (->> (operational-ukrns-cap-state ukrns-cap-state)
                             (filter (fn [[_ depth]] (pos? depth)))
                             (map first)
                             vec)

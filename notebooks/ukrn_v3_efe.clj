@@ -430,7 +430,8 @@
    routing to baseline creates a permanent no-offer deadlock."
   [baseline pop]
   (let [candidate (normalized-candidate baseline)
-        online-count (count (filter pos? (vals (:ukrns-capabilities pop))))]
+        online-count (count (filter pos? (vals (dissoc (:ukrns-capabilities pop)
+                                                       :r-a-attention))))]
     (or (:promote candidate)
         (pos? online-count))))
 
