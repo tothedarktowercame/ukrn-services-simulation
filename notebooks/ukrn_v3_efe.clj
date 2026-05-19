@@ -382,8 +382,61 @@
      :middle (if (= band :middle) {:candidate candidate} baseline)
      :thin (if (= band :thin) {:candidate candidate} baseline)}))
 
-(defn score-candidate-belief-aware
-  "Compose belief-aware HO-05/06/07/08 terms with lambda weighting.
+(def ^:private score-breakdown-keys
+  [:raw-risk
+   :raw-ambiguity
+   :raw-pattern-efe
+   :raw-priority-alignment
+   :risk
+   :ambiguity
+   :pattern-efe
+   :budget-feasibility-penalty
+   :budget-at-risk-count
+   :priority-alignment
+   :G])
+
+(defn zero-score-breakdown
+  "Neutral score contribution, used for no-op evaluators and composite folds."
+  [candidate]
+  {:candidate (normalized-candidate candidate)
+   :raw-risk 0.0
+   :raw-ambiguity 0.0
+   :raw-pattern-efe 0.0
+   :raw-priority-alignment 0.0
+   :risk 0.0
+   :ambiguity 0.0
+   :pattern-efe 0.0
+   :budget-feasibility-penalty 0.0
+   :budget-at-risk-count 0
+   :budget-feasibility-trace []
+   :priority-alignment 0.0
+   :G 0.0})
+
+(defn- default-band-institutions
+  [pop band]
+  (dyn/institutions-in-band pop band))
+
+(defn- sum-score-breakdowns
+  [candidate contributions]
+  (let [candidate' (normalized-candidate candidate)
+        zero (zero-score-breakdown candidate')
+        summed (reduce (fn [acc contribution]
+                         (reduce (fn [a k]
+                                   (update a k (fnil + 0.0)
+                                           (double (or (get contribution k) 0.0))))
+                                 acc
+                                 score-breakdown-keys))
+                       zero
+                       contributions)]
+    (assoc summed
+           :budget-at-risk-count (int (or (:budget-at-risk-count summed) 0))
+           :budget-feasibility-trace (vec (mapcat :budget-feasibility-trace contributions))
+           :evaluator-contributions (vec contributions)
+           :eval-locus-composite-rule :sum
+           :no-op? (every? :no-op? contributions))))
+
+(defn score-candidate-central-contribution
+  "Compose belief-aware HO-05/06/07/08 terms for one evaluator contribution.
 
    Requires the target band via candidate :band or opts :band.
    Returns {:candidate :risk :ambiguity :pattern-efe :budget-feasibility-penalty
@@ -400,7 +453,8 @@
           seed (long (or (:seed opts') 42))
           band-actions (default-band-actions candidate' band)
           next-state-distribution (forward/predict-engagement-step pop ext-state seed opts' band-actions)
-          band-insts (dyn/institutions-in-band pop band)
+          band-insts (or (:band-institutions opts')
+                         (default-band-institutions pop band))
           raw-risk (risk-term-v3 next-state-distribution band-insts opts')
           raw-ambiguity (ambiguity-term-v3 next-state-distribution band-insts opts')
           budget-assessment (if (get opts' :include-budget-feasibility? true)
@@ -434,6 +488,8 @@
           budget-penalty (:budget-feasibility-penalty budget-assessment)
           G (+ risk ambiguity pattern-efe budget-penalty (- priority-alignment))]
       {:candidate candidate'
+       :evaluator-id (or (:evaluator-id opts') :ukrn-s-central)
+       :eval-locus (or (:eval-locus opts') :ukrn-s-central)
        :raw-risk raw-risk
        :raw-ambiguity raw-ambiguity
        :raw-pattern-efe raw-pattern-efe
@@ -446,6 +502,39 @@
        :budget-feasibility-trace (:budget-feasibility-trace budget-assessment)
        :priority-alignment priority-alignment
        :G G})))
+
+(defn score-candidate-belief-aware
+  "Compose belief-aware HO-05/06/07/08 terms with evaluator-locus support.
+
+   With no explicit evaluators, preserves the single central evaluator path.
+   With evaluator maps supplied in opts :evaluators, each evaluator contributes
+   a score breakdown and the composite is the sum over contributions."
+  [candidate pop ext-state opts]
+  (let [candidate' (normalized-candidate candidate)
+        evaluators (seq (:evaluators opts))]
+    (if-not evaluators
+      (score-candidate-central-contribution candidate' pop ext-state opts)
+      (let [composite-rule (or (:eval-locus-composite-rule opts) :sum)
+            contributions (mapv (fn [{:keys [observation-filter scoring-fn] :as evaluator}]
+                                  (let [observation (when observation-filter
+                                                      (observation-filter pop
+                                                                          (candidate-band candidate' opts)
+                                                                          ext-state
+                                                                          opts))]
+                                    (scoring-fn candidate'
+                                                pop
+                                                ext-state
+                                                (assoc opts
+                                                       :evaluator-id (:id evaluator)
+                                                       :eval-locus (:locus evaluator))
+                                                observation)))
+                                evaluators)]
+        (case composite-rule
+          :sum (sum-score-breakdowns candidate' contributions)
+          (throw (ex-info "Unknown eval locus composite rule"
+                          {:composite-rule composite-rule
+                           :candidate candidate'
+                           :opts opts})))))))
 
 (defn v3-G-of-candidate
   "v3 belief-aware composer. Replaces v2's G-of-candidate in the live path."

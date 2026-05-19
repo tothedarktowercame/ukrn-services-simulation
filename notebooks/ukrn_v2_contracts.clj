@@ -115,12 +115,19 @@
 (def EvalCadence
   [:enum :per-quarter :per-course :per-trainee :aperiodic])
 
+(def EvalLocusKeyword
+  [:enum :ukrn-s-central :institutional :trainer :trainee])
+
+(def EvalLocus
+  [:or EvalLocusKeyword [:vector EvalLocusKeyword]])
+
 (def EvaluationCadenceConfig
-  "Schema for the cadence-related ext-state knobs added in Handoff 1.4.
-   This intentionally covers only the evaluator cadence keys, not the entire
-   open-ended ext-state map used elsewhere in the simulation."
+  "Schema for the cadence/locus evaluator knobs.
+   This intentionally covers only the explicit evaluation-control keys, not
+   the entire open-ended ext-state map used elsewhere in the simulation."
   [:map
    [:eval-cadence {:optional true} EvalCadence]
+   [:eval-locus {:optional true} EvalLocus]
    [:per-course-throughput-threshold {:optional true} Numeric]
    [:aperiodic-variance-threshold {:optional true} Numeric]])
 

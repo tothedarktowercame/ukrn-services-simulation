@@ -280,13 +280,17 @@
     (testing "cadence config schema accepts the new evaluator knobs"
       (is (m/validate contracts/EvaluationCadenceConfig {}))
       (is (m/validate contracts/EvaluationCadenceConfig
-                      {:eval-cadence :per-quarter}))
+                      {:eval-cadence :per-quarter
+                       :eval-locus :ukrn-s-central}))
       (is (m/validate contracts/EvaluationCadenceConfig
                       {:eval-cadence :aperiodic
+                       :eval-locus [:ukrn-s-central :institutional]
                        :aperiodic-variance-threshold 0.05
                        :per-course-throughput-threshold 10.0}))
       (is (not (m/validate contracts/EvaluationCadenceConfig
-                           {:eval-cadence :monthly}))))
+                           {:eval-cadence :monthly})))
+      (is (not (m/validate contracts/EvaluationCadenceConfig
+                           {:eval-locus :planetary}))))
     (testing "stepped populations carry evaluator state matching the contract"
       (is (contains? stepped :evaluator-state))
       (is (m/validate contracts/EvaluatorState (:evaluator-state stepped)))
@@ -612,6 +616,74 @@
     (is (not= (:trajectories per-quarter) (:trajectories per-course)))
     (is (not= (:trajectories per-quarter) (:trajectories per-trainee)))
     (is (not= (:trajectories per-quarter) (:trajectories aperiodic)))))
+
+(deftest locus-composition-sums-contributions-and-trainee-noops
+  (let [population (-> (sub/make-population-empirical {:seed 0})
+                       (with-full-ukrns-stack))
+        candidate (or (second (dyn/generate-candidates population :high {}))
+                      (first (dyn/generate-candidates population :high {})))
+        central-evaluators (evaluator/evaluators-for-band population :high {:eval-locus :ukrn-s-central})
+        institutional-evaluators (evaluator/evaluators-for-band population :high {:eval-locus :institutional})
+        composite-evaluators (evaluator/evaluators-for-band population :high {:eval-locus [:ukrn-s-central :institutional]})
+        trainee-evaluators (evaluator/evaluators-for-band population :high {:eval-locus :trainee})
+        central-score (efe/score-candidate-belief-aware candidate population {} {:band :high
+                                                                                 :seed 42
+                                                                                 :evaluators central-evaluators
+                                                                                 :eval-locus-composite-rule :sum})
+        institutional-score (efe/score-candidate-belief-aware candidate population {} {:band :high
+                                                                                       :seed 42
+                                                                                       :evaluators institutional-evaluators
+                                                                                       :eval-locus-composite-rule :sum})
+        composite-score (efe/score-candidate-belief-aware candidate population {} {:band :high
+                                                                                   :seed 42
+                                                                                   :evaluators composite-evaluators
+                                                                                   :eval-locus-composite-rule :sum})
+        trainee-score (efe/score-candidate-belief-aware candidate population {} {:band :high
+                                                                                 :seed 42
+                                                                                 :evaluators trainee-evaluators
+                                                                                 :eval-locus-composite-rule :sum})]
+    (testing "composite locus uses additive composition"
+      (is (= :sum (:eval-locus-composite-rule composite-score)))
+      (is (approx= (+ (:G central-score) (:G institutional-score))
+                   (:G composite-score)))
+      (is (approx= (+ (:priority-alignment central-score)
+                      (:priority-alignment institutional-score))
+                   (:priority-alignment composite-score))))
+    (testing "trainee locus is an explicit no-op until recipient-level data exists"
+      (is (= 0.0 (:G trainee-score)))
+      (is (every? :no-op? (:evaluator-contributions trainee-score)))
+      (is (= :trainee (:eval-locus (first (:evaluator-contributions trainee-score))))))))
+
+(deftest non-central-loci-diverge-from-central-and-cadence-remains-orthogonal
+  (let [population-fn (fn [_seed]
+                        (-> (sub/make-population-empirical {:seed 0})
+                            (with-full-ukrns-stack)
+                            (scale-baselines 0.02)))
+        base-config {:config-id "locus-test"
+                     :thresholds eng/DEFAULT-THRESHOLDS
+                     :horizon 4
+                     :population-fn population-fn
+                     :seeds [7]}
+        default-central (run/run-config (assoc base-config :ext-state {}))
+        explicit-central (run/run-config (assoc base-config
+                                               :ext-state {:eval-locus :ukrn-s-central}))
+        institutional (run/run-config (assoc base-config
+                                             :ext-state {:eval-locus :institutional}))
+        composite (run/run-config (assoc base-config
+                                         :ext-state {:eval-locus [:ukrn-s-central :institutional]}))
+        institutional-per-course (run/run-config (assoc base-config
+                                                        :ext-state {:eval-locus :institutional
+                                                                    :eval-cadence :per-course
+                                                                    :per-course-throughput-threshold 10.0}))]
+    (testing "default locus matches explicit central locus"
+      (is (= (:trajectories default-central) (:trajectories explicit-central))))
+    (testing "institutional locus changes the trajectory relative to central"
+      (is (not= (:trajectories default-central) (:trajectories institutional))))
+    (testing "composite central+institutional differs from either component alone"
+      (is (not= (:trajectories composite) (:trajectories default-central)))
+      (is (not= (:trajectories composite) (:trajectories institutional))))
+    (testing "cadence and locus can vary independently on the same run surface"
+      (is (not= (:trajectories institutional) (:trajectories institutional-per-course))))))
 
 (deftest inst-eval-loops-network-effect-is-thresholded-and-configurable
   (let [base-pop (with-full-ukrns-stack (sub/make-population-empirical {:seed 0}))
