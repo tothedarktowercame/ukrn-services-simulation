@@ -131,6 +131,17 @@
    [:per-course-throughput-threshold {:optional true} Numeric]
    [:aperiodic-variance-threshold {:optional true} Numeric]])
 
+(def MetaMonitorConfig
+  [:map
+   [:enable-meta-monitor? {:optional true} boolean?]
+   [:abstain-window {:optional true} pos-int?]
+   [:abstain-rate-threshold {:optional true} Numeric]
+   [:abstain-min-streak {:optional true} pos-int?]
+   [:belief-variance-threshold {:optional true} Numeric]
+   [:belief-variance-min-streak {:optional true} pos-int?]
+   [:free-energy-threshold {:optional true} Numeric]
+   [:free-energy-min-streak {:optional true} pos-int?]])
+
 (def EvaluatorState
   "Persisted evaluator memory used to carry last resolved actions and the
    last observed throughput snapshot between ticks."
@@ -140,6 +151,54 @@
    [:last-trigger keyword?]
    [:last-total-t1 Numeric]
    [:last-inst-t1-cumulative [:map-of [:or string? keyword?] Numeric]]])
+
+(def RATriggerReason
+  [:enum :abstain-rate-high :variance-rising :f-above-ceiling])
+
+(def RATrigger
+  [:map
+   [:reason RATriggerReason]
+   [:tick int?]
+   [:streak pos-int?]
+   [:rate {:optional true} Numeric]
+   [:var-D {:optional true} Numeric]
+   [:var-A {:optional true} Numeric]
+   [:institution {:optional true} string?]
+   [:f {:optional true} Numeric]
+   [:details map?]])
+
+(def RAAttention
+  [:vector RATrigger])
+
+(def RAAbstainMonitorState
+  [:map
+   [:recent-rates [:vector Numeric]]
+   [:rolling-rate Numeric]
+   [:streak int?]])
+
+(def RAVarianceInstitutionState
+  [:map
+   [:streak int?]
+   [:last-var-D Numeric]
+   [:last-var-A Numeric]
+   [:last-status keyword?]])
+
+(def RAFreeEnergyInstitutionState
+  [:map
+   [:streak int?]
+   [:last-f Numeric]
+   [:last-status keyword?]
+   [:last-band Band]])
+
+(def RAMonitorState
+  [:map
+   [:abstain-rate RAAbstainMonitorState]
+   [:belief-variance
+    [:map
+     [:by-institution [:map-of string? RAVarianceInstitutionState]]]]
+   [:free-energy-floor
+    [:map
+     [:by-institution [:map-of string? RAFreeEnergyInstitutionState]]]]])
 
 (def SurveyPriorScalar
   [:or Numeric [:= :synthetic] [:= :per-institution]])
@@ -264,6 +323,8 @@
    [:ukrns-capabilities [:map-of keyword? int?]]
    [:ukrns-capability-onboarding-history [:vector [:tuple int? keyword?]]]
    [:evaluator-state {:optional true} EvaluatorState]
+   [:r-a-attention {:optional true} RAAttention]
+   [:r-a-monitor-state {:optional true} RAMonitorState]
    [:competitor-table map?]])
 
 (def RunConfigResult

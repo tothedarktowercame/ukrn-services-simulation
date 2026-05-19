@@ -134,6 +134,11 @@
   (let [cfg (some #(when (= config-id (:config-id %)) %) (panels/panel-configs))]
     (assoc cfg :seeds (vec (range 0 50)))))
 
+(defn- panel-config
+  [config-id seed]
+  (let [cfg (some #(when (= config-id (:config-id %)) %) (panels/panel-configs))]
+    (assoc cfg :seeds [seed])))
+
 (defn- noop-band-actions
   []
   (zipmap [:high :middle :thin]
@@ -163,6 +168,15 @@
   (assoc population
          :evaluator-state
          (merge (evaluator/evaluator-state population) overrides)))
+
+(defn- strip-meta-monitor-artifacts
+  [population]
+  (-> population
+      (dissoc :r-a-attention :r-a-monitor-state)
+      (update ::trace/step-trace
+              (fn [step-trace]
+                (when step-trace
+                  (dissoc step-trace :r-a-observation :r-a-triggers))))))
 
 (defn- scale-baselines
   [population factor]
@@ -470,6 +484,64 @@
         (is (every? (fn [[_ opts]] (contains? opts :il-bundle)) routed))
         (is (m/validate contracts/IlSignalBundle bundle))
         (is (= bundle (eng/aggregate-il-signal-bundle population)))))))
+
+(deftest meta-monitor-contracts-and-disabled-path-noop
+  (let [population (sub/make-population-empirical {:seed 0})
+        stepped-default (eng/engagement-step population {} 42 eng/DEFAULT-THRESHOLDS)
+        stepped-disabled (eng/engagement-step population {:enable-meta-monitor? false} 42 eng/DEFAULT-THRESHOLDS)
+        stepped-enabled (eng/engagement-step population {:enable-meta-monitor? true} 42 eng/DEFAULT-THRESHOLDS)]
+    (testing "meta-monitor config schema accepts the live knobs"
+      (is (m/validate contracts/MetaMonitorConfig {}))
+      (is (m/validate contracts/MetaMonitorConfig
+                      {:enable-meta-monitor? true
+                       :abstain-window 5
+                       :abstain-rate-threshold 1.0
+                       :abstain-min-streak 9
+                       :belief-variance-threshold 0.0506
+                       :belief-variance-min-streak 5
+                       :free-energy-threshold 0.0004
+                       :free-energy-min-streak 5})))
+    (testing "flag absent and explicit false are bit-equivalent"
+      (is (= stepped-default stepped-disabled)))
+    (testing "enabling the monitor records additive state but does not change the step outcome"
+      (is (= (strip-meta-monitor-artifacts stepped-default)
+             (strip-meta-monitor-artifacts stepped-enabled)))
+      (is (m/validate contracts/PopulationState stepped-enabled))
+      (is (contains? stepped-enabled :r-a-attention))
+      (is (contains? stepped-enabled :r-a-monitor-state))
+      (is (m/validate contracts/RAMonitorState (:r-a-monitor-state stepped-enabled)))
+      (is (contains? (::trace/step-trace stepped-enabled) :r-a-observation)))))
+
+(deftest meta-monitor-explicit-false-is-run-level-noop
+  (let [cfg (assoc (small-config) :seeds [0])
+        default-run (run/run-config cfg)
+        explicit-false-run (run/run-config (assoc cfg :ext-state {:enable-meta-monitor? false}))]
+    (is (= (:trajectories default-run)
+           (:trajectories explicit-false-run)))))
+
+(deftest meta-monitor-institutional-panel-emits-attention
+  (let [cfg (update (panel-config "figure-3-institutional" 0)
+                    :ext-state
+                    assoc
+                    :enable-meta-monitor? true)
+        result (run/run-config-finals cfg)
+        final-pop (first (:final-pops result))
+        attention (:r-a-attention final-pop)]
+    (is (seq attention))
+    (is (every? #(m/validate contracts/RATrigger %) attention))
+    (is (m/validate contracts/PopulationState final-pop))
+    (is (seq (get-in final-pop [::trace/step-trace :r-a-triggers])))))
+
+(deftest meta-monitor-baseline-panel-stays-quiet-on-seed-zero
+  (let [cfg (update (panel-config "figure-3-baseline" 0)
+                    :ext-state
+                    assoc
+                    :enable-meta-monitor? true)
+        result (run/run-config-finals cfg)
+        final-pop (first (:final-pops result))]
+    (is (empty? (:r-a-attention final-pop)))
+    (is (m/validate contracts/PopulationState final-pop))
+    (is (= [] (get-in final-pop [::trace/step-trace :r-a-triggers])))))
 
 (deftest survey-ingest-is-deterministic-and-valid
   (let [tmpdir (.toFile (java.nio.file.Files/createTempDirectory

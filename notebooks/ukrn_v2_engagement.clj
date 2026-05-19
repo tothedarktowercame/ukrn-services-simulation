@@ -28,6 +28,7 @@
             [notebooks.ukrn-v2-dynamics :as dyn]
             [notebooks.ukrn-v3-evaluator :as evaluator]
             [notebooks.ukrn-v3-kernel :as kernel]
+            [notebooks.ukrn-v3-meta :as meta]
             [notebooks.ukrn-v3-trace :as trace]))
 
 ;; ============================================================
@@ -221,10 +222,18 @@
                                          (:resolved-band-actions evaluation-step))
          stepped-with-evaluator-state (evaluator/record-evaluator-state pop
                                                                         stepped-pop
-                                                                        evaluation-step)]
-     (assoc stepped-with-evaluator-state
-            ::trace/step-trace
-            (:step-trace evaluation-step)))))
+                                                                        evaluation-step)
+         meta-result (meta/apply-meta-monitor pop
+                                              stepped-with-evaluator-state
+                                              ext-state
+                                              thresholds
+                                              (:step-trace evaluation-step))]
+     (cond-> (assoc stepped-with-evaluator-state
+                    ::trace/step-trace
+                    (:step-trace meta-result))
+       (:enable-meta-monitor? ext-state)
+       (assoc :r-a-attention (:r-a-attention meta-result)
+              :r-a-monitor-state (:r-a-monitor-state meta-result))))))
 
 ;; ============================================================
 ;; Reporting helpers
