@@ -52,6 +52,11 @@
   "Maximum multiplicative effect of routed IL sector alignment on priority alignment."
   0.1)
 
+(def DEFAULT-R-A-ATTENTION-DAMPING-RELIEF
+  "Default relief from ambiguity damping once R/A-attention is active.
+   0.3 means multiply the ambiguity term by 0.7 for affected institutions."
+  0.3)
+
 (def ^:private default-thresholds
   {:min-priority-alignment 0.04
    :pause-priority-alignment 0.02
@@ -107,6 +112,12 @@
     (/ (reduce + 0.0 xs) (double (count xs)))
     0.0))
 
+(defn- institution-key
+  [inst]
+  (or (:institution-name inst)
+      (:tag inst)
+      (str "inst-" (hash inst))))
+
 (defn- pattern-efe-weight
   [opts]
   (double (or (:pattern-efe-weight opts) DEFAULT-PATTERN-EFE-WEIGHT)))
@@ -146,6 +157,52 @@
 (defn- budget-thresholds
   [opts]
   (merge default-thresholds opts))
+
+(defn- clamp-relief
+  [x]
+  (-> (double (or x DEFAULT-R-A-ATTENTION-DAMPING-RELIEF))
+      (max 0.0)
+      (min 1.0)))
+
+(defn- r-a-trigger-institution
+  [trigger]
+  (or (:institution trigger)
+      (get-in trigger [:details :institution])))
+
+(defn- r-a-attention-activations
+  [pop band-institutions ext-state opts]
+  (let [capability-depth (get-in pop [:ukrns-capabilities :r-a-attention] 0)
+        relief (clamp-relief (or (:r-a-attention-damping-relief ext-state)
+                                 (:r-a-attention-damping-relief opts)))
+        multiplier (- 1.0 relief)
+        band-inst-names (mapv institution-key band-institutions)]
+    (if (or (not (:enable-meta-monitor? ext-state))
+            (not (pos? capability-depth)))
+      []
+      (->> (dyn/current-r-a-attention-triggers pop)
+           (keep (fn [trigger]
+                   (let [named-inst (r-a-trigger-institution trigger)
+                         affected (cond
+                                    named-inst
+                                    (when (some #(= named-inst %) band-inst-names)
+                                      [named-inst])
+
+                                    :else
+                                    band-inst-names)]
+                     (when (seq affected)
+                       {:reason (:reason trigger)
+                        :tick (:tick trigger)
+                        :institutions (vec affected)
+                        :multiplier multiplier}))))
+           vec))))
+
+(defn- r-a-activation-multiplier
+  [activations inst-name]
+  (if (some #(some (fn [affected-inst] (= affected-inst inst-name))
+                   (:institutions %))
+            activations)
+    (double (:multiplier (first activations)))
+    1.0))
 
 (defn- lambda-opts
   [opts]
@@ -200,15 +257,18 @@
 
    HO-05 drops the additive Gaussian constants because they do not affect
    candidate ranking; the returned comparable form is 0.5 * log(var-D * var-A)."
-  [next-state-distribution band-institutions _opts]
+  [next-state-distribution band-institutions opts]
   (let [dists (band-distributions next-state-distribution band-institutions)
-        observability-factor (il-observability-factor _opts)]
+        observability-factor (il-observability-factor opts)
+        activations (or (:r-a-attention-activations opts) [])]
     (mean
-     (map (fn [{:keys [var-D var-A]}]
-            (* observability-factor
+     (map (fn [inst {:keys [var-D var-A]}]
+            (* (r-a-activation-multiplier activations (institution-key inst))
+               observability-factor
                0.5
                (Math/log (* (max variance-epsilon (double var-D))
                             (max variance-epsilon (double var-A))))))
+          band-institutions
           dists))))
 
 (defn- project-budget-path
@@ -409,6 +469,7 @@
    :budget-feasibility-penalty 0.0
    :budget-at-risk-count 0
    :budget-feasibility-trace []
+   :r-a-attention-activations []
    :priority-alignment 0.0
    :G 0.0})
 
@@ -431,6 +492,7 @@
     (assoc summed
            :budget-at-risk-count (int (or (:budget-at-risk-count summed) 0))
            :budget-feasibility-trace (vec (mapcat :budget-feasibility-trace contributions))
+           :r-a-attention-activations (vec (distinct (mapcat :r-a-attention-activations contributions)))
            :evaluator-contributions (vec contributions)
            :eval-locus-composite-rule :sum
            :no-op? (every? :no-op? contributions))))
@@ -455,8 +517,12 @@
           next-state-distribution (forward/predict-engagement-step pop ext-state seed opts' band-actions)
           band-insts (or (:band-institutions opts')
                          (default-band-institutions pop band))
+          attention-activations (r-a-attention-activations pop band-insts ext-state opts')
           raw-risk (risk-term-v3 next-state-distribution band-insts opts')
-          raw-ambiguity (ambiguity-term-v3 next-state-distribution band-insts opts')
+          raw-ambiguity (ambiguity-term-v3 next-state-distribution
+                                            band-insts
+                                            (assoc opts'
+                                                   :r-a-attention-activations attention-activations))
           budget-assessment (if (get opts' :include-budget-feasibility? true)
                               (budget-feasibility-assessment next-state-distribution
                                                              band-insts
@@ -500,6 +566,7 @@
        :budget-feasibility-penalty budget-penalty
        :budget-at-risk-count (:budget-at-risk-count budget-assessment)
        :budget-feasibility-trace (:budget-feasibility-trace budget-assessment)
+       :r-a-attention-activations attention-activations
        :priority-alignment priority-alignment
        :G G})))
 

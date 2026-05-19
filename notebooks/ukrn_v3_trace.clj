@@ -20,7 +20,8 @@
    "raw_risk" "raw_ambiguity" "raw_pattern_efe" "raw_priority_alignment"
    "budget_at_risk_count"
    "pattern_efe_variant"
-   "applied?" "charged_setup_cost" "remaining_setup_budget" "drop_reason"])
+   "applied?" "charged_setup_cost" "remaining_setup_budget" "drop_reason"
+   "r_a_activation_reasons" "r_a_activation_institutions" "r_a_activation_multiplier"])
 
 (defn- candidate
   [action]
@@ -72,6 +73,24 @@
     (str (name (first emphasize)) "|" (name (second emphasize)))
     ""))
 
+(defn- format-r-a-reasons
+  [activations]
+  (if (seq activations)
+    (str/join "|" (map (comp name :reason) activations))
+    ""))
+
+(defn- format-r-a-institutions
+  [activations]
+  (if (seq activations)
+    (str/join "|" (distinct (mapcat :institutions activations)))
+    ""))
+
+(defn- format-r-a-multiplier
+  [activations]
+  (if (seq activations)
+    (format-double (:multiplier (first activations)))
+    ""))
+
 (defn- chosen-and-alternatives
   [selected]
   (let [chosen-key (candidate-key selected)
@@ -87,14 +106,14 @@
   [config-id seed step-trace band]
   (let [{:keys [decision-tick bands]} step-trace
         {:keys [selected resolution pattern-efe-variant]} (get bands band)
-        chosen-key (candidate-key selected)
         abstained? (true? (:abstained? selected))
         rows (chosen-and-alternatives selected)]
     (map-indexed
      (fn [idx scored]
        (let [{:keys [promote emphasize]} (candidate scored)
              chosen? (= idx 0)
-             resolution-fields (when chosen? resolution)]
+             resolution-fields (when chosen? resolution)
+             activations (when chosen? (:r-a-attention-activations scored))]
          [config-id seed decision-tick (name band)
           idx
           (format-bool chosen?)
@@ -116,7 +135,10 @@
           (format-bool (:applied? resolution-fields))
           (format-double (:charged-setup-cost resolution-fields))
           (format-double (:remaining-setup-budget resolution-fields))
-          (format-keywordish (:drop-reason resolution-fields))]))
+          (format-keywordish (:drop-reason resolution-fields))
+          (format-r-a-reasons activations)
+          (format-r-a-institutions activations)
+          (format-r-a-multiplier activations)]))
      rows)))
 
 (defn trajectory-trace-rows

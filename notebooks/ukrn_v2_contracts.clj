@@ -140,7 +140,8 @@
    [:belief-variance-threshold {:optional true} Numeric]
    [:belief-variance-min-streak {:optional true} pos-int?]
    [:free-energy-threshold {:optional true} Numeric]
-   [:free-energy-min-streak {:optional true} pos-int?]])
+   [:free-energy-min-streak {:optional true} pos-int?]
+   [:r-a-attention-damping-relief {:optional true} Numeric]])
 
 (def EvaluatorState
   "Persisted evaluator memory used to carry last resolved actions and the

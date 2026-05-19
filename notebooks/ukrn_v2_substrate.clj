@@ -728,9 +728,17 @@
                        :convener-co-authorship true
                        :researcher-advisor-co-authorship true}
     :depth-gradient :binary
-    :dependencies #{:sector-translation :cross-institutional-analysis}
-    :priority-profile {:ref-readiness 0.95}
-    :cost {:setup 20 :maintenance-per-tick 4}}])
+   :dependencies #{:sector-translation :cross-institutional-analysis}
+   :priority-profile {:ref-readiness 0.95}
+    :cost {:setup 20 :maintenance-per-tick 4}}
+   {:id :r-a-attention
+    :description "Meta-monitor-driven permission to revisit priors on the next tick."
+    :entry-conditions {}
+    :depth-gradient :binary
+    :dependencies #{}
+    :priority-profile {}
+    :activation-mode :meta-monitor
+    :cost {:setup 0 :maintenance-per-tick 0}}])
 
 (defn empty-ukrns-capability-state
   "UKRN-S capability state: map of capability id → depth (0 = not online)."

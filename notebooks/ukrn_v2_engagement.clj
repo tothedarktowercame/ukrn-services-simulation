@@ -227,13 +227,17 @@
                                               stepped-with-evaluator-state
                                               ext-state
                                               thresholds
-                                              (:step-trace evaluation-step))]
-     (cond-> (assoc stepped-with-evaluator-state
-                    ::trace/step-trace
-                    (:step-trace meta-result))
-       (:enable-meta-monitor? ext-state)
-       (assoc :r-a-attention (:r-a-attention meta-result)
-              :r-a-monitor-state (:r-a-monitor-state meta-result))))))
+                                              (:step-trace evaluation-step))
+         stepped-with-meta
+         (cond-> (assoc stepped-with-evaluator-state
+                        ::trace/step-trace
+                        (:step-trace meta-result))
+           (:enable-meta-monitor? ext-state)
+           (assoc :r-a-attention (:r-a-attention meta-result)
+                  :r-a-monitor-state (:r-a-monitor-state meta-result)))]
+     (if (:enable-meta-monitor? ext-state)
+       (dyn/sync-r-a-attention-capability stepped-with-meta ext-state)
+       stepped-with-meta))))
 
 ;; ============================================================
 ;; Reporting helpers

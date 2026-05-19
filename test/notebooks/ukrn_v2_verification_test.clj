@@ -83,6 +83,16 @@
          :horizon 3
          :seeds [0 1 2]))
 
+(defn- read-simple-csv
+  [path]
+  (let [lines (str/split-lines (slurp path))
+        header (str/split (first lines) #"," -1)
+        rows (mapv #(str/split % #"," -1) (rest lines))
+        idx (zipmap header (range))]
+    {:header header
+     :rows rows
+     :idx idx}))
+
 (defn- sample-il-state
   [institution-name]
   (let [profile (first sub/empirical-profiles-v3)]
@@ -177,6 +187,12 @@
               (fn [step-trace]
                 (when step-trace
                   (dissoc step-trace :r-a-observation :r-a-triggers))))))
+
+(defn- normalize-trajectories-for-meta-monitor-equivalence
+  [trajectories]
+  (mapv (fn [trajectory]
+          (mapv strip-meta-monitor-artifacts trajectory))
+        trajectories))
 
 (defn- scale-baselines
   [population factor]
@@ -500,7 +516,8 @@
                        :belief-variance-threshold 0.0506
                        :belief-variance-min-streak 5
                        :free-energy-threshold 0.0004
-                       :free-energy-min-streak 5})))
+                       :free-energy-min-streak 5
+                       :r-a-attention-damping-relief 0.3})))
     (testing "flag absent and explicit false are bit-equivalent"
       (is (= stepped-default stepped-disabled)))
     (testing "enabling the monitor records additive state but does not change the step outcome"
@@ -542,6 +559,53 @@
     (is (empty? (:r-a-attention final-pop)))
     (is (m/validate contracts/PopulationState final-pop))
     (is (= [] (get-in final-pop [::trace/step-trace :r-a-triggers])))))
+
+(deftest r-a-attention-capability-is-declared-and-binary
+  (let [spec (sub/capability-by-id :r-a-attention)]
+    (is (= :r-a-attention (:id spec)))
+    (is (= :binary (:depth-gradient spec)))
+    (is (= :meta-monitor (:activation-mode spec)))))
+
+(deftest meta-monitor-baseline-panel-remains-bit-equivalent-when-enabled
+  (let [off-cfg (panel-config "figure-3-baseline" 0)
+        on-cfg (update (panel-config "figure-3-baseline" 0)
+                       :ext-state
+                       assoc
+                       :enable-meta-monitor? true)
+        off-run (run/run-config off-cfg)
+        on-run (run/run-config on-cfg)]
+    (is (= (normalize-trajectories-for-meta-monitor-equivalence (:trajectories off-run))
+           (normalize-trajectories-for-meta-monitor-equivalence (:trajectories on-run))))))
+
+(deftest r-a-attention-changes-institutional-run-when-enabled
+  (let [off-cfg (panel-config "figure-3-institutional" 0)
+        on-cfg (update (panel-config "figure-3-institutional" 0)
+                       :ext-state
+                       assoc
+                       :enable-meta-monitor? true)
+        off-run (run/run-config off-cfg)
+        on-run (run/run-config on-cfg)]
+    (is (not= (:trajectories off-run)
+              (:trajectories on-run)))))
+
+(deftest r-a-attention-trace-log-is-auditable
+  (let [cfg (update (panel-config "figure-3-institutional" 0)
+                    :ext-state
+                    assoc
+                    :enable-meta-monitor? true)
+        result (run/run-config cfg)
+        temp-dir (.toFile (java.nio.file.Files/createTempDirectory
+                           "ukrn-v3-meta-trace"
+                           (make-array java.nio.file.attribute.FileAttribute 0)))
+        trace-path (.getAbsolutePath (io/file temp-dir "trace.csv"))
+        _ (run/write-v3-trace-csv! result trace-path)
+        {:keys [header rows idx]} (read-simple-csv trace-path)
+        chosen-rows (filter #(= "true" (nth % (idx "chosen?"))) rows)
+        activated-rows (filter #(not= "" (nth % (idx "r_a_activation_reasons"))) chosen-rows)]
+    (is (= trace/TRACE-CSV-HEADER header))
+    (is (seq activated-rows))
+    (is (every? #(not= "" (nth % (idx "r_a_activation_institutions"))) activated-rows))
+    (is (every? #(= "0.700000" (nth % (idx "r_a_activation_multiplier"))) activated-rows))))
 
 (deftest survey-ingest-is-deterministic-and-valid
   (let [tmpdir (.toFile (java.nio.file.Files/createTempDirectory

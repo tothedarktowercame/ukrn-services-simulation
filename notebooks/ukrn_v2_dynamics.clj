@@ -148,7 +148,9 @@
   [pop ext-state]
   (let [tick-spend 0]
     (filterv #(ukrns-capability-feasible? % pop tick-spend ext-state)
-             (map :id sub/ukrns-capabilities))))
+             (->> sub/ukrns-capabilities
+                  (remove #(= :meta-monitor (:activation-mode %)))
+                  (map :id)))))
 
 (defn promote-ukrns-capability
   "Bring a UKRN-S capability online (depth 0 → 1). Records onboarding tick."
@@ -187,6 +189,30 @@
    :indicators-track-operationalisation #{:evaluation-integration :cop-infrastructure}
    :topic-faceted-specialism        #{:delivery-spine}
    :ref-cycle-alignment             #{:evaluation-integration}})
+
+(defn current-r-a-attention-triggers
+  "The meta-monitor records triggers after the tick's decision has already been
+   made. For a population at tick N, the active trigger set is therefore the
+   subset recorded for tick N-1."
+  [pop]
+  (let [active-trigger-tick (dec (int (or (:tick pop) 0)))]
+    (if (neg? active-trigger-tick)
+      []
+      (->> (:r-a-attention pop [])
+           (filter #(= active-trigger-tick (:tick %)))
+           vec))))
+
+(defn sync-r-a-attention-capability
+  "Maintain the binary :r-a-attention capability from the carried trigger set.
+
+   This is intentionally a one-tick carry-forward. The earliest causal effect
+   of a trigger emitted on tick t is the scorer pass on tick t+1."
+  [pop ext-state]
+  (let [active? (and (:enable-meta-monitor? ext-state)
+                     (seq (current-r-a-attention-triggers pop)))]
+    (assoc-in pop
+              [:ukrns-capabilities :r-a-attention]
+              (if active? 1 0))))
 
 (def DEFAULT-INST-EVAL-LOOPS-NETWORK-THRESHOLD
   "Default number of institutions that must have local eval loops online
@@ -525,8 +551,11 @@
    online, ambiguity is low (the agent has more visibility into how its actions
    propagate). Encourages capability promotion as a reduction-of-ambiguity move."
   [ukrns-cap-state]
-  (let [n-online (count (filter pos? (vals ukrns-cap-state)))
-        max-caps (count sub/ukrns-capabilities)]
+  (let [operational-state (-> ukrns-cap-state
+                              (dissoc :r-a-attention))
+        n-online (count (filter pos? (vals operational-state)))
+        max-caps (count (remove #(= :meta-monitor (:activation-mode %))
+                                sub/ukrns-capabilities))]
     (/ 0.6 (+ 0.5 (/ n-online max-caps)))))
 
 (defn pattern-efe-term
