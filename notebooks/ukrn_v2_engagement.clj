@@ -26,7 +26,7 @@
      ukrn_v2_analysis.clj    — cross-seed aggregation + reporting"
   (:require [notebooks.ukrn-v2-substrate :as sub]
             [notebooks.ukrn-v2-dynamics :as dyn]
-            [notebooks.ukrn-v3-efe :as efe]
+            [notebooks.ukrn-v3-evaluator :as evaluator]
             [notebooks.ukrn-v3-kernel :as kernel]
             [notebooks.ukrn-v3-trace :as trace]))
 
@@ -216,14 +216,15 @@
          scorer-opts (if il-bundle
                        (assoc thresholds :il-bundle il-bundle)
                        thresholds)
-         band-selections (into {}
-                               (for [band [:high :middle :thin]]
-                                 [band (efe/v3-select-band-action pop band ext-state rng scorer-opts)]))
-         resolution (kernel/resolve-band-conflicts pop band-selections thresholds)
-         step-trace (trace/build-step-trace (:tick pop) band-selections resolution)]
-     (assoc (kernel/step-kernel pop ext-state seed thresholds (:resolved-band-actions resolution))
+         evaluation-step (evaluator/resolve-evaluation-step pop ext-state rng thresholds scorer-opts)
+         stepped-pop (kernel/step-kernel pop ext-state seed thresholds
+                                         (:resolved-band-actions evaluation-step))
+         stepped-with-evaluator-state (evaluator/record-evaluator-state pop
+                                                                        stepped-pop
+                                                                        evaluation-step)]
+     (assoc stepped-with-evaluator-state
             ::trace/step-trace
-            step-trace))))
+            (:step-trace evaluation-step)))))
 
 ;; ============================================================
 ;; Reporting helpers

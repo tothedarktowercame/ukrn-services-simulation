@@ -12,6 +12,7 @@
             [notebooks.ukrn-v2-engagement :as eng]
             [notebooks.ukrn-v2-runner :as run]
             [notebooks.ukrn-v2-substrate :as sub]
+            [notebooks.ukrn-v3-evaluator :as evaluator]
             [notebooks.ukrn-v3-efe :as efe]
             [notebooks.ukrn-v3-kernel :as kernel]
             [notebooks.ukrn-v3-trace :as trace]
@@ -157,6 +158,20 @@
   (/ (reduce + 0.0 (map #(double (get % k 0.0)) (:institution-states population)))
      (double (count (:institution-states population)))))
 
+(defn- with-evaluator-state
+  [population overrides]
+  (assoc population
+         :evaluator-state
+         (merge (evaluator/evaluator-state population) overrides)))
+
+(defn- scale-baselines
+  [population factor]
+  (update population :institution-states
+          (fn [states]
+            (mapv (fn [inst]
+                    (update inst :t1-quarterly-baseline * factor))
+                  states))))
+
 (defn- overall-cell-mean
   [result cell]
   (get-in (run/aggregate-population result) [:per-band :overall cell :mean]))
@@ -259,6 +274,24 @@
     (is (m/validate contracts/AggregatePopulationResult aggregate))
     (is (= sub/MODE-CELLS (:cells aggregate)))))
 
+(deftest cadence-config-and-evaluator-state-contracts
+  (let [population (sub/make-population-empirical {:seed 0})
+        stepped (eng/engagement-step population {:eval-cadence :per-course} 7 eng/DEFAULT-THRESHOLDS)]
+    (testing "cadence config schema accepts the new evaluator knobs"
+      (is (m/validate contracts/EvaluationCadenceConfig {}))
+      (is (m/validate contracts/EvaluationCadenceConfig
+                      {:eval-cadence :per-quarter}))
+      (is (m/validate contracts/EvaluationCadenceConfig
+                      {:eval-cadence :aperiodic
+                       :aperiodic-variance-threshold 0.05
+                       :per-course-throughput-threshold 10.0}))
+      (is (not (m/validate contracts/EvaluationCadenceConfig
+                           {:eval-cadence :monthly}))))
+    (testing "stepped populations carry evaluator state matching the contract"
+      (is (contains? stepped :evaluator-state))
+      (is (m/validate contracts/EvaluatorState (:evaluator-state stepped)))
+      (is (m/validate contracts/PopulationState stepped)))))
+
 (deftest institution-states-carry-il-signal
   (let [population (sub/make-population-empirical {:seed 0})
         inst0 (first (:institution-states population))
@@ -332,6 +365,74 @@
       (is (= 1 (get-in auto-driven [:inst-capabilities :in-flight-eval-loops-inst])))
       (is (approx= 1.0
                    (get-in auto-driven [:il-signal :to-evaluator :evaluation-loop-depth]))))))
+
+(deftest evaluator-cadence-decision-semantics
+  (let [population (sub/make-population-empirical {:seed 0})
+        inst0 (first (:institution-states population))
+        inst-key (:tag inst0)
+        base-total (reduce + 0.0 (map :t1-cumulative (:institution-states population)))
+        per-course-pop (-> population
+                           (assoc :tick 1)
+                           (with-evaluator-state {:last-total-t1 (- base-total 12.0)}))
+        low-throughput-pop (-> population
+                               (assoc :tick 1)
+                               (with-evaluator-state {:last-total-t1 (- base-total 4.0)}))
+        per-trainee-pop (-> population
+                            (assoc :tick 1)
+                            (with-evaluator-state
+                             {:last-inst-t1-cumulative
+                              (assoc (into {}
+                                           (map (fn [inst] [(:tag inst) (:t1-cumulative inst)]))
+                                           (:institution-states population))
+                                     inst-key
+                                     (- (:t1-cumulative inst0) 1.25))}))
+        low-trainee-pop (-> population
+                            (assoc :tick 1)
+                            (with-evaluator-state
+                             {:last-inst-t1-cumulative
+                              (into {}
+                                    (map (fn [inst]
+                                           [(:tag inst)
+                                            (- (:t1-cumulative inst) 0.25)]))
+                                    (:institution-states population))}))
+        high-variance-pop (assoc-in population
+                                    [:institution-states 0 :mu]
+                                    {:mean-D (get-in population [:institution-states 0 :starting-D])
+                                     :mean-A (get-in population [:institution-states 0 :starting-A])
+                                     :var-D 0.07
+                                     :var-A 0.04})
+        quarter-decision (evaluator/evaluation-decision (assoc population :tick 3)
+                                                        {:eval-cadence :per-quarter})
+        course-decision (evaluator/evaluation-decision per-course-pop
+                                                       {:eval-cadence :per-course
+                                                        :per-course-throughput-threshold 10.0})
+        course-suppressed (evaluator/evaluation-decision low-throughput-pop
+                                                         {:eval-cadence :per-course
+                                                          :per-course-throughput-threshold 10.0})
+        trainee-decision (evaluator/evaluation-decision per-trainee-pop
+                                                        {:eval-cadence :per-trainee})
+        trainee-suppressed (evaluator/evaluation-decision low-trainee-pop
+                                                          {:eval-cadence :per-trainee})
+        aperiodic-decision (evaluator/evaluation-decision (assoc high-variance-pop :tick 2)
+                                                          {:eval-cadence :aperiodic
+                                                           :aperiodic-variance-threshold 0.05})
+        aperiodic-suppressed (evaluator/evaluation-decision (assoc high-variance-pop :tick 2)
+                                                            {:eval-cadence :aperiodic
+                                                             :aperiodic-variance-threshold 0.08})]
+    (testing "tick zero always evaluates to seed an initial action portfolio"
+      (is (true? (evaluator/evaluation-due? population {:eval-cadence :aperiodic}))))
+    (testing "per-quarter fires every tick"
+      (is (true? (:due? quarter-decision)))
+      (is (= :per-quarter (:trigger quarter-decision))))
+    (testing "per-course fires only when the last network-wide throughput delta clears the threshold"
+      (is (true? (:due? course-decision)))
+      (is (false? (:due? course-suppressed))))
+    (testing "per-trainee fires only when at least one institution gained one trainee-equivalent"
+      (is (true? (:due? trainee-decision)))
+      (is (false? (:due? trainee-suppressed))))
+    (testing "aperiodic fires only when live belief variance exceeds the configured threshold"
+      (is (true? (:due? aperiodic-decision)))
+      (is (false? (:due? aperiodic-suppressed))))))
 
 (deftest engagement-step-routes-il-bundle-only-when-flagged
   (let [population (sub/make-population-empirical {:seed 0})
@@ -480,6 +581,37 @@
                    (:t1-cumulative inst)
                    (:t1-quarterly-baseline inst)]]
       (is (finite-number? value)))))
+
+(deftest non-quarterly-cadences-diverge-from-per-quarter
+  (let [population-fn (fn [_seed]
+                        (-> (sub/make-population-empirical {:seed 0})
+                            (with-full-ukrns-stack)
+                            (scale-baselines 0.02)))
+        base-config {:config-id "cadence-test"
+                     :thresholds eng/DEFAULT-THRESHOLDS
+                     :horizon 4
+                     :population-fn population-fn}
+        per-quarter (run/run-config (assoc base-config
+                                           :ext-state {}
+                                           :seeds [7]))
+        explicit-per-quarter (run/run-config (assoc base-config
+                                                    :ext-state {:eval-cadence :per-quarter}
+                                                    :seeds [7]))
+        per-course (run/run-config (assoc base-config
+                                          :ext-state {:eval-cadence :per-course
+                                                      :per-course-throughput-threshold 10.0}
+                                          :seeds [7]))
+        per-trainee (run/run-config (assoc base-config
+                                           :ext-state {:eval-cadence :per-trainee}
+                                           :seeds [7]))
+        aperiodic (run/run-config (assoc base-config
+                                         :ext-state {:eval-cadence :aperiodic
+                                                     :aperiodic-variance-threshold 1.0}
+                                         :seeds [7]))]
+    (is (= (:trajectories per-quarter) (:trajectories explicit-per-quarter)))
+    (is (not= (:trajectories per-quarter) (:trajectories per-course)))
+    (is (not= (:trajectories per-quarter) (:trajectories per-trainee)))
+    (is (not= (:trajectories per-quarter) (:trajectories aperiodic)))))
 
 (deftest inst-eval-loops-network-effect-is-thresholded-and-configurable
   (let [base-pop (with-full-ukrns-stack (sub/make-population-empirical {:seed 0}))

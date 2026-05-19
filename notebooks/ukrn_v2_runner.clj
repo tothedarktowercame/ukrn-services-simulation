@@ -13,7 +13,7 @@
    Configuration map shape:
      {:config-id    \"name\"
       :thresholds   eng/DEFAULT-THRESHOLDS    ; or override
-      :ext-state    {}                          ; external conditions
+      :ext-state    {}                          ; external conditions + evaluator cadence knobs
       :horizon      sub/HORIZON-TICKS           ; default 20
       :seeds        (range 0 50)                ; default 50 seeds
       :population-fn (fn [] (sub/make-population))   ; can vary populations per seed}
@@ -60,7 +60,8 @@
 
 (defn run-one-seed
   "Run one configuration with one seed. Returns a vector of per-tick population
-   snapshots (length horizon+1, including initial)."
+   snapshots (length horizon+1, including initial). Cadence-controlled
+   evaluation state is carried inside each population snapshot."
   [{:keys [thresholds ext-state horizon population-fn]} seed]
   (let [pop0 (population-fn seed)
         snapshots (loop [pop pop0

@@ -112,6 +112,28 @@
    [:evaluator-bundle IlSignalEvaluatorBundle]
    [:convener-bundle IlSignalConvenerBundle]])
 
+(def EvalCadence
+  [:enum :per-quarter :per-course :per-trainee :aperiodic])
+
+(def EvaluationCadenceConfig
+  "Schema for the cadence-related ext-state knobs added in Handoff 1.4.
+   This intentionally covers only the evaluator cadence keys, not the entire
+   open-ended ext-state map used elsewhere in the simulation."
+  [:map
+   [:eval-cadence {:optional true} EvalCadence]
+   [:per-course-throughput-threshold {:optional true} Numeric]
+   [:aperiodic-variance-threshold {:optional true} Numeric]])
+
+(def EvaluatorState
+  "Persisted evaluator memory used to carry last resolved actions and the
+   last observed throughput snapshot between ticks."
+  [:map
+   [:last-band-actions [:map-of Band map?]]
+   [:last-evaluation-tick [:maybe int?]]
+   [:last-trigger keyword?]
+   [:last-total-t1 Numeric]
+   [:last-inst-t1-cumulative [:map-of [:or string? keyword?] Numeric]]])
+
 (def SurveyPriorScalar
   [:or Numeric [:= :synthetic] [:= :per-institution]])
 
@@ -234,6 +256,7 @@
    [:institution-states [:vector InstitutionState]]
    [:ukrns-capabilities [:map-of keyword? int?]]
    [:ukrns-capability-onboarding-history [:vector [:tuple int? keyword?]]]
+   [:evaluator-state {:optional true} EvaluatorState]
    [:competitor-table map?]])
 
 (def RunConfigResult
