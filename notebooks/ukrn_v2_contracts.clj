@@ -112,6 +112,77 @@
    [:evaluator-bundle IlSignalEvaluatorBundle]
    [:convener-bundle IlSignalConvenerBundle]])
 
+(def SurveyPriorScalar
+  [:or Numeric [:= :synthetic] [:= :per-institution]])
+
+(def SurveyPracticeWeights
+  [:map-of keyword? Numeric])
+
+(def SurveySectorAggregates
+  [:map
+   [:use-aggregate Numeric]
+   [:awareness-aggregate Numeric]
+   [:practice-observability Numeric]
+   [:gap Numeric]])
+
+(def SurveySignalPriorsToTm
+  [:map
+   [:local-capacity SurveyPriorScalar]
+   [:delivery-readiness SurveyPriorScalar]
+   [:attendance-signal SurveyPriorScalar]])
+
+(def SurveySignalPriorsToEvaluator
+  [:map
+   [:local-evidence-readiness SurveyPriorScalar]
+   [:practice-observability SurveyPriorScalar]
+   [:evaluation-loop-depth SurveyPriorScalar]])
+
+(def SurveySignalPriors
+  [:map
+   [:to-tm SurveySignalPriorsToTm]
+   [:to-evaluator SurveySignalPriorsToEvaluator]
+   [:to-convener [:= :synthetic]]])
+
+(def SurveyInstitutionIlSignalOverrides
+  [:map
+   [:to-evaluator {:optional true}
+    [:map
+     [:evaluation-loop-depth Numeric]]]])
+
+(def SurveyInstitutionEntry
+  [:map
+   [:n int?]
+   [:n-surveyed [:maybe int?]]
+   [:n-staff [:maybe int?]]
+   [:n-pgr [:maybe int?]]
+   [:response-rate OptionalNumeric]
+   [:observation-precision Numeric]
+   [:overrides [:map-of keyword? any?]]
+   [:il-signal-overrides SurveyInstitutionIlSignalOverrides]])
+
+(def SurveyAssumptionsV4
+  [:map
+   [:metadata
+    [:map
+     [:source-files [:vector string?]]
+     [:script-version int?]
+     [:scope [:= :reduced-public-data]]
+     [:kappa Numeric]
+     [:curiosity-floor Numeric]
+     [:generated-at string?]]]
+   [:sector
+    [:map
+     [:practice-weights
+      [:map
+       [:use SurveyPracticeWeights]
+       [:awareness SurveyPracticeWeights]]]
+     [:aggregates SurveySectorAggregates]
+     [:il-signal-priors SurveySignalPriors]]]
+   [:per-institution [:map-of string? SurveyInstitutionEntry]]
+   [:name-mapping [:map-of string? string?]]
+   [:unmatched-survey-institutions [:vector string?]]
+   [:unmatched-simulation-institutions [:vector string?]]])
+
 (def InstitutionState
   [:map
    [:differentiation Numeric]

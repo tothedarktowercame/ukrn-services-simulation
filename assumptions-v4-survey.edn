@@ -1,0 +1,238 @@
+{:metadata
+ {:source-files
+  ["/home/joe/Downloads/3sd9cppbcp2fd20w7zhi7xk2mw.zip"
+   "/home/joe/ORP-survey-2025/data/_inst_data.csv"],
+  :script-version 1,
+  :scope :reduced-public-data,
+  :kappa 100.0,
+  :curiosity-floor 0.2,
+  :generated-at "2026-05-19T10:42:57.450638228Z"},
+ :sector
+ {:practice-weights
+  {:use
+   {:citizen-science 0.12527593818984548,
+    :co-production 0.4331967213114754,
+    :fair-data 0.2610198789974071,
+    :open-access 0.75,
+    :open-code-software 0.43243243243243246,
+    :open-data 0.49162011173184356,
+    :open-material 0.4091304347826087,
+    :open-peer-review 0.2846630518977537,
+    :open-protocols 0.3768303186907838,
+    :open-research 0.5345765345765345,
+    :preprints 0.4886621315192744,
+    :preregistration 0.22705314009661837,
+    :recognising-contributions 0.5871774824081314,
+    :replication-studies 0.2287977632805219},
+   :awareness
+   {:citizen-science 0.6626074498567335,
+    :co-production 0.8045812455261274,
+    :fair-data 0.5114449213161659,
+    :open-access 0.9857142857142858,
+    :open-code-software 0.8478104809763102,
+    :open-data 0.9449213161659513,
+    :open-material 0.8272401433691756,
+    :open-peer-review 0.8175965665236051,
+    :open-protocols 0.7684587813620072,
+    :open-research 0.8366477272727273,
+    :preprints 0.9142857142857143,
+    :preregistration 0.5519713261648745,
+    :recognising-contributions 0.8320228734810579,
+    :replication-studies 0.8390557939914163}},
+  :aggregates
+  {:use-aggregate 0.4664534955916755,
+   :awareness-aggregate 0.8175825548427951,
+   :practice-observability 0.7512402747043664,
+   :gap 0.3511290592511196},
+  :il-signal-priors
+  {:to-tm
+   {:local-capacity 0.8175825548427951,
+    :delivery-readiness 0.4809032474008957,
+    :attendance-signal :synthetic},
+   :to-evaluator
+   {:local-evidence-readiness 0.4664534955916755,
+    :practice-observability 0.7512402747043664,
+    :evaluation-loop-depth :per-institution},
+   :to-convener :synthetic}},
+ :per-institution
+ {"Cardiff University"
+  {:n 22,
+   :n-surveyed 399,
+   :n-staff 190,
+   :n-pgr 209,
+   :response-rate 0.05513784461152882,
+   :observation-precision 0.18032786885245902,
+   :overrides {},
+   :il-signal-overrides
+   {:to-evaluator {:evaluation-loop-depth 0.05513784461152882}}},
+  "King's College London"
+  {:n 42,
+   :n-surveyed 1000,
+   :n-staff 500,
+   :n-pgr 500,
+   :response-rate 0.042,
+   :observation-precision 0.29577464788732394,
+   :overrides {},
+   :il-signal-overrides
+   {:to-evaluator {:evaluation-loop-depth 0.042}}},
+  "Newcastle University"
+  {:n 77,
+   :n-surveyed 503,
+   :n-staff 246,
+   :n-pgr 257,
+   :response-rate 0.15308151093439365,
+   :observation-precision 0.4350282485875706,
+   :overrides {},
+   :il-signal-overrides
+   {:to-evaluator {:evaluation-loop-depth 0.15308151093439365}}},
+  "Oxford Brookes University"
+  {:n 31,
+   :n-surveyed 101,
+   :n-staff nil,
+   :n-pgr nil,
+   :response-rate 0.3069306930693069,
+   :observation-precision 0.2366412213740458,
+   :overrides {},
+   :il-signal-overrides
+   {:to-evaluator {:evaluation-loop-depth 0.3069306930693069}}},
+  "Royal Veterinary College"
+  {:n 43,
+   :n-surveyed 400,
+   :n-staff nil,
+   :n-pgr nil,
+   :response-rate 0.1075,
+   :observation-precision 0.3006993006993007,
+   :overrides {},
+   :il-signal-overrides
+   {:to-evaluator {:evaluation-loop-depth 0.1075}}},
+  "University of Aberdeen"
+  {:n 0,
+   :n-surveyed nil,
+   :n-staff nil,
+   :n-pgr nil,
+   :response-rate nil,
+   :observation-precision 0.0,
+   :overrides {},
+   :il-signal-overrides {}},
+  "University of Bristol"
+  {:n 206,
+   :n-surveyed 557,
+   :n-staff 307,
+   :n-pgr 250,
+   :response-rate 0.36983842010771995,
+   :observation-precision 0.673202614379085,
+   :overrides {},
+   :il-signal-overrides
+   {:to-evaluator {:evaluation-loop-depth 0.36983842010771995}}},
+  "University of East Anglia"
+  {:n 139,
+   :n-surveyed nil,
+   :n-staff nil,
+   :n-pgr nil,
+   :response-rate nil,
+   :observation-precision 0.5815899581589958,
+   :overrides {},
+   :il-signal-overrides {}},
+  "University of Glasgow"
+  {:n 71,
+   :n-surveyed 776,
+   :n-staff nil,
+   :n-pgr nil,
+   :response-rate 0.09149484536082474,
+   :observation-precision 0.4152046783625731,
+   :overrides {},
+   :il-signal-overrides
+   {:to-evaluator {:evaluation-loop-depth 0.09149484536082474}}},
+  "University of Liverpool"
+  {:n 76,
+   :n-surveyed 459,
+   :n-staff 232,
+   :n-pgr 227,
+   :response-rate 0.1655773420479303,
+   :observation-precision 0.4318181818181818,
+   :overrides {},
+   :il-signal-overrides
+   {:to-evaluator {:evaluation-loop-depth 0.1655773420479303}}},
+  "University of Manchester"
+  {:n 0,
+   :n-surveyed nil,
+   :n-staff nil,
+   :n-pgr nil,
+   :response-rate nil,
+   :observation-precision 0.0,
+   :overrides {},
+   :il-signal-overrides {}},
+  "University of Northumbria"
+  {:n 0,
+   :n-surveyed nil,
+   :n-staff nil,
+   :n-pgr nil,
+   :response-rate nil,
+   :observation-precision 0.0,
+   :overrides {},
+   :il-signal-overrides {}},
+  "University of Reading"
+  {:n 35,
+   :n-surveyed 227,
+   :n-staff nil,
+   :n-pgr nil,
+   :response-rate 0.15418502202643172,
+   :observation-precision 0.25925925925925924,
+   :overrides {},
+   :il-signal-overrides
+   {:to-evaluator {:evaluation-loop-depth 0.15418502202643172}}},
+  "University of Sheffield"
+  {:n 87,
+   :n-surveyed 292,
+   :n-staff nil,
+   :n-pgr nil,
+   :response-rate 0.2979452054794521,
+   :observation-precision 0.46524064171123,
+   :overrides {},
+   :il-signal-overrides
+   {:to-evaluator {:evaluation-loop-depth 0.2979452054794521}}},
+  "University of Surrey"
+  {:n 23,
+   :n-surveyed 150,
+   :n-staff 150,
+   :n-pgr nil,
+   :response-rate 0.15333333333333332,
+   :observation-precision 0.18699186991869918,
+   :overrides {},
+   :il-signal-overrides
+   {:to-evaluator {:evaluation-loop-depth 0.15333333333333332}}},
+  "University of Wolverhampton"
+  {:n 15,
+   :n-surveyed nil,
+   :n-staff nil,
+   :n-pgr nil,
+   :response-rate nil,
+   :observation-precision 0.13043478260869565,
+   :overrides {},
+   :il-signal-overrides {}}},
+ :name-mapping
+ {"Cardiff University" "Cardiff University",
+  "King's College London" "King's College London",
+  "Newcastle University" "Newcastle University",
+  "Oxford Brookes University" "Oxford Brookes University",
+  "Royal Veterinary College" "Royal Veterinary College",
+  "University of Bristol" "University of Bristol",
+  "University of East Anglia" "University of East Anglia",
+  "University of Glasgow" "University of Glasgow",
+  "University of Liverpool" "University of Liverpool",
+  "University of Reading" "University of Reading",
+  "University of Sheffield" "University of Sheffield",
+  "University of Surrey" "University of Surrey",
+  "University of Wolverhampton" "University of Wolverhampton"},
+ :unmatched-survey-institutions
+ ["Keele University"
+  "University College London (UCL)"
+  "University of Edinburgh"
+  "University of Leeds"
+  "University of Oxford"
+  "University of Southampton"
+  "University of Sussex"],
+ :unmatched-simulation-institutions
+ ["University of Aberdeen"
+  "University of Manchester"
+  "University of Northumbria"]}

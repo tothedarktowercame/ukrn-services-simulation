@@ -1,5 +1,6 @@
 (ns notebooks.ukrn-v2-verification-test
-  (:require [clojure.java.io :as io]
+  (:require [clojure.edn :as edn]
+            [clojure.java.io :as io]
             [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
             [clojure.test.check :as tc]
@@ -14,6 +15,7 @@
             [notebooks.ukrn-v3-efe :as efe]
             [notebooks.ukrn-v3-kernel :as kernel]
             [notebooks.ukrn-v3-trace :as trace]
+            [scripts.ingest-orp-survey-2025 :as ingest]
             [scripts.run-v11-panels :as panels]))
 
 (def ^:private finite-double-gen
@@ -79,6 +81,52 @@
          :config-id "test-smoke"
          :horizon 3
          :seeds [0 1 2]))
+
+(defn- sample-il-state
+  [institution-name]
+  (let [profile (first sub/empirical-profiles-v3)]
+    (sub/institution-state-from-npt
+     {:tag "SURVEY-TEST"
+      :band :middle
+      :reach 0.03
+      :observed-mode (:observed-mode profile)
+      :description (:description profile)
+      :institution-name institution-name
+      :t1-cumulative 90.0
+      :t1-quarterly-baseline 15.0}
+     (:npt profile))))
+
+(defn- custom-survey-priors
+  [institution-name observation-precision evaluation-loop-depth]
+  {:metadata {:source-files []
+              :script-version 1
+              :scope :reduced-public-data
+              :kappa 100.0
+              :curiosity-floor 0.2
+              :generated-at "2026-05-19T00:00:00Z"}
+   :sector {:practice-weights {:use {} :awareness {}}
+            :aggregates {:use-aggregate 0.0
+                         :awareness-aggregate 0.0
+                         :practice-observability 0.0
+                         :gap 0.0}
+            :il-signal-priors {:to-tm {:local-capacity 0.9
+                                       :delivery-readiness 0.8
+                                       :attendance-signal :synthetic}
+                               :to-evaluator {:local-evidence-readiness 0.7
+                                              :practice-observability 0.6
+                                              :evaluation-loop-depth :per-institution}
+                               :to-convener :synthetic}}
+   :per-institution {institution-name {:n 100
+                                       :n-surveyed 200
+                                       :n-staff 100
+                                       :n-pgr 100
+                                       :response-rate evaluation-loop-depth
+                                       :observation-precision observation-precision
+                                       :overrides {}
+                                       :il-signal-overrides {:to-evaluator {:evaluation-loop-depth evaluation-loop-depth}}}}
+   :name-mapping {}
+   :unmatched-survey-institutions []
+   :unmatched-simulation-institutions []})
 
 (defn- scenario-config
   [config-id]
@@ -254,6 +302,74 @@
         (is (every? (fn [[_ opts]] (contains? opts :il-bundle)) routed))
         (is (m/validate contracts/IlSignalBundle bundle))
         (is (= bundle (eng/aggregate-il-signal-bundle population)))))))
+
+(deftest survey-ingest-is-deterministic-and-valid
+  (let [tmpdir (.toFile (java.nio.file.Files/createTempDirectory
+                         "orp-survey-ingest"
+                         (make-array java.nio.file.attribute.FileAttribute 0)))
+        out-a (.getAbsolutePath (io/file tmpdir "assumptions-a.edn"))
+        out-b (.getAbsolutePath (io/file tmpdir "assumptions-b.edn"))
+        render-current (ingest/render-assumptions-v4-survey
+                        (ingest/build-assumptions-v4-survey {}))]
+    (ingest/write-assumptions-v4-survey! {:output-path out-a})
+    (ingest/write-assumptions-v4-survey! {:output-path out-b})
+    (let [data (edn/read-string (slurp out-a))]
+      (is (= (slurp out-a) (slurp out-b)))
+      (is (m/validate contracts/SurveyAssumptionsV4 data))
+      (is (= render-current
+             (slurp (io/file "/home/joe/code/ukrn-services-simulation/assumptions-v4-survey.edn")))))))
+
+(deftest survey-prior-blending-boundary-cases
+  (let [inst-name "King's College London"
+        inst-state (sample-il-state inst-name)
+        synthetic (sub/il-signal-from-state inst-state {})
+        fully-surveyed (sub/il-signal-from-state
+                        inst-state
+                        {:use-survey-priors? true
+                         :survey-priors (custom-survey-priors inst-name 1.0 0.25)})
+        fully-synthetic (sub/il-signal-from-state
+                         inst-state
+                         {:use-survey-priors? true
+                          :survey-priors (custom-survey-priors inst-name 0.0 0.25)})
+        interpolated (sub/il-signal-from-state
+                      inst-state
+                      {:use-survey-priors? true
+                       :survey-priors (custom-survey-priors inst-name 0.25 0.25)})]
+    (testing "flag-off path is unchanged"
+      (is (= synthetic
+             (sub/il-signal-from-state
+              inst-state
+              {:use-survey-priors? false
+               :survey-priors (custom-survey-priors inst-name 1.0 0.25)}))))
+    (testing "gamma = 1 takes the survey value for in-scope channels"
+      (is (approx= 0.9 (get-in fully-surveyed [:to-tm :local-capacity])))
+      (is (approx= 0.8 (get-in fully-surveyed [:to-tm :delivery-readiness])))
+      (is (approx= 0.7 (get-in fully-surveyed [:to-evaluator :local-evidence-readiness])))
+      (is (approx= 0.6 (get-in fully-surveyed [:to-evaluator :practice-observability])))
+      (is (approx= 0.25 (get-in fully-surveyed [:to-evaluator :evaluation-loop-depth])))
+      (is (= (get-in synthetic [:to-tm :attendance-signal])
+             (get-in fully-surveyed [:to-tm :attendance-signal])))
+      (is (= (:to-convener synthetic) (:to-convener fully-surveyed))))
+    (testing "gamma = 0 returns the synthetic projection"
+      (is (= synthetic fully-synthetic)))
+    (testing "intermediate gamma interpolates linearly"
+      (is (approx= (+ (* 0.25 0.9)
+                      (* 0.75 (get-in synthetic [:to-tm :local-capacity])))
+                   (get-in interpolated [:to-tm :local-capacity])))
+      (is (approx= (+ (* 0.25 0.25)
+                      (* 0.75 (get-in synthetic [:to-evaluator :evaluation-loop-depth])))
+                   (get-in interpolated [:to-evaluator :evaluation-loop-depth]))))))
+
+(deftest unsurveyed-institutions-stay-synthetic-under-survey-flag
+  (let [inst-state (sample-il-state "University of Aberdeen")
+        synthetic (sub/il-signal-from-state inst-state {})
+        survey-data (ingest/build-assumptions-v4-survey {})
+        blended (sub/il-signal-from-state
+                 inst-state
+                 {:use-survey-priors? true
+                  :survey-priors survey-data})]
+    (is (= 0.0 (get-in survey-data [:per-institution "University of Aberdeen" :observation-precision])))
+    (is (= synthetic blended))))
 
 (deftest deterministic-seeds-and-smoke-results
   (let [cfg (small-config)

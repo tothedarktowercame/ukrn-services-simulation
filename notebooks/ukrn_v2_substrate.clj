@@ -33,6 +33,13 @@
   (with-open [r (io/reader "assumptions-v3.edn")]
     (edn/read (java.io.PushbackReader. r))))
 
+(def ^:private assumptions-v4-survey
+  "Reduced-spec public survey priors. Loaded lazily so the handoff 1.1 default
+   path remains unchanged unless :use-survey-priors? is explicitly enabled."
+  (delay
+    (with-open [r (io/reader "assumptions-v4-survey.edn")]
+      (edn/read (java.io.PushbackReader. r)))))
+
 (def T1-NORMALISATION-SCALE
   (get-in assumptions-v3 [:t1-normalisation :scale] 100.0))
 
@@ -530,49 +537,111 @@
           (min 1.0))
       0.0)))
 
+(def ^:private il-survey-blend-paths
+  [[:to-tm :local-capacity]
+   [:to-tm :delivery-readiness]
+   [:to-evaluator :local-evidence-readiness]
+   [:to-evaluator :practice-observability]
+   [:to-evaluator :evaluation-loop-depth]])
+
+(defn- synthetic-il-signal-from-state
+  [inst-state ext-state]
+  {:to-tm {:local-capacity
+           (weighted-rule-score inst-state ext-state
+                                (get-in IL-SIGNAL-PROJECTION-RULES
+                                        [:to-tm :local-capacity]))
+           :attendance-signal
+           (weighted-rule-score inst-state ext-state
+                                (get-in IL-SIGNAL-PROJECTION-RULES
+                                        [:to-tm :attendance-signal]))
+           :delivery-readiness
+           (weighted-rule-score inst-state ext-state
+                                (get-in IL-SIGNAL-PROJECTION-RULES
+                                        [:to-tm :delivery-readiness]))
+           :engagement-status (:engagement-status inst-state)}
+   :to-evaluator {:local-evidence-readiness
+                  (weighted-rule-score inst-state ext-state
+                                       (get-in IL-SIGNAL-PROJECTION-RULES
+                                               [:to-evaluator :local-evidence-readiness]))
+                  :practice-observability
+                  (weighted-rule-score inst-state ext-state
+                                       (get-in IL-SIGNAL-PROJECTION-RULES
+                                               [:to-evaluator :practice-observability]))
+                  :evaluation-loop-depth
+                  (weighted-rule-score inst-state ext-state
+                                       (get-in IL-SIGNAL-PROJECTION-RULES
+                                               [:to-evaluator :evaluation-loop-depth]))}
+   :to-convener {:ref-posture
+                 (weighted-rule-score inst-state ext-state
+                                      (get-in IL-SIGNAL-PROJECTION-RULES
+                                              [:to-convener :ref-posture]))
+                 :rdm-ref-context
+                 (weighted-rule-score inst-state ext-state
+                                      (get-in IL-SIGNAL-PROJECTION-RULES
+                                              [:to-convener :rdm-ref-context]))
+                 :sector-alignment
+                 (weighted-rule-score inst-state ext-state
+                                      (get-in IL-SIGNAL-PROJECTION-RULES
+                                              [:to-convener :sector-alignment]))
+                 :ukri-ref-docs-available? (boolean (:ukri-ref-docs-available ext-state))
+                 :indicators-substrate-mature? (boolean (:indicators-substrate-mature ext-state))}})
+
+(defn- current-survey-priors
+  [ext-state]
+  (or (:survey-priors ext-state)
+      @assumptions-v4-survey))
+
+(defn- lookup-survey-prior
+  [survey-priors inst-name path]
+  (let [missing ::missing
+        inst-entry (get-in survey-priors [:per-institution inst-name])
+        override (get-in inst-entry (into [:il-signal-overrides] path) missing)
+        future-override (get-in inst-entry (into [:overrides] path) missing)
+        sector (get-in survey-priors (into [:sector :il-signal-priors] path) missing)]
+    (cond
+      (not= override missing) override
+      (not= future-override missing) future-override
+      (not= sector missing) sector
+      :else missing)))
+
+(defn- blend-survey-value
+  [synthetic survey observation-precision]
+  (-> (+ (* (double observation-precision) (double survey))
+         (* (- 1.0 (double observation-precision)) (double synthetic)))
+      (max 0.0)
+      (min 1.0)))
+
+(defn- blend-il-signal-with-survey
+  [synthetic inst-state ext-state]
+  (let [survey-priors (current-survey-priors ext-state)
+        inst-name (:institution-name inst-state)
+        observation-precision (double
+                               (get-in survey-priors
+                                       [:per-institution inst-name :observation-precision]
+                                       0.0))]
+    (reduce
+     (fn [signal path]
+       (let [survey-value (lookup-survey-prior survey-priors inst-name path)]
+         (if (number? survey-value)
+           (assoc-in signal path
+                     (blend-survey-value (get-in signal path)
+                                         survey-value
+                                         observation-precision))
+           signal)))
+     synthetic
+     il-survey-blend-paths)))
+
 (defn il-signal-from-state
-  "Project an institution-state into the structured Institutional Leads signal."
+  "Project an institution-state into the structured Institutional Leads signal.
+   The survey overlay is opt-in via ext-state :use-survey-priors?. When the
+   flag is absent or false, the handoff 1.1 synthetic projection is returned
+   bit-for-bit."
   ([inst-state] (il-signal-from-state inst-state {}))
   ([inst-state ext-state]
-   {:to-tm {:local-capacity
-            (weighted-rule-score inst-state ext-state
-                                 (get-in IL-SIGNAL-PROJECTION-RULES
-                                         [:to-tm :local-capacity]))
-            :attendance-signal
-            (weighted-rule-score inst-state ext-state
-                                 (get-in IL-SIGNAL-PROJECTION-RULES
-                                         [:to-tm :attendance-signal]))
-            :delivery-readiness
-            (weighted-rule-score inst-state ext-state
-                                 (get-in IL-SIGNAL-PROJECTION-RULES
-                                         [:to-tm :delivery-readiness]))
-            :engagement-status (:engagement-status inst-state)}
-    :to-evaluator {:local-evidence-readiness
-                   (weighted-rule-score inst-state ext-state
-                                        (get-in IL-SIGNAL-PROJECTION-RULES
-                                                [:to-evaluator :local-evidence-readiness]))
-                   :practice-observability
-                   (weighted-rule-score inst-state ext-state
-                                        (get-in IL-SIGNAL-PROJECTION-RULES
-                                                [:to-evaluator :practice-observability]))
-                   :evaluation-loop-depth
-                   (weighted-rule-score inst-state ext-state
-                                        (get-in IL-SIGNAL-PROJECTION-RULES
-                                                [:to-evaluator :evaluation-loop-depth]))}
-    :to-convener {:ref-posture
-                  (weighted-rule-score inst-state ext-state
-                                       (get-in IL-SIGNAL-PROJECTION-RULES
-                                               [:to-convener :ref-posture]))
-                  :rdm-ref-context
-                  (weighted-rule-score inst-state ext-state
-                                       (get-in IL-SIGNAL-PROJECTION-RULES
-                                               [:to-convener :rdm-ref-context]))
-                  :sector-alignment
-                  (weighted-rule-score inst-state ext-state
-                                       (get-in IL-SIGNAL-PROJECTION-RULES
-                                               [:to-convener :sector-alignment]))
-                  :ukri-ref-docs-available? (boolean (:ukri-ref-docs-available ext-state))
-                  :indicators-substrate-mature? (boolean (:indicators-substrate-mature ext-state))}}))
+   (let [synthetic (synthetic-il-signal-from-state inst-state ext-state)]
+     (if (:use-survey-priors? ext-state)
+       (blend-il-signal-with-survey synthetic inst-state ext-state)
+       synthetic))))
 
 ;; ============================================================
 ;; UKRN-S abilities schema (closes Sorry 2.1)
