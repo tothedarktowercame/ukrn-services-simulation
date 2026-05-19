@@ -31,25 +31,11 @@
 (def ^:private curiosity-floor
   0.2)
 
-;; The public survey repository removed respondent-level institution labels
-;; before publication. This map therefore records only exact, explicit
-;; correspondences between published survey institution names and the
-;; simulation's current institution-name universe.
-(def ^:private explicit-name-mapping
-  (sorted-map
-   "Cardiff University" "Cardiff University"
-   "King's College London" "King's College London"
-   "Newcastle University" "Newcastle University"
-   "Oxford Brookes University" "Oxford Brookes University"
-   "Royal Veterinary College" "Royal Veterinary College"
-   "University of Bristol" "University of Bristol"
-   "University of East Anglia" "University of East Anglia"
-   "University of Glasgow" "University of Glasgow"
-   "University of Liverpool" "University of Liverpool"
-   "University of Reading" "University of Reading"
-   "University of Sheffield" "University of Sheffield"
-   "University of Surrey" "University of Surrey"
-   "University of Wolverhampton" "University of Wolverhampton"))
+;; Matching is intentionally conservative. First normalize obvious surface-form
+;; noise, then allow a small alias table for cases where normalization alone
+;; still would not recover the same institution string.
+(def ^:private survey-name-aliases
+  {})
 
 (def ^:private date-formatter
   (.withZone DateTimeFormatter/ISO_INSTANT ZoneOffset/UTC))
@@ -176,6 +162,34 @@
                Long/parseLong
                int))))
 
+(defn- normalize-institution-name
+  [name]
+  (some-> name
+          str/lower-case
+          (str/replace #"\s*\([^)]*\)" "")
+          (str/replace #"^university of\s+" "")
+          (str/replace #"^university\s+" "")
+          (str/replace #"\suniversity$" "")
+          (str/replace #"['’]" "")
+          (str/replace #"[^a-z0-9]+" " ")
+          str/trim))
+
+(defn- build-name-mapping
+  [survey-names sim-names]
+  (let [sim-by-normalized
+        (reduce (fn [acc sim-name]
+                  (update acc (normalize-institution-name sim-name) (fnil conj []) sim-name))
+                {}
+                sim-names)]
+    (->> survey-names
+         (keep (fn [survey-name]
+                 (let [normalized (or (get survey-name-aliases survey-name)
+                                      (normalize-institution-name survey-name))
+                       matches (distinct (get sim-by-normalized normalized))]
+                   (when (= 1 (count matches))
+                     [survey-name (first matches)]))))
+         (into (sorted-map)))))
+
 (defn- read-inst-data
   [path]
   (->> (read-csv-maps path)
@@ -259,18 +273,19 @@
         assumptions-v3 (load-assumptions-v3 assumptions-v3-path)
         sim-names (simulation-institution-names assumptions-v3)
         survey-rows-by-name (into {} (map (juxt :institution identity) (read-inst-data inst-data-path)))
-        mapped-sim-names (set (vals explicit-name-mapping))
+        survey-names (-> survey-rows-by-name keys sort vec)
+        name-mapping (build-name-mapping survey-names sim-names)
+        mapped-sim-names (set (vals name-mapping))
         per-institution
         (into (sorted-map)
               (for [sim-name sim-names
                     :let [survey-name (some (fn [[survey sim]]
                                               (when (= sim-name sim) survey))
-                                            explicit-name-mapping)
+                                            name-mapping)
                           survey-row (get survey-rows-by-name survey-name)]]
                 [sim-name (institution-entry survey-row kappa)]))
-        survey-names (-> survey-rows-by-name keys sort vec)
         unmatched-survey (->> survey-names
-                              (remove #(contains? explicit-name-mapping %))
+                              (remove #(contains? name-mapping %))
                               vec)
         unmatched-simulation (->> sim-names
                                   (remove mapped-sim-names)
@@ -310,7 +325,7 @@
         :evaluation-loop-depth :per-institution)
        :to-convener :synthetic))
      :per-institution per-institution
-     :name-mapping explicit-name-mapping
+     :name-mapping name-mapping
      :unmatched-survey-institutions unmatched-survey
      :unmatched-simulation-institutions unmatched-simulation)))
 

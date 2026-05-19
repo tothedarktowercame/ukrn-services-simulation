@@ -319,6 +319,35 @@
       (is (= render-current
              (slurp (io/file "/home/joe/code/ukrn-services-simulation/assumptions-v4-survey.edn")))))))
 
+(deftest survey-name-matching-audit
+  (let [data (ingest/build-assumptions-v4-survey {})]
+    (is (= {"Cardiff University" "Cardiff University"
+            "King's College London" "King's College London"
+            "Newcastle University" "Newcastle University"
+            "Oxford Brookes University" "Oxford Brookes University"
+            "Royal Veterinary College" "Royal Veterinary College"
+            "University of Bristol" "University of Bristol"
+            "University of East Anglia" "University of East Anglia"
+            "University of Glasgow" "University of Glasgow"
+            "University of Liverpool" "University of Liverpool"
+            "University of Reading" "University of Reading"
+            "University of Sheffield" "University of Sheffield"
+            "University of Surrey" "University of Surrey"
+            "University of Wolverhampton" "University of Wolverhampton"}
+           (:name-mapping data)))
+    (is (= ["Keele University"
+            "University College London (UCL)"
+            "University of Edinburgh"
+            "University of Leeds"
+            "University of Oxford"
+            "University of Southampton"
+            "University of Sussex"]
+           (:unmatched-survey-institutions data)))
+    (is (= ["University of Aberdeen"
+            "University of Manchester"
+            "University of Northumbria"]
+           (:unmatched-simulation-institutions data)))))
+
 (deftest survey-prior-blending-boundary-cases
   (let [inst-name "King's College London"
         inst-state (sample-il-state inst-name)
