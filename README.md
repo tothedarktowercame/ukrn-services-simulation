@@ -117,11 +117,15 @@ If you have new data, see [`docs/feeding-new-data.md`](docs/feeding-new-data.md)
 
 If you need to change the model itself (new observation channels, new EFE terms, new dynamics), that's *model extension* — see the relevant section of `feeding-new-data.md` for the kinds of extensions the design's Researcher-Advisor role would conventionally lead, and the engineering surfaces the simulation exposes for that work.
 
+### A speculative future move: the modeller inside the model
+
+The working paper (§6.4, extension item 5) sketches a recursive future-work direction: treat *Researcher-Advisor engagement triggers* — i.e., the events that cause the model itself to be upgraded — as endogenous to the simulation rather than as an implicit "as-needed" cadence. The idea is that the simulation could identify the conditions under which its own assumptions need refresh, closing the design's "learning system" loop one turn tighter. The current model treats R/A engagement as event-driven from outside; a future cycle could make those triggers first-class objects in the model's state space. Flagged here so it isn't lost between cycles.
+
 ## Citation
 
 If you use this simulation in your work, please cite the working paper:
 
-> Corneli, Joseph (2026). *Evaluating Open Research Training as a Learning System: A model of UKRN Services' role under the inheritance of the Open Research Programme.* UKRN Working Paper. Oxford Brookes University.
+> Corneli, Joseph (2026). *Open Research Training as a Learning System: A Design Proposal for UKRN Services.* UKRN Working Paper. Oxford Brookes University.
 
 Plus a reference to this repository:
 
